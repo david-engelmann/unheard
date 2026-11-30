@@ -3421,19 +3421,35 @@ in the round dossier.
   in its own identical cell directory,
   and no symlink stands anywhere in any
   cell's paths. The twins agreed in
-  every cell: exit, stderr, and stdout
-  byte for byte, the named file's bytes
-  byte for byte once the port's version
-  line is stripped, and the resulting
-  trees byte for byte. The family stands
-  at 11 of 11 cells at its first gated
-  run with FAILURES: 0 and both
-  cross-checks passing. W1, the control
-  in stdout mode, stands at the
-  Quickstart document (1,654 bytes on
-  the oracle, 1,687 on the port with its
-  version line). The landing cells agree
-  whole: W2 (-o out.json), W3 (--output
+  every cell under the family's
+  normalization, stated once here: exit
+  and stderr stand byte for byte raw in
+  every cell, and stdout stands byte for
+  byte raw in every twin cell, empty on
+  both arms in the landing and refusal
+  cells alike; the control cell's
+  documents, the named file's bytes, and
+  the resulting trees stand compared
+  once the port's version line is
+  stripped, the trees with that line
+  stripped from the port's document
+  files, under the standing twin
+  convention of UH-110. W1's counts
+  under that normalization stand at
+  1,654 bytes for the stripped document
+  on both arms, the oracle's raw
+  document at 1,654 bytes and the port's
+  raw document at 1,687 bytes, the
+  difference exactly the 33-byte version
+  line. The family stands at 11 of 11
+  cells at its first gated run with
+  FAILURES: 0 and both cross-checks
+  passing. W1, the control in stdout
+  mode, stands at the Quickstart
+  document (1,654 bytes on the oracle,
+  1,687 on the port with its version
+  line). The landing cells agree whole:
+  W2 (-o out.json), W3 (--output
   out.json), W4 (--output=out.json, the
   equals spelling admitted on both
   arms), W5 (-o over an existing file
@@ -3510,7 +3526,61 @@ in the round dossier.
   its three homes at 169 characters,
   verified in UH-114 and not repaired;
   UH-54 stands open as David's call,
-  carried by name as it stands. This
+  carried by name as it stands. Step 0
+  at the closure head e3544cbb stands as
+  follows in full. The CodeRabbit shell
+  7290149495 stands banked whole at two
+  polls under distinct filenames: its
+  in-progress form at the first poll
+  (5,202 characters, 5,204 UTF-8 bytes,
+  created 2026-11-30T19:55:49Z, Run ID
+  b07f4398-c19a-4bd1-b7c6-404bd346cab2)
+  and its settled form at the second
+  (9,083 characters, 9,095 UTF-8 bytes,
+  last edited 2026-11-30T19:58:11Z), its
+  change assessment naming e3544cbb,
+  four pre-merge checks passed and none
+  failed, and Merge Risk Low. Its review
+  6119528521 stands COMMENTED with
+  exactly one actionable comment,
+  4744700696 on this CONTRACT (Minor,
+  Functional Correctness), against
+  UH-117's agreement sentence, which had
+  attached the version-line stripping to
+  the named file alone while the
+  family's instrument also compares the
+  control cell's documents and the
+  resulting trees under that stripping.
+  The comment stands valid in substance
+  and is repaired in the completion
+  commit, confined to UH-117's agreement
+  sentence, which now states the
+  normalization's scope as the
+  instrument applies it, with W1's raw
+  and stripped counts side by side; the
+  comment's own suggested wording was
+  not adopted where it misstated the
+  instrument, whose control-cell
+  comparison strips the line rather than
+  comparing raw. CodeRabbit made no edit
+  to the PR body's text at the closure
+  head, and no other review comment
+  stands there. The hosted checks on
+  e3544cbb at the settling poll stand
+  completed success whole: the gate
+  check twice, CodeRabbit, CodeQL, and
+  Analyze (actions), Analyze (python),
+  and Analyze (rust). The census at the
+  closure head stands at three issue
+  comments (the Trunk note 7290145516 at
+  403 characters, the shell 7290149495,
+  and this round's merge comment
+  7290369077 at 12 characters, posted
+  2026-11-30T20:04:35Z), one review, and
+  one review comment. This completion
+  commit's scope stands confined to this
+  item's account and the UH-117 repair
+  it records, CONTRACT.md alone. This
   item's account of step 0 stands scoped
   to the closure head in this form; the
   final head's step 0 account rides into
