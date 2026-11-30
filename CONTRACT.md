@@ -3489,3 +3489,30 @@ in the round dossier.
   uncontracted by any item, and is owed
   to the next round whose family touches
   the walk.
+
+- UH-119. Closure. The rounds ledger
+  line stands removed from the README in
+  the closure commit under the fleet
+  ruling of 2026-11-30: rounds ledger
+  lines move out of READMEs fleet-wide,
+  counters living in the records
+  instead, and this CONTRACT item is the
+  record that carries the count, 19 of
+  100. The closure commit is written
+  before this round's three reviews, in
+  the standing form of UH-69, UH-77,
+  UH-82, UH-87, UH-92, UH-97, UH-102,
+  UH-108, and UH-113, and the record
+  takes effect only when the owner
+  merges after the reviews, fixes, and
+  owner verification. Item 3 stands
+  PASSING on its byte-identity limb in
+  its three homes at 169 characters,
+  verified in UH-114 and not repaired;
+  UH-54 stands open as David's call,
+  carried by name as it stands. This
+  item's account of step 0 stands scoped
+  to the closure head in this form; the
+  final head's step 0 account rides into
+  Round 20's read-back item in the
+  remedy's form.
