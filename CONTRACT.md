@@ -3562,10 +3562,23 @@ in the round dossier.
   not adopted where it misstated the
   instrument, whose control-cell
   comparison strips the line rather than
-  comparing raw. CodeRabbit made no edit
-  to the PR body's text at the closure
-  head, and no other review comment
-  stands there. The hosted checks on
+  comparing raw. CodeRabbit appended its
+  release-notes block (## Summary by
+  CodeRabbit) to the end of the PR body,
+  after the Review readiness block, the
+  append standing at 641 characters in
+  the body as read back whole at the
+  final hand and banked at
+  body31_live_at_final_hand.md in the
+  lane's scratch; this item's earlier
+  form stated no such edit, and the
+  correction rides in a further commit
+  confined to this sentence, with the
+  append and the correction stated in
+  the body's Step 0 section, whose final
+  form removes the appended block. No
+  other review comment stands at the
+  closure head. The hosted checks on
   e3544cbb at the settling poll stand
   completed success whole: the gate
   check twice, CodeRabbit, CodeQL, and
