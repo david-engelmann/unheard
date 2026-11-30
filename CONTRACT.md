@@ -3113,3 +3113,476 @@ in the round dossier.
   UH-108, and the record takes effect
   only when the owner merges after the
   reviews, fixes, and owner verification.
+
+## Round 19. The read-back, the standing regression, the gate, and the named-output surface (UH-114 to UH-119)
+
+- UH-114. The owed read-back of PR 26's
+  record, read back whole through the
+  API. PR 26 stands merged at 53cf2fcd,
+  its single parent 3d5b3431, the merge
+  tree c07a5f60 identical to the
+  reviewed head tree, and the README on
+  main recording 18 of 100 in the
+  closure commit only. Its chain stands
+  at slice b778eff3 carrying CONTRACT.md
+  alone (UH-109 to UH-113) and closure
+  5bd51b89 carrying README.md alone, the
+  head 5bd51b89 at tree c07a5f60. The
+  body stands in its final form at
+  12,471 characters, the lane's hand-off
+  body with no owner completion record
+  appended to it, and the census at this
+  read-back is three issue comments,
+  zero reviews, and zero review
+  comments: the Trunk merged note
+  7066362594 at 113 characters, the
+  CodeRabbit shell 7066364794, and the
+  lane's merge comment 7066434975 at 12
+  characters. No landing comment stands
+  among them, so no corrections stand
+  charged to Round 19 from PR 26's
+  record, and the absence is the
+  disposition. This entry carries PR
+  26's final head step 0 account in the
+  remedy's form: the closure head
+  5bd51b89 is the final head, and the
+  shell 7066364794 stands at that head
+  in its settled live form at 10,996
+  characters (11,009 UTF-8 bytes), last
+  edited 2026-11-21T17:23:00Z, Run ID
+  93579fc1-d302-4b05-845e-468ce8f187ed,
+  its change assessment naming 5bd51b89,
+  the sentence that no actionable
+  comments were generated in the recent
+  review, four pre-merge checks passed
+  and none failed, and Merge Risk
+  Minimal. The lane's body cited the
+  shell at 10,994 characters (11,007
+  bytes) at its earlier edited stamp of
+  2026-11-21T17:19:41Z; the live form
+  stands two characters longer with
+  every disposition-bearing element
+  unchanged, and this read-back confirms
+  10,996 as its settled form. The hosted
+  checks on 5bd51b89 at this hand stand
+  at the gate check completed success
+  twice, the CodeRabbit check completed
+  success, and the Trunk Merge Queue
+  (main) check completed success.
+  Standing on main above the merge is
+  the storefront item 3 slice, PR 28,
+  merged as squash 627b10b6 with single
+  parent 53cf2fcd at tree 9057710c,
+  adding the Cargo.toml description
+  field; it is no round's work and moves
+  no counter. Item 3 at this hand stands
+  PASSING on its byte-identity limb,
+  verified in its three homes at this
+  round's own hand: the repository
+  description, README line 3, and the
+  Cargo.toml description field
+  byte-identical at 169 characters each,
+  the field PR 28 added standing where
+  Round 18 recorded it absent. UH-54,
+  the description's bluepencil-verbs
+  clause, stands open as David's call
+  and is carried by name in UH-119, not
+  repaired.
+
+- UH-115. The standing regression, in
+  the contracted forms, measured at the
+  base (main 627b10b6, its tree 9057710c
+  fetched blob by blob through the API
+  and verified blob for blob against the
+  API tree before any cell was trusted,
+  31 blobs with every git id verified).
+  The oracle pairing stands as UH-65
+  verifies it: the archive of the Python
+  final commit 03658d9, tree ffa48f27,
+  verified blob for blob against the
+  driven copy at this round's hand (22
+  blobs, no mismatches), and its own
+  suite passing 28. battery10 passes
+  whole: ALL PASS, the realistic corpus
+  at 235 rules, 24 tapes, 5,276 events,
+  and 42,941 observations over an
+  8,181,065-byte document. battery11
+  stands at its settled posture: 18
+  PASS, and exactly the two settled
+  cells X989 and X990 failing against
+  the Round 11 instrument's refusal
+  expectation while both arms land the
+  write by head-link replacement at exit
+  0, read as the settled
+  mis-specification from PR 13's
+  landing, not a conviction; X991 and
+  X992 stand in the crash class, the
+  sequential-splice cell stands as
+  contracted, and the entropy cells E1
+  to E5 and the joint cells J1 and J2
+  pass. battery12 stands whole at
+  UH-79's dispositions as contracted in
+  UH-83: eighteen PASS lines, FAILURES:
+  0. battery13 stands whole at UH-85's
+  dispositions: R1 to R8 all PASS with
+  the variants-equal-control
+  cross-check, FAILURES: 0. battery14
+  stands whole at UH-90's dispositions:
+  T1 to T8 all PASS with both
+  cross-checks, FAILURES: 0. battery15
+  stands whole at UH-95's dispositions:
+  V1 to V9 all PASS with both
+  cross-checks, FAILURES: 0. battery16
+  stands whole at UH-100's dispositions:
+  L1 to L9 all PASS with both
+  cross-checks, FAILURES: 0. battery17
+  stands whole at UH-106's dispositions:
+  K1 to K9 all PASS with both
+  cross-checks, FAILURES: 0. battery18
+  stands whole at UH-111's dispositions:
+  M1 to M9 all PASS with both
+  cross-checks, FAILURES: 0. The
+  differential harness stands at 15
+  cases and 134 steps, running clean
+  against the base build (0 failures,
+  exit 0), the harness file unmodified
+  at sha256 110042d6 with its hash
+  banked before and after the run, and
+  is unchanged this round: no case
+  convicted, so no case was added; its
+  run against the head build stands in
+  UH-116. One instrument note stands
+  recorded here: battery11's J1 cell
+  imports a module, battery10_copy, that
+  stood in the Round 12 to Round 17
+  scratches but not in Round 18's or
+  this one, and battery11's first three
+  tries failed on that import before any
+  cell ran; the module is byte-identical
+  to the battery10 instrument of its
+  era, and the copy standing in this
+  round's scratch is this round's
+  battery10.py itself, differing from
+  Round 18's instrument only in its PORT
+  line, which now reads the round's own
+  port path from the environment. The
+  oracle suite's first tries failed in
+  one second each on this box's Python
+  path, no figure resting on them; the
+  suite as banked ran with the user
+  site-packages named on PYTHONPATH and
+  passed 28 whole, the environment event
+  stated in the body.
+
+- UH-116. The gate. This round's full
+  local gates ran in a GitHub codespace
+  under the rotation rule (David's
+  order, adopted 2026-11-30), not on
+  this box: unheard-build, codespace
+  unheard-build-gpwpqq576j7fwwg4,
+  created at 2026-11-30T18:58:22Z on the
+  first attempt, standardLinux32gb at 4
+  cores and 15 GB, and stopped the
+  moment the last gate finished. The
+  repo carries no rust-toolchain.toml;
+  rustup stood installed in the
+  codespace with --default-toolchain
+  none and toolchain 1.91.1 set as its
+  default, matching this box's cargo
+  1.91.1 and rustc 1.91.1 exactly. The
+  codespace's clone stands at 627b10b6
+  with its CONTRACT.md and Cargo.toml
+  sha256 identical to this round's
+  verified base extraction, and cargo
+  fetch exited 0 before the first gate.
+  Transfers between this box and the
+  codespace rode the ssh connection's
+  stdin, gh codespace cp having failed
+  over scp, each transfer verified by
+  sha256 or size at both ends (the gate
+  script at 796 bytes under sha256
+  5a6ca60f). The base gate ran whole at
+  the codespace's first launch (instant
+  2026-11-30T19:03:56Z on
+  csbase19_launch1_instant.txt, the
+  launch's output on
+  csbase19_launch1_driver.log): the gate
+  log copied back at
+  logs/gate-base19.log reads gate start
+  2026-11-30T19:04:07Z, cargo test 33
+  passed and 0 failed (4 unit, 24
+  scoring, 5 shapes) with TEST_EXIT 0,
+  clippy with warnings denied at
+  CLIPPY_EXIT 0, fmt at FMT_EXIT 0, and
+  gate end 2026-11-30T19:04:12Z, the
+  base binary at sha256 cb79276e and
+  1,577,688 bytes, copied back to this
+  round's scratch and verified
+  byte-equal there. The binary figure
+  moves from Round 18's local figure
+  (sha256 8ed5606c at 1,579,944 bytes)
+  because the build machine changed to
+  the codespace; the head build in the
+  same codespace is the comparison that
+  binds, and the two stand compared
+  below. The head gate ran whole at the
+  codespace's first launch on the staged
+  closure tree (instant
+  2026-11-30T19:37:52Z on
+  cshead19_launch1_instant.txt, the
+  launch's output on
+  cshead19_launch1_driver.log; the tree
+  rode the ssh connection into the
+  codespace and stood verified there by
+  sha256 on its CONTRACT.md and
+  README.md against the staged tree, 31
+  files): the gate log copied back at
+  logs/gate-head19.log reads gate start
+  2026-11-30T19:38:45Z, the same 33
+  tests passing (4 unit, 24 scoring, 5
+  shapes) with TEST_EXIT 0, CLIPPY_EXIT
+  0, and FMT_EXIT 0, and gate end
+  2026-11-30T19:38:50Z, the head binary
+  at sha256 cb79276e and 1,577,688
+  bytes, byte-identical to the base
+  binary, copied back to this round's
+  scratch and verified byte-equal there.
+  A service restart crossed this lane's
+  first polling call after the launch;
+  the gate stood complete inside the
+  codespace at the first poll afterward,
+  its log whole, and no figure rests on
+  the interrupted call. The codespace's
+  stop issued the moment this gate
+  finished, the machine reading
+  ShuttingDown as it went, its storage,
+  toolchain, and target cache standing
+  for the next round. The closure tree
+  gated here differs from the pushed
+  closure tree only in this item's own
+  head-gate paragraph, completed after
+  the gate; every code file stands
+  blob-identical between the gated tree
+  and the pushed tree. The differential
+  ran against the head build at 15
+  cases, 134 steps, and 0 failures, exit
+  0, and the Quickstart capture
+  reproduced the README's first-screen
+  document byte for byte at 1,687 bytes,
+  exit 0, at both trees, from the
+  synthetic rules against the synthetic
+  tape. The gate banks this item's
+  account covers stand as follows, its
+  list scoped to the codespace, gate,
+  differential, and Quickstart chains
+  this item states:
+  cs_create19_instant.txt,
+  cs_create19.log,
+  csbase19_launch1_instant.txt,
+  csbase19_launch1_driver.log,
+  logs/gate-base19.log,
+  cshead19_launch1_instant.txt,
+  cshead19_launch1_driver.log,
+  logs/gate-head19.log,
+  logs/differential.log,
+  logs/differential-head.log,
+  logs/harness-hash-before.txt,
+  logs/harness-hash-after.txt, and
+  logs/quickstart.log; the battery and
+  suite banks stand named in UH-115 and
+  UH-117.
+
+- UH-117. The named-output surface in
+  plain constructions, measured fresh
+  against the Python oracle, a surface
+  no earlier item contracts in its
+  scoped form: every prior measurement
+  family (Rounds 13 to 18) ran in stdout
+  mode only and never named an output,
+  so the score CLI's -o and --output
+  path stands unmeasured outside the
+  resolver walk's spelled constructions
+  of UH-73 and battery11. Its novelty
+  stands scoped against its standing
+  neighbours by name: UH-73 contracts
+  the splice boundary for a spelled
+  output chain, battery11 cells the
+  walk's guard at its settled postures,
+  and UH-74 contracts the entropy read's
+  semantics for one file-mode write; no
+  item contracts a plainly spelled
+  output's landing, overwrite,
+  subdirectory, missing-directory,
+  input-guard, or repeated-flag
+  postures. The fixed inputs are the
+  synthetic rules file and the synthetic
+  tape alone, so the control document is
+  the Quickstart document; each arm ran
+  in its own identical cell directory,
+  and no symlink stands anywhere in any
+  cell's paths. The twins agreed in
+  every cell under the family's
+  normalization, stated once here: exit
+  and stderr stand byte for byte raw in
+  every cell, and stdout stands byte for
+  byte raw in every twin cell, empty on
+  both arms in the landing and refusal
+  cells alike; the control cell's
+  documents, the named file's bytes, and
+  the resulting trees stand compared
+  once the port's version line is
+  stripped, the trees with that line
+  stripped from the port's document
+  files, under the standing twin
+  convention of UH-110. W1's counts
+  under that normalization stand at
+  1,654 bytes for the stripped document
+  on both arms, the oracle's raw
+  document at 1,654 bytes and the port's
+  raw document at 1,687 bytes, the
+  difference exactly the 33-byte version
+  line. The family stands at 11 of 11
+  cells at its first gated run with
+  FAILURES: 0 and both cross-checks
+  passing. W1, the control in stdout
+  mode, stands at the Quickstart
+  document (1,654 bytes on the oracle,
+  1,687 on the port with its version
+  line). The landing cells agree whole:
+  W2 (-o out.json), W3 (--output
+  out.json), W4 (--output=out.json, the
+  equals spelling admitted on both
+  arms), W5 (-o over an existing file
+  holding junk bytes, overwritten), W6
+  (-o sub/out.json with sub standing),
+  and W10 (-o first.json -o second.json,
+  the last spelling winning on both
+  arms, second.json landed and
+  first.json absent) each land the
+  control document at exit 0 with empty
+  stdout and empty stderr. W7 (-o
+  missing/out.json, the parent directory
+  absent) refuses at exit 1 on both arms
+  with the line "error, cannot write the
+  observations file, missing/out.json",
+  nothing landed and the tree untouched.
+  The input-guard cells refuse at exit 1
+  on both arms with the line "error,
+  unheard never writes to its inputs",
+  nothing landed and the tree untouched:
+  W8 (-o naming the tapes directory), W9
+  (-o naming the rules file itself, its
+  176 shipped bytes standing after the
+  refusal), and W11 (-o naming a tape
+  file). The landed-equal-control
+  cross-check holds for every landing
+  cell, and the repeated-flag
+  cross-check holds first.json absent on
+  both arms. The family named outputs
+  only in plain constructions and celled
+  no symlink spelling, so it does not
+  contract the resolver walk's spelled
+  constructions; UH-118 carries that
+  observation by name. No conviction;
+  nothing is repaired. The postures in
+  this item stand scoped to the
+  surface's cell selection.
+
+- UH-118. UH-73's text does not spell
+  its output construction; this round's
+  measurement family names outputs only
+  in plain constructions and cells no
+  symlink spelling, so the observation
+  is carried by name again: the
+  head-spelling posture (a head spelling
+  replaces the chain's head link itself
+  and lands at exit 0 on both sides; a
+  through-chain spelling refuses at the
+  write; the guard resolves through 990
+  splices and fails at the 991st under
+  every construction) stands on the
+  Round 11 reviews' reproduction,
+  uncontracted by any item, and is owed
+  to the next round whose family touches
+  the walk.
+
+- UH-119. Closure. The rounds ledger
+  line stands removed from the README in
+  the closure commit under the fleet
+  ruling of 2026-11-30: rounds ledger
+  lines move out of READMEs fleet-wide,
+  counters living in the records
+  instead, and this CONTRACT item is the
+  record that carries the count, 19 of
+  100. The closure commit is written
+  before this round's three reviews, in
+  the standing form of UH-69, UH-77,
+  UH-82, UH-87, UH-92, UH-97, UH-102,
+  UH-108, and UH-113, and the record
+  takes effect only when the owner
+  merges after the reviews, fixes, and
+  owner verification. Item 3 stands
+  PASSING on its byte-identity limb in
+  its three homes at 169 characters,
+  verified in UH-114 and not repaired;
+  UH-54 stands open as David's call,
+  carried by name as it stands. Step 0
+  at the closure head e3544cbb stands as
+  follows in full. The CodeRabbit shell
+  7290149495 stands banked whole at two
+  polls under distinct filenames: its
+  in-progress form at the first poll
+  (5,202 characters, 5,204 UTF-8 bytes,
+  created 2026-11-30T19:55:49Z, Run ID
+  b07f4398-c19a-4bd1-b7c6-404bd346cab2)
+  and its settled form at the second
+  (9,083 characters, 9,095 UTF-8 bytes,
+  last edited 2026-11-30T19:58:11Z), its
+  change assessment naming e3544cbb,
+  four pre-merge checks passed and none
+  failed, and Merge Risk Low. Its review
+  6119528521 stands COMMENTED with
+  exactly one actionable comment,
+  4744700696 on this CONTRACT (Minor,
+  Functional Correctness), against
+  UH-117's agreement sentence, which had
+  attached the version-line stripping to
+  the named file alone while the
+  family's instrument also compares the
+  control cell's documents and the
+  resulting trees under that stripping.
+  The comment stands valid in substance
+  and is repaired in the completion
+  commit, confined to UH-117's agreement
+  sentence, which now states the
+  normalization's scope as the
+  instrument applies it, with W1's raw
+  and stripped counts side by side; the
+  comment's own suggested wording was
+  not adopted where it misstated the
+  instrument, whose control-cell
+  comparison strips the line rather than
+  comparing raw. CodeRabbit made no edit
+  to the PR body's text at the closure
+  head, and no other review comment
+  stands there. The hosted checks on
+  e3544cbb at the settling poll stand
+  completed success whole: the gate
+  check twice, CodeRabbit, CodeQL, and
+  Analyze (actions), Analyze (python),
+  and Analyze (rust). The census at the
+  closure head stands at three issue
+  comments (the Trunk note 7290145516 at
+  403 characters, the shell 7290149495,
+  and this round's merge comment
+  7290369077 at 12 characters, posted
+  2026-11-30T20:04:35Z), one review, and
+  one review comment. This completion
+  commit's scope stands confined to this
+  item's account and the UH-117 repair
+  it records, CONTRACT.md alone. This
+  item's account of step 0 stands scoped
+  to the closure head in this form; the
+  final head's step 0 account rides into
+  Round 20's read-back item in the
+  remedy's form.
