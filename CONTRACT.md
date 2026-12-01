@@ -4089,3 +4089,32 @@ in the round dossier.
   or in UH-73's own cells, and the
   posture stands carried by name no
   longer.
+
+- UH-125. Closure. The rounds ledger
+  line stands already removed from the
+  README under the fleet ruling of
+  2026-11-30, no README change riding
+  this round, and this CONTRACT item is
+  the record that carries the count, 20
+  of 100. The closure commit is written
+  before this round's three reviews, in
+  the standing form of UH-69, UH-77,
+  UH-82, UH-87, UH-92, UH-97, UH-102,
+  UH-108, UH-113, and UH-119, and the
+  record takes effect only when the
+  owner merges after the reviews, fixes,
+  and owner verification. Item 3 stands
+  PASSING on its byte-identity limb in
+  its three homes at 169 characters,
+  verified in UH-120 and not repaired;
+  UH-54 stands open as David's call,
+  carried by name as it stands. Step 0
+  at the closure head stands in this
+  item's completion form in full; this
+  closure form records the closure head
+  as it stands at its writing, before
+  its polls. This item's account stands
+  scoped to the closure head in this
+  form; the final head's step 0 account
+  rides into Round 21's read-back item
+  in the remedy's form.
