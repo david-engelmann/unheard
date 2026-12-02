@@ -4736,3 +4736,57 @@ in the round dossier.
   Battery22's gated runs stand recorded
   in UH-127 with the standing
   regression.
+
+- UH-131. Round 21 stands at 21 of 100
+  at this closure head, in closure form.
+  The slice commit carries CONTRACT.md
+  alone (UH-126 to UH-130); this closure
+  commit carries CONTRACT.md alone
+  (UH-126 to UH-130 in final form and
+  this entry in closure form). The pull
+  request stands charged to open from
+  this head, its body composed against
+  this head, its opening summary and its
+  Review readiness Summary each stating
+  the chain's commit count as a count
+  and its Verified enumeration naming
+  every pushed tree. Step 0 in the
+  standing form stands charged at this
+  head: the body read banked at every
+  poll, every censused comment's text
+  banked whole at every poll under
+  per-form filenames carrying the poll's
+  tag, the Trunk note included, the
+  shells banked whole under distinct
+  filenames per head. The completion
+  commit stands charged with this entry
+  in full, carrying the closure head's
+  step 0 account with its dispositions,
+  the environmental events of the
+  closure stage each in its own clause,
+  and the round's negatives in full. The
+  negatives standing at this head: the
+  codespace route stands refused on the
+  account billing disallowance and the
+  codespace gates never ran, the round's
+  stated limitation at UH-128; the base
+  gate's first launch queued for two
+  hours behind another lane's build-slot
+  hold and died with the slot holder in
+  a service restart; a completion
+  delivery reporting the base gate green
+  whole stands rejected as evidence, its
+  banks not standing on disk;
+  battery22's unit stands lost from the
+  split runner in the restart window,
+  its run banked direct; and the first
+  read-back run of this round stood
+  interrupted with no banks landed and
+  stands re-run whole. Item 3 stands
+  PASSING, verified in UH-126, and
+  stands not repaired. UH-54, the
+  description's bluepencil-verbs clause,
+  stands open as David's call, carried
+  by name here, not repaired, not
+  blocking. No README change stands in
+  this round.
