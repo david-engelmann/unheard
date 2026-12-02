@@ -5467,3 +5467,61 @@ in the round dossier.
   build as well, its cross-check over 12
   landed documents
   (logs/head-battery23.log).
+
+- UH-137. Round 22 stands at 22 of 100
+  at this closure head, in closure form.
+  The slice commit carries CONTRACT.md
+  alone (UH-132 to UH-136); this closure
+  commit carries CONTRACT.md alone
+  (UH-132 to UH-136 in final form and
+  this entry in closure form). The pull
+  request stands charged to open from
+  this head, its body composed against
+  this head, its opening summary and its
+  Review readiness Summary each stating
+  the chain's commit count as a count
+  and its Verified enumeration naming
+  every pushed tree, its Verified
+  carrying the exact commands as run.
+  Step 0 in the standing form stands
+  charged at this head: the body read
+  banked at every poll, every censused
+  comment's text banked whole at every
+  poll under per-form filenames carrying
+  the poll's tag, the Trunk note
+  included, the shells banked whole
+  under distinct filenames per head. The
+  completion commit stands charged with
+  this entry in full, carrying the
+  closure head's step 0 account with its
+  dispositions, the environmental events
+  of the round each in its own clause,
+  and the round's negatives in full. The
+  negatives standing at this head: the
+  codespace route stands refused on the
+  account billing disallowance and the
+  codespace gates never ran, the round's
+  stated limitation at UH-134; the base
+  gate's first launch's completion
+  delivery stands rejected as evidence,
+  its banks not standing on disk, and
+  its second launch did not stand; the
+  base gate queued about sixty-seven
+  minutes behind another lane's
+  build-slot hold at its third launch; a
+  write fault wave on the volume held
+  the regression's later units at the
+  split runner's probe gate, killed the
+  base differential's first run at its
+  thirteenth case, and a service restart
+  inside the wave killed the split
+  runner's session, the differential and
+  the runner both standing re-run or
+  relaunched whole after the wave
+  lifted. Item 3 stands PASSING,
+  verified in UH-132, and stands not
+  repaired. UH-54, the description's
+  bluepencil-verbs clause, stands open
+  as David's call, carried by name here,
+  not repaired, not blocking. No README
+  change stands in this round.
