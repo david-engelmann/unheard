@@ -5360,18 +5360,22 @@ in the round dossier.
   no-such-tapes-directory lines naming
   the spelled path), the rules spelling
   resolving onto the output file
-  refusing with the never-writes line at
-  any count. The mixed forms stand
-  celled in battery22's family, which
-  stands extended whole from its
-  seventeen carried cells: W18 cells one
-  plain through splice composing with a
-  head chain of 39 splices onto the
-  rules input, landing at 40 splices in
-  total with the twins agreeing; W19
-  cells the same composition at 40 head
-  splices, 41 in total, refusing with
-  the no-such-rules-file line naming
+  refusing with the never-writes line
+  whenever the spelling itself resolves
+  within the forty-splice budget, a
+  spelling past the budget refusing as
+  not found before that guard is
+  reached. The mixed forms stand celled
+  in battery22's family, which stands
+  extended whole from its seventeen
+  carried cells: W18 cells one plain
+  through splice composing with a head
+  chain of 39 splices onto the rules
+  input, landing at 40 splices in total
+  with the twins agreeing; W19 cells the
+  same composition at 40 head splices,
+  41 in total, refusing with the
+  no-such-rules-file line naming
   linkdir/s0; W20 cells it at 41 head
   splices, 42 in total, refusing the
   same way; W21 cells a head chain of 40
@@ -5468,60 +5472,148 @@ in the round dossier.
   landed documents
   (logs/head-battery23.log).
 
-- UH-137. Round 22 stands at 22 of 100
-  at this closure head, in closure form.
-  The slice commit carries CONTRACT.md
-  alone (UH-132 to UH-136); this closure
-  commit carries CONTRACT.md alone
-  (UH-132 to UH-136 in final form and
-  this entry in closure form). The pull
-  request stands charged to open from
-  this head, its body composed against
-  this head, its opening summary and its
-  Review readiness Summary each stating
-  the chain's commit count as a count
-  and its Verified enumeration naming
-  every pushed tree, its Verified
-  carrying the exact commands as run.
-  Step 0 in the standing form stands
-  charged at this head: the body read
-  banked at every poll, every censused
-  comment's text banked whole at every
-  poll under per-form filenames carrying
-  the poll's tag, the Trunk note
-  included, the shells banked whole
-  under distinct filenames per head. The
-  completion commit stands charged with
-  this entry in full, carrying the
-  closure head's step 0 account with its
-  dispositions, the environmental events
-  of the round each in its own clause,
-  and the round's negatives in full. The
-  negatives standing at this head: the
-  codespace route stands refused on the
-  account billing disallowance and the
-  codespace gates never ran, the round's
-  stated limitation at UH-134; the base
-  gate's first launch's completion
-  delivery stands rejected as evidence,
-  its banks not standing on disk, and
-  its second launch did not stand; the
-  base gate queued about sixty-seven
-  minutes behind another lane's
-  build-slot hold at its third launch; a
-  write fault wave on the volume held
-  the regression's later units at the
-  split runner's probe gate, killed the
+- UH-137. Round 22 stands closed at 22
+  of 100. Its chain stands at three
+  commits on refine/uh-round22 from main
+  f424b3c7, every commit carrying
+  CONTRACT.md alone: slice 3b67e41d
+  (tree c6af1a02; UH-132 to UH-136),
+  closure d5f8d10f (tree e7174b04;
+  UH-137 in closure form), and this
+  completion (UH-135 with its
+  output-path sentence qualified and
+  this entry in full). PR 39 stands
+  opened from the closure head, its body
+  composed against that head, its
+  opening summary and its Review
+  readiness Summary each stating the
+  chain's commit count as a count at
+  that head and its Verified enumeration
+  naming every pushed tree at that head
+  and carrying the exact commands as
+  run; the body's final form stands
+  re-patched whole at this completion
+  head, its Summaries stating the chain
+  at three commits as a count and its
+  Verified enumeration naming all three
+  pushed trees. This entry's step 0
+  account stands scoped to the closure
+  head; the final head's step 0 account
+  stands in the pull request body's
+  final form and in this lane's gate
+  report, not in this entry. Step 0 at
+  the closure head d5f8d10f stands as
+  follows, every censused comment's text
+  banked whole at each poll under
+  per-form filenames carrying the poll's
+  tag (the polls tagged closure1 and
+  closure2) and a body read banked at
+  every poll. The Trunk note 7342407919
+  stands at 403 characters in its
+  standing text at both polls, carrying
+  no queue status. The CodeRabbit shell
+  7342411908 stands posted first in its
+  review-in-progress form at 5,188
+  characters and edited to its final
+  form at 8,463 characters, its
+  walkthrough describing the closure
+  diff up to d5f8d at Merge Risk Low.
+  The CodeRabbit review 6148989668
+  stands COMMENTED at 4,594 characters,
+  carrying Run ID
+  a4659686-2f92-4c6e-ae34-d9559b3a96d7
+  in its run configuration, with exactly
+  one review comment. The review comment
+  (4768114585, 1,919 characters, at
+  UH-135) observes that UH-135's law as
+  stated gives the rules spelling onto
+  the output file the never-writes
+  refusal at any count, while
+  battery22's W22 cells that same
+  output-targeting chain at 41 splices
+  refusing as not found; it stands
+  valid, and the repair stands confined
+  in this completion, UH-135's sentence
+  now qualifying the never-writes
+  refusal to spellings that resolve
+  within the forty-splice budget, not
+  argued on the PR. A CodeRabbit summary
+  append of 561 characters stands on the
+  closure head's body (the banked body
+  reads at 11,005 characters at the
+  first poll and 11,566 at the second
+  against the composed 11,005), cured by
+  the body's re-patch whole at this
+  completion head. The closure head's
+  hosted checks stand completed whole at
+  seven runs: the gate check twice at
+  success, CodeQL at success, CodeRabbit
+  at success, and Analyze for actions,
+  python, and rust at success. The
+  environmental events of the round
+  stand as follows, each in its own
+  clause. The base gate's first launch's
+  background session delivered a
+  completion report of exit 0 while its
+  flock stood still queued behind the
+  sb45 lane's build-slot hold (holding
+  since 2026-12-02T05:39Z) and the gate
+  log stood at 0 bytes with no target
+  directory standing; that delivery
+  stands rejected as evidence at this
+  hand, no figure in this round rests on
+  it, and the queued flock stands killed
+  at this hand. The base gate's second
+  launch, by a setsid-detached pattern,
+  did not stand, its process gone at the
+  next check with no banks landed. The
+  base gate's third launch queued about
+  sixty-seven minutes behind the same
+  slot hold, acquired the slot at
+  2026-12-02T08:31:16Z, and ran green
+  whole. A write fault wave on the
+  volume ran from about
+  2026-12-02T08:37Z to the service
+  restart at about 09:47Z, refusing
+  content writes with EPERM in a
+  fluctuating pattern whose measured
+  shape stands as follows: a Python
+  process's write stood refused on every
+  fd (files it created standing at 0
+  bytes, its stdout redirected to a file
+  landing nothing), while shell, dd,
+  head, tee, perl, and node writes
+  landed in open moments, one shell
+  redirection also stood refused inside
+  the same window, and file-tool writes
+  landed throughout. The wave killed the
   base differential's first run at its
-  thirteenth case, and a service restart
-  inside the wave killed the split
-  runner's session, the differential and
-  the runner both standing re-run or
-  relaunched whole after the wave
-  lifted. Item 3 stands PASSING,
-  verified in UH-132, and stands not
-  repaired. UH-54, the description's
-  bluepencil-verbs clause, stands open
-  as David's call, carried by name here,
-  not repaired, not blocking. No README
-  change stands in this round.
+  thirteenth case, twelve cases ok, the
+  failed run's log banked at
+  logs/differential-try1.log with no
+  figure resting on it, and the
+  differential stands re-run whole after
+  the wave lifted. A service restart at
+  about 2026-12-02T09:47Z killed the
+  split runner's session inside the wave
+  with batteries 12 to 19 banked whole
+  at try 1; the runner stands relaunched
+  whole after the wave lifted, noting
+  the eight banked units and running the
+  remaining six units at try 1. The
+  round's negatives stand in full as
+  follows. The codespace base gate and
+  the codespace head gate never ran, the
+  codespace standing refused on the
+  account billing disallowance at this
+  round's single banked probe, and that
+  stands as the round's stated
+  limitation at UH-134; nothing unrun is
+  stated as passed. Item 3 stands
+  PASSING, verified in UH-132, and
+  stands not repaired. UH-54, the
+  description's bluepencil-verbs clause,
+  stands open as David's call, carried
+  by name here, not repaired, not
+  blocking. No README change stands in
+  this round.
