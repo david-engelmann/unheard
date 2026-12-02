@@ -3599,3 +3599,661 @@ in the round dossier.
   final head's step 0 account rides into
   Round 20's read-back item in the
   remedy's form.
+
+## Round 20. The read-back, the standing regression, the gate, and the spelled-output surface (UH-120 to UH-125)
+
+- UH-120. The owed read-back of PR 31's
+  record, read back whole through the
+  API, its owner completion record and
+  landing comment included, and of PR 33
+  whole. PR 31 stands merged at
+  c8cbb691, its single parent 627b10b6,
+  the merge tree a546db96 identical to
+  the completion head tree, and the
+  README on main carrying no rounds
+  ledger line, the count standing in
+  UH-119. Its chain stands at slice
+  36c66ea6 carrying CONTRACT.md alone
+  (UH-114 to UH-118), closure e3544cbb
+  carrying CONTRACT.md and README.md,
+  and completion af48e9a4 carrying
+  CONTRACT.md alone, the head af48e9a4
+  at tree a546db96; the correction
+  2ae0a3f8, carrying CONTRACT.md alone
+  and confined to UH-119's body-edit
+  sentence, stands pushed on
+  refine/uh-round19 and never landed as
+  itself. The body stands in its final
+  form at 15,162 characters, the lane's
+  hand-off body at 11,763 characters
+  with the owner completion record
+  appended to it, and the census at this
+  read-back is four issue comments, one
+  review, and one review comment: the
+  Trunk merged note 7290145516 at 113
+  characters in its settled form (at the
+  closure census it stood at 403
+  characters in its waiting form), the
+  CodeRabbit shell 7290149495, the
+  lane's merge comment 7290369077 at 12
+  characters, posted
+  2026-11-30T20:04:35Z, and the owner's
+  landing comment 7291550332 at 3,073
+  characters, which charges this round;
+  every censused comment's text stands
+  banked whole in this round's scratch.
+  The review 6119528521 stands COMMENTED
+  with exactly one review comment,
+  4744700696 at 2,451 characters on this
+  CONTRACT, repaired in the completion
+  commit confined to UH-117's agreement
+  sentence. This entry carries PR 31's
+  final head step 0 account in the
+  remedy's form: the final head is the
+  correction head 2ae0a3f8, and UH-119's
+  account stands scoped to the closure
+  head. At the completion head af48e9a4
+  the shell 7290149495 stands
+  re-rendered under Run ID
+  670957ab-0453-4708-b151-ff33a2ebabc4
+  at 11,785 characters (11,799 UTF-8
+  bytes), last edited
+  2026-11-30T20:10:00Z, reviewing the
+  completion diff e3544cbb to af48e9a4,
+  four pre-merge checks passed and none
+  failed, and Merge Risk Low, banked
+  whole at two polls under distinct
+  filenames, no new review or review
+  comment posted, and the repaired
+  comment standing outdated at 2,451
+  characters; the hosted checks on
+  af48e9a4 stand completed whole, the
+  gate check success twice, Analyze
+  (actions), Analyze (python), and
+  Analyze (rust) success, CodeQL
+  success, and CodeRabbit neutral. At
+  the correction head 2ae0a3f8 the shell
+  stands unre-rendered in its af48e9a4
+  form across three further polls, each
+  banked whole under its own filename,
+  no new review or review comment
+  stands, and the gate check stands
+  completed success (the ci run of
+  2026-11-30T20:20:13Z); at this
+  read-back's hand the shell stands live
+  at 11,785 characters, last edited
+  2026-11-30T20:10:00Z, unchanged from
+  the correction polls. The charges the
+  landing comment lays on this round
+  stand discharged as follows, each in
+  its line. The append: CodeRabbit
+  appended its release-notes block (##
+  Summary by CodeRabbit) to the end of
+  PR 31's body, after the Review
+  readiness block, the append standing
+  at 641 characters in the body as read
+  back whole at the final hand and
+  banked in the Round 19 scratch. The
+  false sentence and its cure: UH-119 as
+  landed stated that CodeRabbit made no
+  edit to the PR body's text at the
+  closure head, which was false; the
+  correction commit 2ae0a3f8 replaced
+  that sentence, confined to it, but
+  never landed, and the owner carried
+  the identical corrected sentence onto
+  main as PR 33 (branch
+  docs/uh119-correction, head 79713cf8,
+  CONTRACT.md alone at 17 additions and
+  4 deletions), which stands merged at
+  8bae8d15, its single parent c8cbb691,
+  so the CONTRACT on main carries the
+  true account and the false sentence
+  stands nowhere on main. The
+  queue-merge event: the Trunk queue
+  merged the validated completion head
+  af48e9a4 while the branch ref already
+  stood at the correction commit
+  2ae0a3f8, which is why the correction
+  never landed as itself. The landed
+  body's misstatements, stated by name
+  so the body's account stands corrected
+  in the record: its Summary counts the
+  chain at four commits (slice, closure,
+  completion, and correction) and its
+  What lands list names the correction
+  as landing, where the landed chain is
+  three, the correction never having
+  landed as itself; and its Review
+  readiness block names 2ae0a3f8 as the
+  reviewed head (Reviewed head SHA
+  2ae0a3f83bd4988d42b8669b1d3aee961d6ba312)
+  while the tree that landed is
+  af48e9a4's; every figure in the body
+  traces to the landed head's banks, the
+  misstatements are confined to the
+  chain's naming, and the owner
+  completion record appended to the body
+  corrects both points. PR 33's own
+  record stands read whole: its body at
+  1,373 characters, its census at three
+  issue comments (the Trunk note
+  7291204996 at 113 characters, the
+  owner's merge comment 7291205157 at 12
+  characters, and the CodeRabbit shell
+  7291206824 at 4,736 characters, each
+  banked whole in this round's scratch),
+  zero reviews, and zero review
+  comments; its shell stands in its
+  rate-limited form, no review run, so
+  no finding stands on PR 33 to
+  disposition. Item 3 at this hand
+  stands PASSING on its byte-identity
+  limb, verified in its three homes at
+  this round's own hand: the repository
+  description, README line 3, and the
+  Cargo.toml description field
+  byte-identical at 169 characters each.
+  UH-54, the description's
+  bluepencil-verbs clause, stands open
+  as David's call and is carried by name
+  in UH-125, not repaired.
+
+- UH-121. The standing regression, in
+  the contracted forms, measured at the
+  base (main 8bae8d15, its tree 586a9efb
+  fetched blob by blob through the API
+  and verified blob for blob against the
+  API tree before any cell was trusted,
+  31 blobs with every git id verified;
+  the pairing re-verified at the
+  completion lane's hand,
+  pairing20.log). The oracle pairing
+  stands as UH-65 verifies it: the
+  archive of the Python final commit
+  03658d9, tree ffa48f27, verified blob
+  for blob against the driven copy at
+  this round's hand (22 blobs, no
+  mismatches), and its own suite passing
+  28. battery10 passes whole: ALL PASS,
+  the realistic corpus at 235 rules, 24
+  tapes, 5,276 events, and 42,941
+  observations over an 8,181,065-byte
+  document. battery11 stands at its
+  settled posture: 18 PASS, and exactly
+  the two settled cells X989 and X990
+  failing against the Round 11
+  instrument's refusal expectation while
+  both arms land the write by head-link
+  replacement at exit 0, read as the
+  settled mis-specification from PR 13's
+  landing, not a conviction; X991 and
+  X992 stand in the crash class, the
+  sequential-splice cell stands as
+  contracted, and the entropy cells E1
+  to E5 and the joint cells J1 and J2
+  pass. battery12 stands whole at
+  UH-83's contracted dispositions:
+  eighteen PASS lines, FAILURES: 0.
+  battery13 stands whole at UH-85's
+  dispositions: R1 to R8 all PASS with
+  the variants-equal-control
+  cross-check, FAILURES: 0. battery14
+  stands whole at UH-90's dispositions:
+  T1 to T8 all PASS with both
+  cross-checks, FAILURES: 0. battery15
+  stands whole at UH-95's dispositions:
+  V1 to V9 all PASS with both
+  cross-checks, FAILURES: 0. battery16
+  stands whole at UH-100's dispositions:
+  L1 to L9 all PASS with both
+  cross-checks, FAILURES: 0. battery17
+  stands whole at UH-106's dispositions:
+  K1 to K9 all PASS with both
+  cross-checks, FAILURES: 0. battery18
+  stands whole at UH-111's dispositions:
+  M1 to M9 all PASS with both
+  cross-checks, FAILURES: 0. battery19
+  stands whole at UH-117's dispositions:
+  W1 to W11 all PASS with both
+  cross-checks, FAILURES: 0. The
+  differential harness stands at 15
+  cases and 134 steps, running clean
+  against the base build (0 failures,
+  exit 0), the harness file unmodified
+  at sha256 110042d6 with its hash
+  banked before and after the run, and
+  is unchanged this round: no case
+  convicted, so no case was added; its
+  run against the head build stands in
+  UH-122. The units stand banked under
+  their own logs with the runner's
+  accounting in logs/exits-split20.txt:
+  the original lane banked batteries 12
+  to 16 at try 1 before standing silent,
+  and the completion lane banked the
+  rest, batteries 17, 18, 19, 10, and 11
+  each at try 1. Two environmental
+  events stand recorded here. The
+  differential's first run died in
+  fixture construction on this box's
+  disk quota (Errno 122) at the
+  990-splice case's chain building,
+  under concurrent battery runs, its
+  partial log banked at
+  differential_base_tmp.log; the run
+  banked whole here ran alone after the
+  spent battery work directories were
+  cleaned from this scratch, its log at
+  logs/differential.log. The oracle
+  suite's runner tries failed in seconds
+  each on this box's Python path (no
+  module named pytest for the root exec
+  user), no figure resting on them; the
+  suite as banked ran by hand with the
+  user site-packages directory named on
+  PYTHONPATH and passed 28 whole, the
+  hand run noted in the exits file, on
+  Round 19's pattern. battery11's single
+  try ran about five minutes under the
+  volume's quota pressure and banked
+  whole at the settled posture.
+
+- UH-122. The gate. This round's base
+  gate ran whole in a GitHub codespace
+  under the rotation rule (David's
+  order, adopted 2026-11-30), not on
+  this box: unheard-build, codespace
+  unheard-build-gpwpqq576j7fwwg4,
+  created in Round 19 and stopped since,
+  its toolchain standing from Round 19
+  (rustup with --default-toolchain none
+  and toolchain 1.91.1 set as its
+  default; the repo carries no
+  rust-toolchain.toml). The start stood
+  refused at attempts 1 to 9 on the
+  fleet two-machine cap, each attempt
+  banked in cs_start20_attempts.log, and
+  started at attempt 10 (CS_OK at
+  2026-11-30T21:32:36Z, the machine
+  standing started at
+  2026-11-30T21:33:02Z). The base gate
+  ran whole at the codespace's first
+  launch (instant 2026-11-30T21:36:57Z
+  on csbase20_launch1_instant.txt): the
+  gate log copied back at
+  logs/gate-base20.log reads gate start
+  2026-11-30T21:37:10Z, cargo test 33
+  passed and 0 failed (4 unit, 24
+  scoring, 5 shapes) with TEST_EXIT 0,
+  clippy with warnings denied at
+  CLIPPY_EXIT 0, fmt at FMT_EXIT 0, and
+  gate end 2026-11-30T21:37:29Z, the
+  base binary at sha256 cb79276e and
+  1,577,688 bytes, byte-identical to
+  Round 19's codespace binary as it
+  stands, copied back to this round's
+  scratch and verified byte-equal there.
+  The head gate stands
+  environment-blocked in the codespace:
+  codespaces stand blocked account-wide
+  on an HTTP 402 billing disallowance,
+  the completion lane's own probe
+  (instant 2026-12-01T22:33:46Z on
+  cs_probe20_completion_instant.txt, its
+  output banked at
+  cs_probe20_completion.log) reading the
+  disallowance in its own words, so no
+  codespace start stands available to
+  this round's head gate and no figure
+  in this round rests on one. The head
+  tree's gate ran instead by the local
+  build-slot fallback the round's
+  charges allow on outright codespace
+  failure, stated here, in UH-125, and
+  in the body: the closure tree gated
+  locally on this box under the
+  serialized build slot (flock on the
+  lane lock, one heavy build at a time,
+  the codespace gate script run against
+  the local tree and a per-lane target),
+  launch instant 2026-12-01T23:19:49Z on
+  gate_head_local_instant.txt, the gate
+  log at logs/gate-head20-local.log
+  reading gate start
+  2026-12-01T23:22:26Z, cargo test 33
+  passed and 0 failed (4 unit, 24
+  scoring, 5 shapes) with TEST_EXIT 0,
+  clippy with warnings denied at
+  CLIPPY_EXIT 0, fmt at FMT_EXIT 0, and
+  gate end 2026-12-01T23:26:56Z, the
+  local head binary at sha256 8ed5606c
+  and 1,579,944 bytes, not
+  byte-identical to the codespace base
+  binary, as a local build stands
+  against a codespace build. The closure
+  tree gated there differs from the
+  completion tree pushed here only in
+  CONTRACT.md (this item's own
+  final-form account, UH-124's
+  guard-limb scoping, and UH-125's full
+  account), every code file
+  blob-identical between the two trees.
+  The differential at the head build
+  stands at logs/differential-head.log
+  (15 cases, 134 steps, 0 failures, exit
+  0, its first two lines reading
+  8ed5606c and 8ed5606c, the port path
+  restored to the base binary after the
+  run), and the Quickstart capture
+  stands at 1,687 bytes at both trees,
+  byte-identical to the README block and
+  to each other, exits 0. The merge
+  verdict stands on hosted green on the
+  exact head plus the three reviews
+  under the fleet's Actions-first rule.
+  The gate banks this item's account
+  covers stand as follows, its list
+  scoped to the codespace start, base
+  gate, probe, and fallback chains this
+  item states: cs_start20_instant.txt,
+  cs_start20_driver.log at zero bytes,
+  cs_start20_attempts.log,
+  csbase20_launch1_instant.txt,
+  logs/gate-base20.log,
+  cs_probe20_completion_instant.txt,
+  cs_probe20_completion.log,
+  gate_head_local_instant.txt,
+  logs/gate-head20-local.log, and
+  logs/differential-head.log.
+
+- UH-123. The spelled-output surface:
+  the score CLI's -o/--output path where
+  the spelling itself carries symlinks,
+  the resolver walk's spelled
+  constructions, measured fresh against
+  the Python oracle, a surface no
+  earlier item contracts in its scoped
+  form: every prior family ran with no
+  symlink standing anywhere in any
+  cell's paths (battery19's plain
+  constructions of UH-117) or celled the
+  walk only at battery11's splice
+  boundary and guard postures (UH-73's
+  nested chains naming the output at 989
+  to 992 splices and its sequential
+  600+600 spelling). The fixed inputs
+  are the synthetic rules file and the
+  synthetic tape alone, so the control
+  document is the Quickstart document;
+  each arm ran in its own identical cell
+  directory built by the same builder,
+  symlinks standing only where a cell's
+  own construction puts them. The twins
+  agreed in every cell under the
+  family's normalization, stated once
+  here: exit code, stderr bytes, and
+  stdout bytes compared exactly; the
+  named file's bytes and the resulting
+  trees compared once the port's version
+  line is stripped, the trees with links
+  recorded by their targets, so a
+  replaced head link shows as exactly
+  one changed entry. The family stands
+  proposed in the lane record before any
+  run, and its cells stand amended on
+  the exploratory probes' evidence
+  before the gated run, the amendments
+  recorded in the lane record: Y4 and Y5
+  re-contracted as refusal cells where
+  the probes measured refusals, Y9 and
+  Y10 contracted as landing cells, and
+  Y13 to Y16 added with the through
+  boundary pinned exactly. The family
+  stands at 16 of 16 cells at its gated
+  run with FAILURES: 0 and its
+  cross-check passing, the
+  landed-equal-control check holding
+  over 18 landed documents compared, and
+  the one-changed-entry check standing
+  built into every landing head cell's
+  own assertions. Y1, the control in a
+  plain spelling, lands the control
+  document at exit 0. The head spellings
+  land by head-link replacement at exit
+  0, exactly the head entry changed and
+  every other link and file standing at
+  its seeded bytes: Y2 (one splice to an
+  existing plain file), Y3 (two
+  splices), Y6 (dangling, its target
+  still absent after the landing), and
+  Y11 (a chain of 990 splices, the guard
+  resolving and the head link replaced).
+  Y4 (a head spelling resolving onto the
+  rules input) and Y5 (a head spelling
+  resolving onto a tape file) refuse at
+  exit 1 with the never-writes line on
+  both arms, nothing landed and the tree
+  untouched: the guard resolves a head
+  spelling onto its target and refuses
+  where the target is an input, and
+  head-link replacement lands only where
+  the resolved target is not an input.
+  Y12 (a chain of 991 splices) stands in
+  the crash class on both arms, the port
+  exiting 1 silently and the oracle
+  exiting 1 under a RecursionError
+  traceback, nothing landed and the tree
+  untouched. The through spellings land
+  at exit 0 in the real directory: Y7
+  (one splice), Y9 (two splices), Y10
+  (ten splices), and Y15 (forty
+  splices). The through spellings refuse
+  at exit 1 with the cannot-write line
+  naming the spelled output, nothing
+  landed and the tree untouched: Y16
+  (forty-one splices), Y13 (one hundred
+  splices), and Y14 (six hundred
+  splices). The through refusal onsets
+  at exactly 41 splices in the directory
+  components, the write stage's own
+  resolution limit, distinct from the
+  guard's 990-splice walk budget of
+  UH-73. Y8 (a through spelling into the
+  tapes directory) refuses at exit 1
+  with the never-writes line on both
+  arms, the guard resolving the spelling
+  onto a path inside its inputs, nothing
+  landed and the tree untouched. The
+  gated run stands at try 2 in the
+  runner's accounting
+  (logs/exits-split20.txt), try 1 having
+  failed with its log not preserved
+  under the runner's per-try overwrite
+  and no figure resting on it; every
+  figure in this item traces to the
+  banked try 2 log (logs/battery20.log).
+  No conviction; nothing is repaired.
+  The postures in this item stand scoped
+  to the surface's cell selection.
+
+- UH-124. UH-73's head-spelling posture,
+  carried by name in UH-112 and UH-118
+  as standing on the Round 11 reviews'
+  reproduction, uncontracted by any
+  item, stands contracted in fact by
+  UH-123's cells, each limb named with
+  the cells that contract it. The head
+  limb (a head spelling replaces the
+  chain's head link itself and lands at
+  exit 0 on both sides) stands
+  contracted by Y2, Y3, Y6, and Y11, and
+  refined by Y4 and Y5: replacement
+  lands only where the resolved target
+  is not an input, and where a head
+  spelling resolves onto an input the
+  guard refuses at exit 1 with the
+  never-writes line, nothing landed. The
+  through limb (a through-chain spelling
+  refuses at the write) stands
+  contracted and refined by Y7, Y9, Y10,
+  Y15, Y16, Y13, and Y14: a through
+  spelling lands in the real directory
+  at one, two, ten, and forty splices,
+  and refuses at the write with the
+  cannot-write line at forty-one, one
+  hundred, and six hundred splices, the
+  refusal onsetting at exactly 41
+  splices in the directory components,
+  the write stage's own resolution
+  limit; and by Y8, a through spelling
+  resolving onto a path inside the
+  inputs refuses with the never-writes
+  line instead. The guard limb (the
+  guard resolves through 990 splices and
+  fails at the 991st under every
+  construction, as the posture stands
+  carried) stands contracted and refined
+  by Y11 (990 splices resolve in a head
+  chain, the head link replaced, exit 0)
+  and Y12 (the 991st failing in the
+  crash class on both arms), beside
+  UH-73's own nested-chain cells at the
+  same boundary: the 991st failure
+  stands measured for nested chains, and
+  UH-73's sequential spelling (1,200
+  splices in total at no nesting deeper
+  than 600) passes the guard, so the
+  budget counts nesting depth and not
+  splices in total. No limb of the
+  carried posture stands left scoped:
+  each stands celled in the
+  spelled-output constructions of UH-123
+  or in UH-73's own cells, and the
+  posture stands carried by name no
+  longer.
+
+- UH-125. Closure. The rounds ledger
+  line stands already removed from the
+  README under the fleet ruling of
+  2026-11-30, no README change riding
+  this round, and this CONTRACT item is
+  the record that carries the count, 20
+  of 100. The closure commit is written
+  before this round's three reviews, in
+  the standing form of UH-69, UH-77,
+  UH-82, UH-87, UH-92, UH-97, UH-102,
+  UH-108, UH-113, and UH-119, and the
+  record takes effect only when the
+  owner merges after the reviews, fixes,
+  and owner verification. Item 3 stands
+  PASSING on its byte-identity limb in
+  its three homes at 169 characters,
+  verified in UH-120 and not repaired;
+  UH-54 stands open as David's call,
+  carried by name as it stands. Step 0
+  at the closure head (PR 35, head
+  b3104339) stands as follows, every
+  censused comment's text banked whole
+  at each poll under per-form filenames
+  and a body read banked at every poll.
+  The Trunk note stands at 403
+  characters in its standing text,
+  carrying no queue status at this
+  head's polls. The CodeRabbit
+  walkthrough stands posted first in its
+  review-in-progress form at 5,188
+  characters and edited to its final
+  form at 8,582 characters. The
+  CodeRabbit review stands COMMENTED at
+  4,072 characters, carrying two
+  actionable comments and no others. The
+  first inline comment (1,980
+  characters, at UH-122) observes that
+  the closure head's UH-122 states its
+  fallback account in a completion form
+  the head does not contain; it stands
+  cured by this completion form itself,
+  which carries the fallback gate's run,
+  results, and bank paths in full. The
+  second inline comment (3,167
+  characters, at UH-124) stands valid:
+  the guard limb as carried states the
+  991st failure under every
+  construction, where UH-73 measures
+  that failure for nested chains and its
+  sequential spelling passes the guard;
+  it stands fixed in this completion
+  commit, the limb scoped to nested
+  chains with the depth point stated. A
+  CodeRabbit summary append of 563
+  characters stands on the closure
+  head's body (the banked body read at
+  9,991 characters against the composed
+  9,428), and it stands cured by the
+  body's re-patch whole at the final
+  head. The closure head's hosted checks
+  stand green whole: the gate check
+  twice, CodeQL, the CodeRabbit check,
+  and Analyze for rust, actions, and
+  python, each completed at success. The
+  round's environmental events stand as
+  follows, each in its own clause. A
+  service restart crossed the original
+  lane's first base-tree extraction, and
+  the extraction stands re-run whole and
+  verified complete. The original build
+  lane stood silent from
+  2026-11-30T21:42Z, and a completion
+  lane seated by the owner carried the
+  round from its banked record, no
+  completed work redone. The codespace
+  start stood refused at attempts 1 to 9
+  on the fleet two-machine cap and
+  started at attempt 10, and the base
+  gate ran whole at its first launch.
+  Codespaces then stood blocked
+  account-wide on an HTTP 402 billing
+  disallowance, and the completion
+  lane's single probe read the
+  disallowance in its own words, the
+  codespace head gate standing unrun as
+  this round's stated limitation. The
+  differential's first run died in
+  fixture construction on this box's
+  disk quota, and its banked runs ran
+  alone after the spent battery work
+  directories were cleaned from the lane
+  scratch. battery20's try 1 failed with
+  its log not preserved under the
+  runner's per-try overwrite, and the
+  family's figures rest on the banked
+  try 2 alone. The oracle suite's runner
+  tries failed in seconds on this box's
+  Python path, and the suite stands
+  banked from a hand run with the user
+  site-packages directory named on
+  PYTHONPATH. battery11's single try ran
+  about five minutes under the volume's
+  quota pressure and banked whole. The
+  head gate ran locally under the
+  serialized build slot, its launch
+  instant and the gate log's own start
+  standing about three minutes apart
+  behind another lane's build. The
+  round's negatives stand in full: no
+  cell of any battery convicted either
+  side of anything; no code stands
+  repaired; no README change rides this
+  round; item 3 stands not repaired, its
+  limb passing; UH-54 stands not
+  repaired; the codespace head gate
+  stands unrun; and no gate ran on the
+  slice tree, the fallback having gated
+  the closure tree. This item's account
+  in this form stands scoped to the
+  closure head and to the completion
+  commit that carries it; the final
+  head's step 0 account rides into Round
+  21's read-back item in the remedy's
+  form.
