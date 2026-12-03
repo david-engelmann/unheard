@@ -340,7 +340,7 @@ in the round dossier.
   the sibling composite UH-25 sketched.
 - UH-28. Round 5 repairs the deleted-working-
   directory shape at the output guard, filed by
-  secondbill's Round 4 red team and carried in
+  muda's Round 4 red team and carried in
   this line's owed file: from a deleted working
   directory, a relative output spelling makes
   the interpreter's resolve raise uncaught (the
@@ -383,8 +383,8 @@ in the round dossier.
   directory under a tail, the collapsed
   spellings, and the boundary pins, against
   the oracle. Second, the temp placement law
-  (measured in secondbill's Round 5 and the
-  Round 6 rounds of retroforge, wallofwrong,
+  (measured in muda's Round 5 and the
+  Round 6 rounds of retroforge, tetlock,
   and bluepencil): the oracle's write creates
   its temp through tempfile.mkstemp, which
   absolutizes the parent lexically (cwd join,
