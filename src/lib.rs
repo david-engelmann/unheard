@@ -29,6 +29,7 @@ pub mod failure;
 pub mod helptext;
 pub mod inventory;
 pub mod json;
+pub mod mcp;
 pub mod pyrepr;
 pub mod render;
 pub mod repr_table;

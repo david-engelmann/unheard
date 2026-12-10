@@ -1,0 +1,39 @@
+{
+  "name": "unheard",
+  "version": "0.2.0",
+  "description": "Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork.",
+  "author": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/unheard/",
+  "repository": "https://github.com/david-engelmann/unheard",
+  "license": "MIT",
+  "keywords": ["agents", "evaluation", "obedience", "rules", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": {
+    "unheard": {
+      "command": "unheard",
+      "args": ["mcp"]
+    }
+  },
+  "interface": {
+    "displayName": "unheard",
+    "shortDescription": "Deterministic obedience scorer for AGENTS.md, CLAUDE.md, and standing agent rules",
+    "longDescription": "Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork.",
+    "developerName": "david-engelmann",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "websiteURL": "https://david-engelmann.github.io/unheard/",
+    "privacyPolicyURL": "https://david-engelmann.github.io/unheard/security.html#privacy-notice",
+    "termsOfServiceURL": "https://david-engelmann.github.io/unheard/security.html#terms-of-use",
+    "defaultPrompt": [
+      "Inspect this AGENTS.md file to see which standing rules are checkable vs unmeasured",
+      "Score examples/rules.md against examples/tapes and summarize every violation with tape digest and seq",
+      "Validate this flighttape 1.0 JSON file and compute its canonical Form 1 SHA-256 digest"
+    ],
+    "composerIcon": "./docs/media/icon.png",
+    "logo": "./docs/media/icon.png",
+    "screenshots": ["./docs/assets/social-card.png"]
+  }
+}

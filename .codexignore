@@ -1,0 +1,8 @@
+# Paths a Codex scanner or packager skips, the build output a clone collects.
+target/
+.venv/
+.cargo-home/
+playground/pkg/
+playground/target/
+playground/web/pkg/
+book/book/

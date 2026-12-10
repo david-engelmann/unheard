@@ -5648,3 +5648,13 @@ in the round dossier.
   schemas (`schema/observations.schema.json`, `schema/inspect.schema.json`),
   and the multi-tape synthetic walkthrough under `examples/`.
   Tests, `tests/test_ergonomics.rs`.
+
+## Launch Wave 3. Read-Only MCP Server and Multi-Client Plugins (UH-140)
+
+- UH-140. Adds `unheard mcp`, a zero-dependency stdio JSON-RPC 2.0
+  Model Context Protocol server exposing four strictly read-only tools
+  (`inspect_rules`, `score_rules`, `validate_tape`, `list_shapes`) with
+  `readOnlyHint: true` and `openWorldHint: false`, `unheard mcp-config`
+  for `claude-code`, `codex`, and `cursor`, multi-client plugin manifests
+  (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`), `skills/unheard/SKILL.md`,
+  and the `plugin-scan` `100/100` CI gate. Tests, `tests/test_mcp.rs`.

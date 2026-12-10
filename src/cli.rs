@@ -21,6 +21,7 @@ use crate::emit::{dumps_document, Mode};
 use crate::failure::Failure;
 use crate::helptext::*;
 use crate::inventory::parse_rules;
+use crate::mcp::{mcp_config_for, run_stdio_server, SUPPORTED_CLIENTS};
 use crate::pyrepr::repr_text;
 use crate::render::{
     build_inspect_document, render_inspect_table, render_score_github, render_score_markdown,
@@ -320,6 +321,26 @@ const COMPLETIONS_SPEC: SubSpec = SubSpec {
     positionals: &["shell"],
     options: &[HELP_OPT],
     required: &[("shell", true)],
+};
+
+const MCP_SPEC: SubSpec = SubSpec {
+    command: "mcp",
+    usage: MCP_USAGE,
+    prog: "unheard mcp",
+    help: MCP_HELP,
+    positionals: &[],
+    options: &[HELP_OPT],
+    required: &[],
+};
+
+const MCP_CONFIG_SPEC: SubSpec = SubSpec {
+    command: "mcp-config",
+    usage: MCP_CONFIG_USAGE,
+    prog: "unheard mcp-config",
+    help: MCP_CONFIG_HELP,
+    positionals: &["client"],
+    options: &[HELP_OPT],
+    required: &[("client", true)],
 };
 
 /// Take the value for an option: a glued form wins,
@@ -687,11 +708,17 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
             if token.text.units() == Text::from_str("completions").units() {
                 return parse_sub(&COMPLETIONS_SPEC, &tokens[index + 1..], &extras);
             }
+            if token.text.units() == Text::from_str("mcp").units() {
+                return parse_sub(&MCP_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("mcp-config").units() {
+                return parse_sub(&MCP_CONFIG_SPEC, &tokens[index + 1..], &extras);
+            }
             return parse_error(
                 TOP_USAGE,
                 "unheard",
                 &format!(
-                    "argument command: invalid choice: {} (choose from 'score', 'inspect', 'completions')",
+                    "argument command: invalid choice: {} (choose from 'score', 'inspect', 'completions', 'mcp', 'mcp-config')",
                     repr_text(&token.text)
                 ),
             );
@@ -1652,6 +1679,34 @@ fn run_completions(parsed: &SubParsed) -> i32 {
     }
 }
 
+fn run_mcp_config(parsed: &SubParsed) -> i32 {
+    let client = parsed.positionals[0].as_str().unwrap_or_default();
+    match mcp_config_for(&client) {
+        Some(snippet) => match print_help(snippet) {
+            ParseOutcome::Exit(code) => code,
+            ParseOutcome::Run(_) => 0,
+        },
+        None => {
+            let choices = SUPPORTED_CLIENTS
+                .iter()
+                .map(|c| format!("'{c}'"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            match parse_error(
+                MCP_CONFIG_USAGE,
+                "unheard mcp-config",
+                &format!(
+                    "argument client: invalid choice: {} (choose from {choices})",
+                    repr_text(&parsed.positionals[0])
+                ),
+            ) {
+                ParseOutcome::Exit(code) => code,
+                ParseOutcome::Run(_) => 2,
+            }
+        }
+    }
+}
+
 fn os_error_text(err: &std::io::Error) -> String {
     match err.raw_os_error() {
         Some(_) => format!(
@@ -1674,6 +1729,8 @@ pub fn run_cli() -> i32 {
             "score" => run_score(&parsed),
             "inspect" => run_inspect(&parsed),
             "completions" => run_completions(&parsed),
+            "mcp" => run_stdio_server(),
+            "mcp-config" => run_mcp_config(&parsed),
             _ => 2,
         },
         ParseOutcome::Exit(code) => code,
