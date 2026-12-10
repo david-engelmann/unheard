@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  gate:
+  os-gate:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     permissions:
@@ -90,3 +90,13 @@ jobs:
           min_score: "100"
           fail_on_severity: "medium"
           pr_comment: "off"
+
+  gate:
+    name: gate
+    needs: [os-gate, docs-and-package, deny, plugin-scan]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: All required CI gates passed
+        run: echo "All 3-OS, rustdoc, wasm32, deny, and plugin-scan checks passed"
