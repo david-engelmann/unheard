@@ -5683,3 +5683,12 @@ in the round dossier.
   with measured `v0.2.0` release benchmarks, 12-chapter searchable `mdBook`
   under `book/`, and `.github/workflows/docs.yml` deploying the handbook,
   WASM Obedience Lab, and rustdoc API reference to GitHub Pages.
+
+## Launch Wave 6. Release Automation, Installers, and Homebrew (UH-143)
+
+- UH-143. Adds `.github/workflows/release.yml` building five platform
+  release archives with `.sha256`, `SHA256SUMS.txt`, SLSA build provenance,
+  GitHub Release publishing, and idempotent `crates.io` OIDC publishing
+  with `workflow_dispatch` tag re-drive; adds checksum-verifying
+  `install.sh` and `install.ps1` and Homebrew packaging under
+  `packaging/homebrew/`.
