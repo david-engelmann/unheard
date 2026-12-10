@@ -75,7 +75,7 @@ fn score_formats_and_fail_on_violations() {
         "table",
     ]);
     assert_eq!(code, 0);
-    assert!(table_out.contains("unheard v0.2.0"));
+    assert!(table_out.contains(&format!("unheard v{}", env!("CARGO_PKG_VERSION"))));
     assert!(table_out.contains("prohibit-tool"));
     assert!(table_out.contains("unmeasured"));
     assert!(table_out.contains("unexercised"));

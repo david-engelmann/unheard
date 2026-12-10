@@ -7,13 +7,13 @@ Install from Crates.io, `cargo-binstall`, Homebrew, or prebuilt SHA256-verified 
 ```sh
 cargo install unheard --locked
 cargo binstall unheard
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.1/install.sh | sh
 ```
 
 Windows PowerShell (`x86_64-pc-windows-msvc`):
 
 ```powershell
-irm https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.1/install.ps1 | iex
 ```
 
 Verify the binary:
