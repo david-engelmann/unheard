@@ -17,14 +17,17 @@ pub struct Text(pub Vec<u16>);
 
 impl Text {
     #[allow(clippy::should_implement_trait)]
+    /// The UTF-16 units of `value`.
     pub fn from_str(value: &str) -> Text {
         Text(value.encode_utf16().collect())
     }
 
+    /// Text holding `units` as given, lone surrogates included.
     pub fn from_units(units: Vec<u16>) -> Text {
         Text(units)
     }
 
+    /// The UTF-16 units.
     pub fn units(&self) -> &[u16] {
         &self.0
     }
@@ -36,17 +39,29 @@ impl Text {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+/// A JSON value as a tape is read into it or an observations document is
+/// built from it.
 pub enum Value {
+    /// JSON `null`.
     Null,
+    /// JSON `true` or `false`.
     Bool(bool),
+    /// An integer, held exactly as its decimal digits.
     Int(String),
+    /// A number that is not an integer literal, including NaN and the
+    /// infinities.
     Float(f64),
+    /// A string, as UTF-16 units.
     Str(Text),
+    /// An array, in order.
     Array(Vec<Value>),
+    /// An object, as its entries in order.
     Object(Vec<(Text, Value)>),
 }
 
 impl Value {
+    /// The value under `key` when this is an object. With a duplicate key,
+    /// the last entry wins.
     pub fn get(&self, key: &str) -> Option<&Value> {
         // A Python dictionary's lookup: the reader
         // collapses a duplicate key onto its first
@@ -63,6 +78,7 @@ impl Value {
         }
     }
 
+    /// The items when this is an array.
     pub fn as_array(&self) -> Option<&Vec<Value>> {
         match self {
             Value::Array(items) => Some(items),
