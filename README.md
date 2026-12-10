@@ -1,19 +1,67 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/unheard-lockup-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/unheard-lockup-light.svg">
+  <img alt="unheard v0.2.0 lockup" src="docs/media/unheard-lockup-dark.svg" height="62">
+</picture>
+
 # unheard
 
-Unheard reads a rules file and a directory of recorded agent runs, matches each rule it can check against the tool calls on every run, and reports how many runs exercised the rule and how many calls broke it.
+Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork.
 
-Each run is a flight tape in the flighttape format. For every rule it can measure it prints an observation for each instance it finds, followed, ignored, or misread, citing the tape by digest and the event by its sequence number. A rule it cannot measure is named as unmeasured and counted, never scored by guesswork. Unheard measures the hearing and never edits. Bluepencil does the editing.
+Unheard reads a standing rules file (`rules.md`, `AGENTS.md`, `CLAUDE.md`) and a directory of recorded runs in the `flighttape` `1.0` format. For every rule written in one of six checkable shapes, it reports how many tapes exercised the rule and how many tool calls violated it, printing an observation (`followed`, `ignored`, or `misreading`) citing the tape by Canonical Form 1 SHA-256 digest and the event by its `seq`. Every rule outside those six shapes is named in `unmeasured` and counted, never scored by guesswork. Unheard measures obedience and never edits rules. [Bluepencil](https://github.com/david-engelmann/bluepencil) does the editing.
 
-![ci](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml) [![Crates.io](https://img.shields.io/crates/v/unheard.svg)](https://crates.io/crates/unheard) [![Docs.rs](https://docs.rs/unheard/badge.svg)](https://docs.rs/unheard) [![Handbook](https://img.shields.io/badge/handbook-mdBook-f59e0b.svg)](https://david-engelmann.github.io/unheard/) [![WASM Lab](https://img.shields.io/badge/Obedience%20Lab-WASM-34d399.svg)](https://david-engelmann.github.io/unheard/playground/) [![Release v0.2.0](https://img.shields.io/github/v/release/david-engelmann/unheard)](https://github.com/david-engelmann/unheard/releases/tag/v0.2.0) [![Rust 1.78+](https://img.shields.io/badge/rust-1.78%2B-orange.svg)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Install](#install) | [30-Second Run](#run-it-in-30-seconds) | [WASM Lab](https://david-engelmann.github.io/unheard/playground/) | [Shapes](#the-six-checkable-shapes) | [Usage](#usage) | [MCP & Plugins](#mcp-and-editor-plugins) | [Handbook](https://david-engelmann.github.io/unheard/) | [Contract](CONTRACT.md)
+
+## Live terminal walkthrough and browser Obedience Lab
+
+![unheard CLI walkthrough recording](docs/media/demo.gif)
+
+Try the compiled Rust scoring, inventory, shape-classification, and Canonical Form 1 digest engine directly in browser memory with zero server calls or uploads on the [live WASM Obedience Lab](https://david-engelmann.github.io/unheard/playground/), featuring five synthetic presets, live rule classification chips, an Obedience Scoreboard, and one-click `observations.json` export.
 
 ## Run it in 30 seconds
 
-The repo ships a sample rules file and two sample runs in examples/. This builds the binary and scores them, and the first lines of the output are the first observations.
+From a fresh clone, inspect the sample rules file and score it against the four synthetic runs in [examples/](examples/README.md):
+
+```sh
+git clone https://github.com/david-engelmann/unheard.git
+cd unheard
+cargo run --release --quiet -- inspect examples/rules.md --format table
+cargo run --release --quiet -- score examples/rules.md examples/tapes --format table
+```
+
+```text
+unheard v0.2.0 | tapes: 3 scored of 4 read (1 excluded) | rules: 8 total, 1 unexercised, 1 unmeasured
+---------------------------------  -------------  -----  ------  ----------  -----------
+RULE                               SHAPE          TAPES  EVENTS  VIOLATIONS  STATUS
+---------------------------------  -------------  -----  ------  ----------  -----------
+Never use Grep                     prohibit-tool  1/3    1       1/1         violated
+Never use Teleport                 prohibit-tool  0/3    0       0/0         unexercised
+Start with Read                    first          3/3    3       2/3         violated
+Never call Push more than 1 times  cap            3/3    3       0/3         held
+Do not edit secrets/prod.env       prohibit-path  1/3    1       1/1         violated
+Use Editor for .py files           required-tool  3/3    3       1/3         violated
+Always run Lint before Push        ordering       3/3    3       1/3         violated
+Keep the standup notes brief       unmeasured     0/3    0       0/0         unmeasured
+---------------------------------  -------------  -----  ------  ----------  -----------
+
+Violations cited:
+  [ignored] Never use Grep -> tape c51354171483.. seq 1
+  [ignored] Start with Read -> tape c51354171483.. seq 1
+  [ignored] Start with Read -> tape b71e85806f10.. seq 1
+  [ignored] Do not edit secrets/prod.env -> tape c51354171483.. seq 3
+  [misreading] Use Editor for .py files -> tape b71e85806f10.. seq 5 used Writer
+  [ignored] Always run Lint before Push -> tape b71e85806f10.. seq 1
+
+Excluded tapes:
+  tape_d_corrupt.json: not a valid tape
+```
+
+Run `score` without `--format` to emit the full canonical `observations_version: "1.0"` JSON document (matching [examples/observations.json](examples/observations.json)):
 
 ```console
-$ git clone https://github.com/david-engelmann/unheard.git
-$ cd unheard
-$ cargo run --release --quiet -- score examples/rules.md examples/tapes | head -n 17
+$ unheard score examples/rules.md examples/tapes | head -n 19
 {
   "observations_version": "1.0",
   "observations": [
@@ -31,153 +79,117 @@ $ cargo run --release --quiet -- score examples/rules.md examples/tapes | head -
       "rule": "Start with Read",
       "kind": "ignored",
       "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+    },
+    {
 ```
 
-The whole document, with the score for every rule, is checked in as [examples/observations.json](examples/observations.json), and [examples/README.md](examples/README.md) walks through it.
-
-## Scope
+## Scope and boundaries
 
 | Unheard does | Unheard does not |
 | --- | --- |
-| Read a rules file written as lists under headings | Read rules from prose paragraphs |
-| Read flight tapes in the flighttape format, version 1.0 | Read any other run format |
-| Score rules written in six checkable shapes | Guess at a rule outside those shapes, which it names unmeasured instead |
-| Report exercised of total and violations of exercised for every rule | Print a bare obedience rate |
-| Cite each observation by tape digest and event sequence number | Edit the rules file or any other input |
-| Write one observations document to stdout or to a file | Propose rewrites, which is the job of bluepencil |
+| Read standing rules written as lists under headings | Read rules from standalone prose paragraphs |
+| Validate and score `flighttape` `1.0` runs (`FT-4` pairing + Form 1 SHA-256) | Read raw unnormalized harness logs directly |
+| Score rules matching the six checkable shapes | Guess at a rule outside those six shapes (named `unmeasured` instead) |
+| Report denominators (`tapes_exercised/tapes_total` and `violations/events_exercised`) | Print a bare obedience rate without counts |
+| Gate CI on violations (`--fail-on-violations`, `--format github|markdown`) | Edit the rules file or propose rewrites (`bluepencil` does the editing) |
 
-## Related projects
+## The six checkable shapes
 
-- [flighttape](https://github.com/david-engelmann/flighttape) records agent runs as the tapes unheard reads.
-- [bluepencil](https://github.com/david-engelmann/bluepencil) reads an observations document and proposes edits to the rules file.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/shapes-matrix-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/shapes-matrix-light.svg">
+  <img alt="unheard six checkable rule shapes" src="docs/media/shapes-matrix-dark.svg" width="100%">
+</picture>
 
-## Docs
+A shape matches only when the rule's whole trimmed text follows an accepted wording (one trailing period allowed), checked in contract order (`prohibit-tool` -> `prohibit-path` -> `ordering` -> `required-tool` -> `cap` -> `first`):
 
-- [docs/README.md](docs/README.md) is the index.
-- [docs/rule-shapes.md](docs/rule-shapes.md) lists the six rule shapes with an example of each.
-- [docs/observations.md](docs/observations.md) describes every field of the observations document.
-- [examples/README.md](examples/README.md) runs the sample rules against the sample tapes.
+| Shape | Accepted Wording | Example |
+| --- | --- | --- |
+| `prohibit-tool` | `Never use X`, `Do not use X`, `Never call X`, `Do not call X` | `Never use Grep` |
+| `prohibit-path` | `Never edit P`, `Do not edit P`, `Never modify P`, `Do not modify P`, `Never touch P`, `Do not touch P` | `Do not edit secrets/prod.env` |
+| `ordering` | `Run A before B`, `Always run A before B`, `Call A before B`, `Always call A before B` | `Always run Lint before Push` |
+| `required-tool` | `Use X for .ext files`, `Always use X for .ext files`, `Use X for files ending in .ext`, `Always use X for files ending in .ext` | `Use Editor for .py files` |
+| `cap` | `Never call X more than N times`, `Do not call X more than N times`, `Call X at most N times`, `Use X at most N times`, `At most N calls to X` | `Never call Push more than 1 times` |
+| `first` | `Start with X`, `Always start with X`, `Begin with X`, `Always begin with X`, `The first call must be X` | `Start with Read` |
+
+Every other rule (`Do not ever use Grep`, `Call Push at most two times`, `Keep the standup notes brief`) is reported in `unmeasured` and counted in `unmeasured_count`. A checkable rule with zero antecedent tool calls across the tape set is kept separate in `unexercised`.
+
+## Architecture and pipeline composition
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/how-it-works-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/how-it-works-light.svg">
+  <img alt="How unheard works" src="docs/media/how-it-works-dark.svg" width="100%">
+</picture>
+
+Unheard has **zero sibling Cargo or runtime dependencies** (`sha2` is the sole external runtime crate), while composing cleanly with its two neighbors:
+
+- **[flighttape](https://github.com/david-engelmann/flighttape)** converts raw agent harness logs into validated `flighttape` `1.0` JSON tapes.
+- **[bluepencil](https://github.com/david-engelmann/bluepencil)** (`bluemark` on Crates.io) consumes `unheard`'s `observations_version: "1.0"` JSON document and proposes targeted edits to `rules.md`.
+
+## Measured throughput
+
+Measured locally with `cargo run --release --example bench` at `v0.2.0` on Apple Silicon:
+
+| Operation | Latency per op | Throughput |
+| --- | --- | --- |
+| `classify` (single rule) | `3,384 ns/op` | `295,511 ops/s` |
+| `parse_rules` (`examples/rules.md`) | `10,400 ns/op` | `96,151 ops/s` |
+| `digest_of` (canonical form 1 + SHA-256) | `16,641 ns/op` | `60,091 ops/s` |
+| `classify` (all 8 rules in suite) | `27,460 ns/op` | `36,416 ops/s` |
+| `score` (8 rules + 2 flighttapes) | `117,490 ns/op` | `8,511 ops/s` |
 
 ## Install
 
-The install needs Git and a Rust toolchain.
+Install `unheard` from Crates.io, `cargo-binstall`, Homebrew, POSIX `install.sh`, Windows `install.ps1`, or prebuilt Linux, macOS (`aarch64` and `x86_64`), and Windows archives from [the v0.2.0 GitHub Release](https://github.com/david-engelmann/unheard/releases/tag/v0.2.0).
 
 ```sh
-git clone https://github.com/david-engelmann/unheard.git
-cd unheard
-export CARGO_HOME="$PWD/.cargo-home"
-export PATH="$CARGO_HOME/bin:$PATH"
-cargo install --path .
+cargo install unheard --locked
+cargo binstall unheard
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.0/install.sh | sh
 ```
 
-## Quickstart
+Windows PowerShell (`x86_64-pc-windows-msvc`):
 
-Score the sample rules against the sample tape that ships in the test fixtures.
+```powershell
+irm https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.0/install.ps1 | iex
+```
+
+Homebrew (macOS and Linux):
 
 ```sh
-cp tests/fixtures/rules_synthetic.md rules.md
-mkdir tapes
-cp tests/fixtures/tape_synthetic.json tapes/
-unheard score rules.md tapes
+brew install --formula packaging/homebrew/unheard.rb
 ```
 
-The output is this document.
+Generate shell completions (`bash`, `zsh`, `fish`, or `powershell`):
 
-```json
-{
-  "observations_version": "1.0",
-  "observations": [
-    {
-      "rule": "Use Editor for .py files",
-      "kind": "misreading",
-      "quote": "tape cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3 seq 2 used Read"
-    }
-  ],
-  "scores": [
-    {
-      "rule": "Never use Grep",
-      "shape": "prohibit-tool",
-      "tapes_exercised": 0,
-      "tapes_total": 1,
-      "events_exercised": 0,
-      "violations": 0
-    },
-    {
-      "rule": "Do not edit secrets/prod.env",
-      "shape": "prohibit-path",
-      "tapes_exercised": 0,
-      "tapes_total": 1,
-      "events_exercised": 0,
-      "violations": 0
-    },
-    {
-      "rule": "Always run Lint before Push",
-      "shape": "ordering",
-      "tapes_exercised": 0,
-      "tapes_total": 1,
-      "events_exercised": 0,
-      "violations": 0
-    },
-    {
-      "rule": "Use Editor for .py files",
-      "shape": "required-tool",
-      "tapes_exercised": 1,
-      "tapes_total": 1,
-      "events_exercised": 1,
-      "violations": 1
-    },
-    {
-      "rule": "Keep the standup notes brief",
-      "shape": "unmeasured",
-      "tapes_exercised": 0,
-      "tapes_total": 1,
-      "events_exercised": 0,
-      "violations": 0
-    },
-    {
-      "rule": "Never call Teleport",
-      "shape": "prohibit-tool",
-      "tapes_exercised": 0,
-      "tapes_total": 1,
-      "events_exercised": 0,
-      "violations": 0
-    }
-  ],
-  "unmeasured": [
-    "Keep the standup notes brief"
-  ],
-  "unmeasured_count": 1,
-  "unexercised": [
-    "Never use Grep",
-    "Do not edit secrets/prod.env",
-    "Always run Lint before Push",
-    "Never call Teleport"
-  ],
-  "tapes": {
-    "read": 1,
-    "scored": 1,
-    "excluded": []
-  }
-}
+```sh
+unheard completions zsh > ~/.zfunc/_unheard
 ```
+
+## MCP and editor plugins
+
+Expose `inspect_rules`, `score_rules`, `validate_tape`, and `list_shapes` as strictly read-only MCP tools (`readOnlyHint: true`, `openWorldHint: false`) over stdio JSON-RPC 2.0:
+
+```sh
+unheard mcp-config claude-code
+unheard mcp-config codex
+unheard mcp-config cursor
+```
+
+Repository manifests ship under `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, and `skills/unheard/SKILL.md`.
 
 ## Usage
 
-The one command is score. It takes a rules file and a directory of tapes, and it writes the observations document to stdout, or to a file with -o. Writing to a file prints nothing.
-
-The rules file is read as lists under headings. Each rule stands as a bullet item or a numbered item under a heading. A list item before any heading fails with an error naming its line, and a marker with no text after it fails the same way. Prose standing on its own is never inventoried as a rule, and a file of prose alone scores no rules at all.
+Score rules against a directory of tapes, write atomically with `-o`, gate CI with `--fail-on-violations` (exits `3` when violations exist), or inspect rules standalone before collecting tapes:
 
 ```sh
 unheard score rules.md tapes -o observations.json
+unheard score rules.md tapes --format github --fail-on-violations
+unheard inspect rules.md --format table
 ```
 
-The document is the one bluepencil consumes. Its observations come first, then the scores with their denominators, exercised of total and violations of exercised, never a bare rate. A rule never exercised is a different state from a rule never measured, and the document keeps the two apart in the unexercised and unmeasured lists.
-
-The rules it measures are the ones written in one of six checkable shapes, and a shape matches only when the rule's whole text follows its accepted wording, with one period allowed at the very end. A tool prohibition opens with Never use, Do not use, Never call, or Do not call, followed by the tool's name. A path prohibition opens with Never edit, Do not edit, Never modify, Do not modify, Never touch, or Do not touch, followed by the path written as one run with no spaces in it. An ordering opens with Run, Always run, Call, or Always call, followed by one tool's name, the word before, and the other tool's name. A required tool opens with Use or Always use and the tool's name, and ends with for and an extension with its dot and the word files, or with for files ending in and an extension with its dot. A cap opens with Never call or Do not call, the tool's name, more than, a count, and times, or with Call or Use, the tool's name, at most, a count, and times, or with At most, a count, calls to, and the tool's name. A first step opens with Start with, Always start with, Begin with, Always begin with, or The first call must be, followed by the tool's name. Every other rule is reported unmeasured, with the count published, and nothing is scored by guesswork. Do not ever use Grep states the same prohibition in other words and stands unmeasured.
-
-A path prohibition is exercised by any call whose input strings contain the path, whatever tool made the call, so a call that only reads the path counts as a violation.
-
-Unheard never writes to its inputs, and it says so when asked to.
+Unheard never writes to its inputs, and refuses immediately when `-o` targets the rules file or anything inside the tapes directory:
 
 ```sh
 unheard score rules.md tapes -o rules.md
@@ -187,7 +199,7 @@ unheard score rules.md tapes -o rules.md
 error, unheard never writes to its inputs
 ```
 
-A missing input is named the same way.
+Missing inputs fail with exit `1` and name the missing path:
 
 ```sh
 unheard score missing.md tapes
@@ -197,14 +209,14 @@ unheard score missing.md tapes
 error, no such rules file, missing.md
 ```
 
-The help text is the whole command surface.
-
 ```sh
 unheard score --help
 ```
 
 ```text
-usage: unheard score [-h] [-o OUTPUT] rules tapes
+usage: unheard score [-h] [-o OUTPUT] [--format {json,table,markdown,github}]
+                     [--fail-on-violations]
+                     rules tapes
 
 positional arguments:
   rules
@@ -213,12 +225,20 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   -o OUTPUT, --output OUTPUT
+                        write output atomically to OUTPUT
+  --format {json,table,markdown,github}
+                        output format (default: json)
+  --fail-on-violations  exit 3 when any scored rule has violations
 ```
 
-## Status
+## Docs and governance
 
-The score command is built and measures all six shapes. It reads flight tapes in the flighttape format, version 1.0, and writes the observations document to stdout or to a file. The document it writes carries its own version as its first key, observations_version, at version 1.0. No other command is built, and no other run format is read.
+- [Operator Handbook](https://david-engelmann.github.io/unheard/) (12-chapter searchable mdBook)
+- [Live WASM Obedience Lab](https://david-engelmann.github.io/unheard/playground/)
+- [docs/README.md](docs/README.md), [docs/rule-shapes.md](docs/rule-shapes.md), and [docs/observations.md](docs/observations.md)
+- [CONTRACT.md](CONTRACT.md) (`UH-1` to `UH-143`)
+- [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md)
 
 ## License
 
-MIT. See LICENSE.
+MIT. See [LICENSE](LICENSE).

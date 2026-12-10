@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="How unheard works">
+  <rect width="1200" height="320" rx="18" fill="#0b0e14" stroke="#2b354f" stroke-width="2"/>
+  <text x="36" y="42" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="700" fill="#f8f6f0">How unheard measures rule obedience without guesswork</text>
+  <text x="36" y="64" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#94a3b8">Read-only inputs in, canonical SHA-256 evidence out. Never modifies rules, never guesses unmeasured prose.</text>
+
+  <rect x="36" y="92" width="248" height="194" rx="12" fill="#161c2b" stroke="#2b354f" stroke-width="1.5"/>
+  <text x="56" y="122" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#f59e0b">1. INPUTS (READ-ONLY)</text>
+  <rect x="56" y="140" width="208" height="54" rx="8" fill="#1c2336" stroke="#33415c" stroke-width="1"/>
+  <text x="70" y="162" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#e5e7eb">rules.md / AGENTS.md</text>
+  <text x="70" y="182" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#94a3b8">Lists under headings</text>
+  <rect x="56" y="208" width="208" height="58" rx="8" fill="#1c2336" stroke="#33415c" stroke-width="1"/>
+  <text x="70" y="230" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#e5e7eb">flighttape 1.0 dir</text>
+  <text x="70" y="250" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#94a3b8">Validated + sorted runs</text>
+
+  <path d="M292 189 L322 189" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="322,183 334,189 322,195" fill="#f59e0b"/>
+
+  <rect x="340" y="92" width="276" height="194" rx="12" fill="#161c2b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="360" y="122" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#f59e0b">2. DETERMINISTIC ENGINE</text>
+  <text x="360" y="152" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#e5e7eb">6 Checkable Shape Matchers</text>
+  <text x="360" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#94a3b8">prohibit-tool  prohibit-path</text>
+  <text x="360" y="190" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#94a3b8">ordering       required-tool</text>
+  <text x="360" y="208" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#94a3b8">cap            first</text>
+  <line x1="360" y1="224" x2="596" y2="224" stroke="#2b354f" stroke-width="1"/>
+  <text x="360" y="246" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#38bdf8">Canonical Form 1 Digest</text>
+  <text x="360" y="266" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#94a3b8">UTF-16 key sort + SHA-256</text>
+
+  <path d="M624 189 L654 189" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="654,183 666,189 654,195" fill="#34d399"/>
+
+  <rect x="672" y="92" width="252" height="194" rx="12" fill="#161c2b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="692" y="122" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#34d399">3. EVIDENCE DOCUMENT</text>
+  <text x="692" y="148" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#e5e7eb">observations_version 1.0</text>
+  <text x="692" y="174" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" fill="#cbd5e1">- followed / ignored / misreading</text>
+  <text x="692" y="196" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" fill="#cbd5e1">- denominators (never bare rates)</text>
+  <text x="692" y="218" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" fill="#cbd5e1">- unexercised vs unmeasured</text>
+  <text x="692" y="240" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" fill="#cbd5e1">- invalid tapes excluded w/ defects</text>
+  <text x="692" y="266" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#94a3b8">Byte-identical deterministic output</text>
+
+  <path d="M932 189 L962 189" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="962,183 974,189 962,195" fill="#38bdf8"/>
+
+  <rect x="980" y="92" width="184" height="194" rx="12" fill="#161c2b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="998" y="122" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#38bdf8">4. CONSUMERS</text>
+  <rect x="998" y="140" width="148" height="36" rx="7" fill="#33121b"/>
+  <text x="1072" y="163" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#fda4af">CI Gate (exit 3)</text>
+  <rect x="998" y="188" width="148" height="36" rx="7" fill="#0c2538"/>
+  <text x="1072" y="211" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#7dd3fc">MCP / WASM Lab</text>
+  <rect x="998" y="236" width="148" height="36" rx="7" fill="#0b2920"/>
+  <text x="1072" y="259" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#6ee7b7">bluepencil edits</text>
+</svg>

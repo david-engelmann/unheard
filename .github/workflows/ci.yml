@@ -31,6 +31,9 @@ jobs:
           python-version: "3.12"
       - name: Codepoint scan
         run: python3 scripts/codepoint_scan.py
+      - name: Verify visual assets
+        if: runner.os == 'Linux'
+        run: python3 scripts/media/render_assets.py --check
       - name: Format
         run: cargo fmt --check
       - name: Clippy

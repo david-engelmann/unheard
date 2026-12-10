@@ -5671,3 +5671,15 @@ in the round dossier.
   live shape pills, Obedience Scoreboard denominators, evidence
   citations, excluded-tape defect callouts, and `bluepencil`-ready
   `observations.json` export. Tests, `playground/src/lib.rs`.
+
+## Launch Wave 5. Brand Media, Storefront README, and 12-Chapter Handbook (UH-142)
+
+- UH-142. Adds deterministic `scripts/media/render_assets.py` (enforced via
+  `--check` in CI) producing dark and light lockups, `icon.{svg,png}`,
+  `1200x360` hero cards, `how-it-works` and `shapes-matrix` diagrams,
+  `1280x640` OpenGraph social cards (`docs/assets/social-card.png` and
+  `docs/media/social-card-dark.png`), and real-binary `docs/media/demo.gif`
+  plus `docs/media/demo-poster.png`. Publishes the storefront `README.md`
+  with measured `v0.2.0` release benchmarks, 12-chapter searchable `mdBook`
+  under `book/`, and `.github/workflows/docs.yml` deploying the handbook,
+  WASM Obedience Lab, and rustdoc API reference to GitHub Pages.

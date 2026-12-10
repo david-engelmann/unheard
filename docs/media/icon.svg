@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="unheard icon">
+  <rect width="256" height="256" rx="52" fill="#0b0e14"/>
+  <rect x="12" y="12" width="232" height="232" rx="44" fill="#161c2b" stroke="#2b354f" stroke-width="4"/>
+  <rect x="46" y="106" width="22" height="62" rx="11" fill="#f59e0b"/>
+  <rect x="82" y="68" width="22" height="126" rx="11" fill="#f59e0b"/>
+  <rect x="118" y="88" width="22" height="88" rx="11" fill="#38bdf8"/>
+  <path d="M156 134 L178 156 L212 96" fill="none" stroke="#34d399" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
