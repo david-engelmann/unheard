@@ -1,6 +1,6 @@
 [package]
 name = "unheard"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 rust-version = "1.78"
 description = "Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork."

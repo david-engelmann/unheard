@@ -2,6 +2,14 @@
 
 All notable changes to `unheard` are documented in this file.
 
+## [0.2.1] - 2026-12-09
+
+### Fixed
+- **README `Scope and boundaries` table on GitHub & Crates.io**: Replaced `--format github|markdown` with `--format github`, `--format markdown` so the unescaped pipe no longer splits across table columns.
+- **`how-it-works` SVG padding**: Shortened Box 3 footer caption in `docs/media/how-it-works-{dark,light}.svg` so text sits comfortably inside the right border.
+- **`docs/media/demo.gif` frame 0**: Emit the initial header and `$ unheard inspect` command at `t=0.0` so frame 0 renders immediately without a blank terminal cursor screen.
+- **WASM Obedience Lab contrast and Light mode**: Darkened Light mode `--accent` (`#b45309`) for WCAG AA contrast across buttons, active presets, and active tabs, switched Dark mode `.primary` text to dark ink on amber, and added `color-scheme: light` on forced Light mode.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

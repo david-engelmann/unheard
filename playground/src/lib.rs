@@ -196,7 +196,7 @@ mod tests {
 
     #[test]
     fn playground_inspect_score_and_validate() {
-        assert_eq!(version(), "0.2.0");
+        assert_eq!(version(), env!("CARGO_PKG_VERSION"));
 
         let rules = "# Agent rules\n\n- Never use Grep\n- Start with Read\n- Keep notes brief\n";
         let insp = inspect_rules_json(rules);

@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DOCS_MEDIA = REPO_ROOT / "docs" / "media"
 DOCS_ASSETS = REPO_ROOT / "docs" / "assets"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 VERSION_TAG = f"v{VERSION}"
 
 FONT_SANS = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
@@ -237,7 +237,7 @@ def render_how_it_works_svg(mode: str) -> str:
   <text x="692" y="196" font-family='{FONT_SANS}' font-size="12.5" fill="{p['body']}">- denominators (never bare rates)</text>
   <text x="692" y="218" font-family='{FONT_SANS}' font-size="12.5" fill="{p['body']}">- unexercised vs unmeasured</text>
   <text x="692" y="240" font-family='{FONT_SANS}' font-size="12.5" fill="{p['body']}">- invalid tapes excluded w/ defects</text>
-  <text x="692" y="266" font-family='{FONT_MONO}' font-size="11.5" fill="{p['muted']}">Byte-identical deterministic output</text>
+  <text x="692" y="266" font-family='{FONT_MONO}' font-size="11" fill="{p['muted']}">Byte-identical, zero guesswork</text>
 
   <path d="M932 189 L962 189" stroke="{p['sky']}" stroke-width="2.5" stroke-linecap="round"/>
   <polygon points="962,183 974,189 962,195" fill="{p['sky']}"/>
@@ -430,7 +430,14 @@ def build_real_demo_cast(binary: Path, scratch: Path) -> Path:
     _, score_out = run_cli(["score", "examples/rules.md", "examples/tapes", "--format", "table"])
     gate_code, _ = run_cli(["score", "examples/rules.md", "examples/tapes", "--fail-on-violations"])
 
-    events: list[list[object]] = []
+    events: list[list[object]] = [
+        [
+            0.0,
+            "o",
+            f"\x1b[2J\x1b[H\x1b[1;33m# {ver_out} | deterministic rule obedience scorer\x1b[0m\r\n\r\n"
+            "\x1b[1;33m$\x1b[0m unheard inspect examples/rules.md --format table\r\n",
+        ]
+    ]
     t = 0.0
 
     def emit(text: str, dt: float = 0.04) -> None:
@@ -444,9 +451,6 @@ def build_real_demo_cast(binary: Path, scratch: Path) -> Path:
             emit(ch, 0.02)
         emit("\r\n", 0.14)
 
-    emit(f"\x1b[2J\x1b[H\x1b[1;33m# {ver_out} | deterministic rule obedience scorer\x1b[0m\r\n\r\n", 0.1)
-
-    type_cmd("unheard inspect examples/rules.md --format table")
     for idx, line in enumerate(insp_out.splitlines()):
         color = "\x1b[1;36m" if idx == 0 else ("\x1b[90m" if "unmeasured" in line else "\x1b[0m")
         emit(f"{color}{line}\x1b[0m\r\n", 0.02)

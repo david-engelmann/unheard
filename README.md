@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/unheard-lockup-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/media/unheard-lockup-light.svg">
-  <img alt="unheard v0.2.0 lockup" src="docs/media/unheard-lockup-dark.svg" height="62">
+  <img alt="unheard v0.2.1 lockup" src="docs/media/unheard-lockup-dark.svg" height="62">
 </picture>
 
 # unheard
@@ -10,7 +10,7 @@ Scores standing agent instructions by observed obedience across recorded runs, c
 
 Unheard reads a standing rules file (`rules.md`, `AGENTS.md`, `CLAUDE.md`) and a directory of recorded runs in the `flighttape` `1.0` format. For every rule written in one of six checkable shapes, it reports how many tapes exercised the rule and how many tool calls violated it, printing an observation (`followed`, `ignored`, or `misreading`) citing the tape by Canonical Form 1 SHA-256 digest and the event by its `seq`. Every rule outside those six shapes is named in `unmeasured` and counted, never scored by guesswork. Unheard measures obedience and never edits rules. [Bluepencil](https://github.com/david-engelmann/bluepencil) does the editing.
 
-[![CI](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml) [![Crates.io](https://img.shields.io/crates/v/unheard.svg)](https://crates.io/crates/unheard) [![Docs.rs](https://docs.rs/unheard/badge.svg)](https://docs.rs/unheard) [![Handbook](https://img.shields.io/badge/handbook-mdBook-f59e0b.svg)](https://david-engelmann.github.io/unheard/) [![WASM Lab](https://img.shields.io/badge/Obedience%20Lab-WASM-34d399.svg)](https://david-engelmann.github.io/unheard/playground/) [![Release v0.2.0](https://img.shields.io/github/v/release/david-engelmann/unheard)](https://github.com/david-engelmann/unheard/releases/tag/v0.2.0) [![Rust 1.78+](https://img.shields.io/badge/rust-1.78%2B-orange.svg)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml) [![Crates.io](https://img.shields.io/crates/v/unheard.svg)](https://crates.io/crates/unheard) [![Docs.rs](https://docs.rs/unheard/badge.svg)](https://docs.rs/unheard) [![Handbook](https://img.shields.io/badge/handbook-mdBook-f59e0b.svg)](https://david-engelmann.github.io/unheard/) [![WASM Lab](https://img.shields.io/badge/Obedience%20Lab-WASM-34d399.svg)](https://david-engelmann.github.io/unheard/playground/) [![Release v0.2.1](https://img.shields.io/github/v/release/david-engelmann/unheard)](https://github.com/david-engelmann/unheard/releases/tag/v0.2.0) [![Rust 1.78+](https://img.shields.io/badge/rust-1.78%2B-orange.svg)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Install](#install) | [30-Second Run](#run-it-in-30-seconds) | [WASM Lab](https://david-engelmann.github.io/unheard/playground/) | [Shapes](#the-six-checkable-shapes) | [Usage](#usage) | [MCP & Plugins](#mcp-and-editor-plugins) | [Handbook](https://david-engelmann.github.io/unheard/) | [Contract](CONTRACT.md)
 
@@ -32,7 +32,7 @@ cargo run --release --quiet -- score examples/rules.md examples/tapes --format t
 ```
 
 ```text
-unheard v0.2.0 | tapes: 3 scored of 4 read (1 excluded) | rules: 8 total, 1 unexercised, 1 unmeasured
+unheard v0.2.1 | tapes: 3 scored of 4 read (1 excluded) | rules: 8 total, 1 unexercised, 1 unmeasured
 ---------------------------------  -------------  -----  ------  ----------  -----------
 RULE                               SHAPE          TAPES  EVENTS  VIOLATIONS  STATUS
 ---------------------------------  -------------  -----  ------  ----------  -----------
@@ -91,7 +91,7 @@ $ unheard score examples/rules.md examples/tapes | head -n 19
 | Validate and score `flighttape` `1.0` runs (`FT-4` pairing + Form 1 SHA-256) | Read raw unnormalized harness logs directly |
 | Score rules matching the six checkable shapes | Guess at a rule outside those six shapes (named `unmeasured` instead) |
 | Report denominators (`tapes_exercised/tapes_total` and `violations/events_exercised`) | Print a bare obedience rate without counts |
-| Gate CI on violations (`--fail-on-violations`, `--format github|markdown`) | Edit the rules file or propose rewrites (`bluepencil` does the editing) |
+| Gate CI on violations (`--fail-on-violations`, `--format github`, `--format markdown`) | Edit the rules file or propose rewrites (`bluepencil` does the editing) |
 
 ## The six checkable shapes
 
@@ -129,7 +129,7 @@ Unheard has **zero sibling Cargo or runtime dependencies** (`sha2` is the sole e
 
 ## Measured throughput
 
-Measured locally with `cargo run --release --example bench` at `v0.2.0` on Apple Silicon:
+Measured locally with `cargo run --release --example bench` on Apple Silicon:
 
 | Operation | Latency per op | Throughput |
 | --- | --- | --- |
@@ -141,18 +141,18 @@ Measured locally with `cargo run --release --example bench` at `v0.2.0` on Apple
 
 ## Install
 
-Install `unheard` from Crates.io, `cargo-binstall`, Homebrew, POSIX `install.sh`, Windows `install.ps1`, or prebuilt Linux, macOS (`aarch64` and `x86_64`), and Windows archives from [the v0.2.0 GitHub Release](https://github.com/david-engelmann/unheard/releases/tag/v0.2.0).
+Install `unheard` from Crates.io, `cargo-binstall`, Homebrew, POSIX `install.sh`, Windows `install.ps1`, or prebuilt Linux, macOS (`aarch64` and `x86_64`), and Windows archives from [the v0.2.1 GitHub Release](https://github.com/david-engelmann/unheard/releases/tag/v0.2.1).
 
 ```sh
 cargo install unheard --locked
 cargo binstall unheard
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.1/install.sh | sh
 ```
 
 Windows PowerShell (`x86_64-pc-windows-msvc`):
 
 ```powershell
-irm https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/david-engelmann/unheard/v0.2.1/install.ps1 | iex
 ```
 
 Homebrew (macOS and Linux):

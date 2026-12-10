@@ -20,7 +20,7 @@
 </g>
   <text x="186" y="132" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="56" font-weight="800" letter-spacing="-1.4" fill="#f8f6f0">unheard</text>
   <rect x="422" y="96" width="102" height="36" rx="18" fill="#2b1f08" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="473" y="119" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="16" font-weight="700" fill="#fcd34d">v0.2.0</text>
+  <text x="473" y="119" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="16" font-weight="700" fill="#fcd34d">v0.2.1</text>
 
   <text x="88" y="210" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="27" font-weight="700" fill="#e5e7eb">Score standing agent rules by observed obedience.</text>
   <text x="88" y="248" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="19" fill="#94a3b8">Cite every followed, ignored, or misread call by SHA-256</text>
