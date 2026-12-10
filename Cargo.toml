@@ -1,12 +1,50 @@
 [package]
 name = "unheard"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Scores every instruction by observed obedience across hundreds of runs and names the ones agents systematically ignore, then proposes rewording, relocation, or deletion."
+rust-version = "1.78"
+description = "Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork."
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/david-engelmann/unheard"
+homepage = "https://david-engelmann.github.io/unheard/"
+documentation = "https://docs.rs/unheard"
+keywords = ["ai-agents", "evaluation", "cli", "instructions", "observability"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [
+    ".claude-plugin/**",
+    ".codex-plugin/**",
+    ".codexignore",
+    ".cursor-plugin/**",
+    ".github/**",
+    "CODE_OF_CONDUCT.md",
+    "CONTRACT.md",
+    "ROADMAP.md",
+    "book/**",
+    "deny.toml",
+    "docs/**",
+    "install.ps1",
+    "install.sh",
+    "packaging/**",
+    "playground/**",
+    "scripts/**",
+    "skills/**",
+]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.{ archive-format }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
 
 [dependencies]
 sha2 = "0.10"
 
 [profile.dev]
 debug = 0
+
+[profile.release]
+strip = "symbols"
+lto = "thin"

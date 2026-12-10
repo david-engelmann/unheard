@@ -1,0 +1,22 @@
+{
+  "name": "unheard",
+  "displayName": "unheard",
+  "version": "0.2.0",
+  "description": "Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork.",
+  "author": {
+    "name": "david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/unheard/",
+  "repository": "https://github.com/david-engelmann/unheard",
+  "license": "MIT",
+  "logo": "./docs/media/icon.png",
+  "keywords": ["agents", "evaluation", "obedience", "rules", "mcp"],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "mcpServers": {
+    "unheard": {
+      "command": "unheard",
+      "args": ["mcp"]
+    }
+  }
+}

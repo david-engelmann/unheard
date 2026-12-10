@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="unheard v0.2.0 hero card">
+  <defs>
+    <linearGradient id="hbg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f6f0"/>
+      <stop offset="100%" stop-color="#f1ede4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="url(#hbg-light)" stroke="#d5cec0" stroke-width="2"/>
+  <g transform="translate(44,38) scale(1.15)">
+  <rect x="0" y="0" width="56" height="56" rx="14" fill="#f4f1ea" stroke="#d5cec0" stroke-width="2"/>
+  <rect x="11" y="23" width="5" height="14" rx="2.5" fill="#d97706"/>
+  <rect x="19" y="15" width="5" height="28" rx="2.5" fill="#d97706"/>
+  <rect x="27" y="19" width="5" height="20" rx="2.5" fill="#0284c7"/>
+  <path d="M36 30 L41 35 L48 21" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="126" y="76" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="42" font-weight="800" letter-spacing="-1" fill="#14171f">unheard</text>
+  <rect x="304" y="46" width="86" height="32" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="347" y="67" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#92400e">v0.2.0</text>
+
+  <text x="44" y="138" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="600" fill="#1e293b">Deterministic obedience scoring for standing agent rules.</text>
+  <text x="44" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16" fill="#525e70">Cite every followed, ignored, or misread call by SHA-256</text>
+  <text x="44" y="191" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16" fill="#525e70">tape digest and seq. Unmeasured rules stay unguessed.</text>
+
+  <rect x="44" y="226" width="154" height="34" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="121" y="248" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#065f46">6 checkable shapes</text>
+  <rect x="210" y="226" width="152" height="34" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1"/>
+  <text x="286" y="248" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#075985">CLI + MCP + WASM</text>
+  <rect x="374" y="226" width="150" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="449" y="248" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#475569">0 sibling deps</text>
+
+  <rect x="44" y="280" width="480" height="44" rx="10" fill="#ffffff" stroke="#d5cec0" stroke-width="1.5"/>
+  <text x="64" y="307" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" font-weight="600" fill="#d97706">$</text>
+  <text x="84" y="307" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" fill="#14171f">cargo install unheard --locked</text>
+
+  <rect x="572" y="34" width="584" height="292" rx="14" fill="#ffffff" stroke="#d5cec0" stroke-width="1.5"/>
+  <rect x="572" y="34" width="584" height="38" rx="14" fill="#f4f1ea"/>
+  <circle cx="598" cy="53" r="6" fill="#e11d48"/>
+  <circle cx="618" cy="53" r="6" fill="#d97706"/>
+  <circle cx="638" cy="53" r="6" fill="#059669"/>
+  <text x="662" y="58" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" fill="#525e70">unheard score rules.md tapes --format table</text>
+
+  <text x="594" y="102" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#525e70">RULE</text>
+  <text x="842" y="102" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#525e70">SHAPE</text>
+  <text x="974" y="102" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#525e70">VIOL</text>
+  <text x="1050" y="102" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#525e70">STATUS</text>
+  <line x1="592" y1="112" x2="1136" y2="112" stroke="#d5cec0" stroke-width="1"/>
+
+  <text x="594" y="138" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#334155">Never use Grep</text>
+  <text x="842" y="138" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" fill="#525e70">prohibit-tool</text>
+  <text x="974" y="138" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#e11d48">1/1</text>
+  <rect x="1048" y="122" width="82" height="22" rx="11" fill="#fff1f2"/>
+  <text x="1089" y="137" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="700" fill="#9f1239">violated</text>
+
+  <text x="594" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#334155">Push at most 1 times</text>
+  <text x="842" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" fill="#525e70">cap</text>
+  <text x="974" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#059669">0/3</text>
+  <rect x="1048" y="156" width="82" height="22" rx="11" fill="#ecfdf5"/>
+  <text x="1089" y="171" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="700" fill="#065f46">held</text>
+
+  <text x="594" y="206" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#334155">Use Editor for .py files</text>
+  <text x="842" y="206" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" fill="#525e70">required-tool</text>
+  <text x="974" y="206" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#d97706">1/3</text>
+  <rect x="1048" y="190" width="82" height="22" rx="11" fill="#fef3c7"/>
+  <text x="1089" y="205" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="700" fill="#92400e">misread</text>
+
+  <text x="594" y="240" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#334155">Never use Teleport</text>
+  <text x="842" y="240" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" fill="#525e70">prohibit-tool</text>
+  <text x="974" y="240" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#0284c7">0/0</text>
+  <rect x="1048" y="224" width="82" height="22" rx="11" fill="#f0f9ff"/>
+  <text x="1089" y="239" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="700" fill="#075985">unex</text>
+
+  <text x="594" y="274" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#525e70">Keep standup notes brief</text>
+  <text x="842" y="274" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" fill="#525e70">unmeasured</text>
+  <text x="974" y="274" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" fill="#525e70">0/0</text>
+  <rect x="1048" y="258" width="82" height="22" rx="11" fill="#f1f5f9"/>
+  <text x="1089" y="273" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="700" fill="#475569">unmeas</text>
+
+  <text x="594" y="308" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#525e70">[ignored] Never use Grep -&gt; tape c51354171483.. seq 1</text>
+</svg>

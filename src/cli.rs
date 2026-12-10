@@ -15,14 +15,22 @@ use sha2::{Digest, Sha256};
 use std::io::Write;
 use std::path::PathBuf;
 
+use crate::completions::{script_for, SUPPORTED_SHELLS};
 use crate::digest::digest_of;
 use crate::emit::{dumps_document, Mode};
 use crate::failure::Failure;
 use crate::helptext::*;
 use crate::inventory::parse_rules;
+use crate::mcp::{mcp_config_for, run_stdio_server, SUPPORTED_CLIENTS};
 use crate::pyrepr::repr_text;
+use crate::render::{
+    build_inspect_document, render_inspect_table, render_score_github, render_score_markdown,
+    render_score_table, total_violations,
+};
 use crate::scoring::score;
 use crate::tapes::{load_tape_file, TapeLoad};
+#[cfg(unix)]
+use crate::util::ELOOP;
 use crate::util::{decode_utf8_sig, fsdecode_units, scalars_of, stderr_render};
 use crate::value::{Text, Value};
 
@@ -215,6 +223,7 @@ fn print_help(text: &str) -> ParseOutcome {
 }
 
 struct SubParsed {
+    command: &'static str,
     positionals: Vec<Text>,
     values: Vec<(&'static str, Text)>,
 }
@@ -226,12 +235,17 @@ impl SubParsed {
             .rev()
             .find_map(|(name, value)| (*name == canonical).then(|| value.clone()))
     }
+
+    fn has_flag(&self, canonical: &str) -> bool {
+        self.values.iter().any(|(name, _)| *name == canonical)
+    }
 }
 
 #[derive(Clone, Copy, PartialEq)]
 enum OptKind {
     Help,
     Value,
+    Flag,
 }
 
 struct OptSpec {
@@ -242,6 +256,7 @@ struct OptSpec {
 }
 
 struct SubSpec {
+    command: &'static str,
     usage: &'static str,
     prog: &'static str,
     help: &'static str,
@@ -266,13 +281,68 @@ const OUTPUT_OPT: OptSpec = OptSpec {
     short: Some('o'),
 };
 
+const FORMAT_OPT: OptSpec = OptSpec {
+    canonical: "--format",
+    label: "--format",
+    kind: OptKind::Value,
+    short: None,
+};
+
+const FAIL_ON_VIOLATIONS_OPT: OptSpec = OptSpec {
+    canonical: "--fail-on-violations",
+    label: "--fail-on-violations",
+    kind: OptKind::Flag,
+    short: None,
+};
+
 const SCORE_SPEC: SubSpec = SubSpec {
+    command: "score",
     usage: SCORE_USAGE,
     prog: "unheard score",
     help: SCORE_HELP,
     positionals: &["rules", "tapes"],
-    options: &[HELP_OPT, OUTPUT_OPT],
+    options: &[HELP_OPT, OUTPUT_OPT, FORMAT_OPT, FAIL_ON_VIOLATIONS_OPT],
     required: &[("rules", true), ("tapes", true)],
+};
+
+const INSPECT_SPEC: SubSpec = SubSpec {
+    command: "inspect",
+    usage: INSPECT_USAGE,
+    prog: "unheard inspect",
+    help: INSPECT_HELP,
+    positionals: &["rules"],
+    options: &[HELP_OPT, OUTPUT_OPT, FORMAT_OPT],
+    required: &[("rules", true)],
+};
+
+const COMPLETIONS_SPEC: SubSpec = SubSpec {
+    command: "completions",
+    usage: COMPLETIONS_USAGE,
+    prog: "unheard completions",
+    help: COMPLETIONS_HELP,
+    positionals: &["shell"],
+    options: &[HELP_OPT],
+    required: &[("shell", true)],
+};
+
+const MCP_SPEC: SubSpec = SubSpec {
+    command: "mcp",
+    usage: MCP_USAGE,
+    prog: "unheard mcp",
+    help: MCP_HELP,
+    positionals: &[],
+    options: &[HELP_OPT],
+    required: &[],
+};
+
+const MCP_CONFIG_SPEC: SubSpec = SubSpec {
+    command: "mcp-config",
+    usage: MCP_CONFIG_USAGE,
+    prog: "unheard mcp-config",
+    help: MCP_CONFIG_HELP,
+    positionals: &["client"],
+    options: &[HELP_OPT],
+    required: &[("client", true)],
 };
 
 /// Take the value for an option: a glued form wins,
@@ -360,6 +430,23 @@ fn short_cluster(
             .iter()
             .find(|opt| opt.short == Some(letter) && opt.kind != OptKind::Help);
         match opt {
+            Some(opt) if opt.kind == OptKind::Flag => {
+                if cluster.get(at + 1) == Some(&('=' as u32)) {
+                    let value = text_from_scalar(token, at + 3);
+                    return ClusterFlow::Exit(parse_error(
+                        spec.usage,
+                        spec.prog,
+                        &format!(
+                            "argument {}: ignored explicit argument {}",
+                            opt.label,
+                            repr_text(&value)
+                        ),
+                    ));
+                }
+                values.push((opt.canonical, Text::from_str("true")));
+                recorded = true;
+                at += 1;
+            }
             Some(opt) => {
                 let rest = &cluster[at + 1..];
                 let glued = if rest.is_empty() {
@@ -403,8 +490,7 @@ fn short_cluster(
     ClusterFlow::Skip
 }
 
-fn parse_sub(tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
-    let spec = &SCORE_SPEC;
+fn parse_sub(spec: &'static SubSpec, tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
     let candidates: Vec<&'static str> = spec.options.iter().map(|opt| opt.canonical).collect();
     let mut positionals: Vec<Text> = Vec::new();
     let mut extras: Vec<Text> = top_extras.to_vec();
@@ -482,6 +568,22 @@ fn parse_sub(tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
                 }
                 return print_help(spec.help);
             }
+            if opt.kind == OptKind::Flag {
+                if let Some(value) = glued {
+                    return parse_error(
+                        spec.usage,
+                        spec.prog,
+                        &format!(
+                            "argument {}: ignored explicit argument {}",
+                            opt.label,
+                            repr_text(&value)
+                        ),
+                    );
+                }
+                values.push((opt.canonical, Text::from_str("true")));
+                index += 1;
+                continue;
+            }
             match take_value(spec, tokens, &mut index, glued, opt) {
                 Ok(value) => values.push((opt.canonical, value)),
                 Err(outcome) => return outcome,
@@ -541,16 +643,18 @@ fn parse_sub(tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
         );
     }
     ParseOutcome::Run(Box::new(SubParsed {
+        command: spec.command,
         positionals,
         values,
     }))
 }
 
-/// Parse the top level: help, the command word, and
-/// the held extras an unknown token becomes.
+/// Parse the top level: help, version, the command word,
+/// and the held extras an unknown token becomes.
 fn parse_top(tokens: &[Token]) -> ParseOutcome {
     let mut extras: Vec<Text> = Vec::new();
     let mut index = 0usize;
+    let version_text = format!("unheard {}\n", env!("CARGO_PKG_VERSION"));
     while index < tokens.len() {
         let token = &tokens[index];
         if token.scalars.len() >= 2
@@ -559,7 +663,7 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
             && token.scalars != scalars_of_str("--")
         {
             let (name, glued) = split_long(token);
-            match match_long(name, &["--help"]) {
+            match match_long(name, &["--help", "--version"]) {
                 LongMatch::Exact("--help") | LongMatch::Unique("--help") => {
                     if let Some(value) = glued {
                         return parse_error(
@@ -573,6 +677,19 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
                     }
                     return print_help(TOP_HELP);
                 }
+                LongMatch::Exact("--version") | LongMatch::Unique("--version") => {
+                    if let Some(value) = glued {
+                        return parse_error(
+                            TOP_USAGE,
+                            "unheard",
+                            &format!(
+                                "argument -V/--version: ignored explicit argument {}",
+                                repr_text(&value)
+                            ),
+                        );
+                    }
+                    return print_help(&version_text);
+                }
                 _ => {
                     extras.push(token.text.clone());
                     index += 1;
@@ -585,13 +702,25 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
                 break;
             }
             if token.text.units() == Text::from_str("score").units() {
-                return parse_sub(&tokens[index + 1..], &extras);
+                return parse_sub(&SCORE_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("inspect").units() {
+                return parse_sub(&INSPECT_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("completions").units() {
+                return parse_sub(&COMPLETIONS_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("mcp").units() {
+                return parse_sub(&MCP_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("mcp-config").units() {
+                return parse_sub(&MCP_CONFIG_SPEC, &tokens[index + 1..], &extras);
             }
             return parse_error(
                 TOP_USAGE,
                 "unheard",
                 &format!(
-                    "argument command: invalid choice: {} (choose from 'score')",
+                    "argument command: invalid choice: {} (choose from 'score', 'inspect', 'completions', 'mcp', 'mcp-config')",
                     repr_text(&token.text)
                 ),
             );
@@ -609,6 +738,20 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
                 );
             }
             return print_help(TOP_HELP);
+        }
+        if token.scalars[1] == 'V' as u32 {
+            if token.scalars.get(2) == Some(&('=' as u32)) {
+                let value = text_from_scalar(token, 3);
+                return parse_error(
+                    TOP_USAGE,
+                    "unheard",
+                    &format!(
+                        "argument -V/--version: ignored explicit argument {}",
+                        repr_text(&value)
+                    ),
+                );
+            }
+            return print_help(&version_text);
         }
         extras.push(token.text.clone());
         index += 1;
@@ -685,10 +828,6 @@ fn normalize_path(units: &[u16]) -> Vec<u16> {
 /// is stat'ed whole, and the ELOOP the kernel
 /// reports there fails the resolution outright.
 /// No other stat failure fails it.
-/// The kernel's symlink-loop errno on this
-/// platform family.
-const ELOOP: i32 = 40;
-
 /// The walk's recursion budget (UH-25a): at the
 /// shipped CLI the interpreter's default
 /// recursion limit leaves room for 990 nested
@@ -698,12 +837,14 @@ const ELOOP: i32 = 40;
 /// at depth 0 and each splice's call stands one
 /// deeper, so a spelling carrying two sequential
 /// chains nests only as deep as the deeper one.
+#[cfg(unix)]
 const MAX_WALK_DEPTH: usize = 990;
 
 /// os.path.join on byte strings: an absolute
 /// second part stands alone, an empty or
 /// separator-ending first part takes the second
 /// as it is, anything else joins on a separator.
+#[cfg(unix)]
 fn join_bytes(first: &[u8], second: &[u8]) -> Vec<u8> {
     if second.first() == Some(&0x2F) {
         return second.to_vec();
@@ -720,6 +861,7 @@ fn join_bytes(first: &[u8], second: &[u8]) -> Vec<u8> {
 /// everything up to the last separator, trailing
 /// separators stripped unless the head is nothing
 /// but separators, and the tail is what follows.
+#[cfg(unix)]
 fn split_bytes(path: &[u8]) -> (Vec<u8>, Vec<u8>) {
     let index = path
         .iter()
@@ -736,6 +878,7 @@ fn split_bytes(path: &[u8]) -> (Vec<u8>, Vec<u8>) {
 
 /// A transient path over raw bytes, for the
 /// walk's stats and link reads.
+#[cfg(unix)]
 fn path_from_bytes(bytes: &[u8]) -> PathBuf {
     crate::util::os_path_from_units(&fsdecode_units(bytes))
 }
@@ -757,6 +900,7 @@ fn path_from_bytes(bytes: &[u8]) -> PathBuf {
 /// be read aborts the walk the way the
 /// interpreter's uncaught raise does, likewise
 /// read as None.
+#[cfg(unix)]
 fn joinrealpath(
     mut path: Vec<u8>,
     rest: Vec<u8>,
@@ -832,6 +976,7 @@ fn joinrealpath(
 /// None, the way the interpreter's uncaught raise
 /// out of getcwd aborts its resolve (UH-28); an
 /// absolute spelling never consults it.
+#[cfg(unix)]
 fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
     let raw = crate::util::os_path_from_units(units);
     let absolute = if raw.is_absolute() {
@@ -873,6 +1018,77 @@ fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
     Some(finished)
 }
 
+#[cfg(not(unix))]
+fn lexical_normalize_path(path: &std::path::Path) -> PathBuf {
+    use std::path::Component;
+    let mut prefix: Option<std::ffi::OsString> = None;
+    let mut has_root = false;
+    let mut stack: Vec<std::ffi::OsString> = Vec::new();
+    for comp in path.components() {
+        match comp {
+            Component::Prefix(p) => prefix = Some(p.as_os_str().to_os_string()),
+            Component::RootDir => {
+                has_root = true;
+                stack.clear();
+            }
+            Component::CurDir => {}
+            Component::ParentDir => {
+                stack.pop();
+            }
+            Component::Normal(s) => stack.push(s.to_os_string()),
+        }
+    }
+    let mut out = PathBuf::new();
+    if let Some(p) = prefix {
+        out.push(p);
+    }
+    if has_root {
+        out.push(std::path::MAIN_SEPARATOR_STR);
+    }
+    for part in stack {
+        out.push(part);
+    }
+    out
+}
+
+#[cfg(not(unix))]
+fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
+    let raw = crate::util::os_path_from_units(units);
+    let abs = if raw.is_absolute() {
+        raw
+    } else {
+        std::env::current_dir().ok()?.join(raw)
+    };
+    let norm = lexical_normalize_path(&abs);
+    let mut existing = norm.as_path();
+    let mut tail: Vec<std::ffi::OsString> = Vec::new();
+    let base_resolved = loop {
+        if let Ok(canon) = std::fs::canonicalize(existing) {
+            break canon;
+        }
+        match (existing.parent(), existing.file_name()) {
+            (Some(p), Some(name)) => {
+                tail.push(name.to_os_string());
+                existing = p;
+            }
+            _ => break norm.clone(),
+        }
+    };
+    let mut full = base_resolved;
+    for part in tail.into_iter().rev() {
+        full.push(part);
+    }
+    let mut text = full.to_string_lossy().replace('\\', "/");
+    if let Some(stripped) = text.strip_prefix("//?/") {
+        text = stripped.to_string();
+    }
+    #[cfg(windows)]
+    {
+        text = text.to_lowercase();
+    }
+    Some(text.encode_utf16().collect())
+}
+
 /// Whether one resolved path stands strictly above
 /// another: the tapes directory among the output's
 /// parents, read component by component.
@@ -898,6 +1114,7 @@ static TEMP_COUNTER: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32
 /// at the root dropping. No link is read: the
 /// normalization is lexical, the way mkstemp's
 /// abspath reads its directory.
+#[cfg(unix)]
 fn normpath_bytes(path: &[u8]) -> Vec<u8> {
     let leading = path.iter().take_while(|byte| **byte == 0x2F).count();
     let anchor: &[u8] = if leading == 2 { b"//" } else { b"/" };
@@ -930,6 +1147,7 @@ fn normpath_bytes(path: &[u8]) -> Vec<u8> {
 /// first, and a working directory that cannot
 /// be read fails the step, the way mkstemp's
 /// own raise fails the oracle's write.
+#[cfg(unix)]
 fn lexical_abspath(parent: &[u8]) -> Option<Vec<u8>> {
     let joined = if parent.first() == Some(&0x2F) {
         parent.to_vec()
@@ -942,11 +1160,10 @@ fn lexical_abspath(parent: &[u8]) -> Option<Vec<u8>> {
 
 /// The 16 bytes of operating system entropy one
 /// candidate mixes (UH-58): read fresh from
-/// /dev/urandom for every candidate. A failed or
-/// short read yields None, and the draw fails
-/// with it; there is no fallback source. Off
-/// unix there is no contracted source, so the
-/// draw fails there too.
+/// /dev/urandom on Unix or BCryptGenRandom on Windows
+/// for every candidate. A failed or short read yields
+/// None, and the draw fails with it; there is no
+/// fallback source.
 fn entropy_bytes() -> Option<[u8; 16]> {
     #[cfg(unix)]
     {
@@ -956,7 +1173,35 @@ fn entropy_bytes() -> Option<[u8; 16]> {
         file.read_exact(&mut bytes).ok()?;
         Some(bytes)
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
+    {
+        #[link(name = "bcrypt")]
+        extern "system" {
+            fn BCryptGenRandom(
+                h_algorithm: *mut core::ffi::c_void,
+                pb_buffer: *mut u8,
+                cb_buffer: u32,
+                dw_flags: u32,
+            ) -> i32;
+        }
+        let mut bytes = [0u8; 16];
+        // SAFETY: `bytes` is a valid mutable 16-byte buffer and
+        // BCRYPT_USE_SYSTEM_PREFERRED_RNG (0x00000002) uses the OS CSPRNG.
+        let status = unsafe {
+            BCryptGenRandom(
+                core::ptr::null_mut(),
+                bytes.as_mut_ptr(),
+                bytes.len() as u32,
+                0x0000_0002,
+            )
+        };
+        if status >= 0 {
+            Some(bytes)
+        } else {
+            None
+        }
+    }
+    #[cfg(not(any(unix, windows)))]
     {
         None
     }
@@ -1040,30 +1285,59 @@ fn temp_suffix(counter: u32, attempt: u32) -> Option<[u8; 8]> {
 /// replaced onto the constructed path itself,
 /// and unlinked on any failure.
 fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), ()> {
-    let spelling = crate::util::os_bytes(path.as_os_str());
-    let (head, tail) = split_bytes(&spelling);
-    let (parent, name): (Vec<u8>, Vec<u8>) = if spelling == b"." {
-        (b".".to_vec(), Vec::new())
-    } else if head.is_empty() {
-        (b".".to_vec(), tail)
-    } else {
-        (head, tail)
+    #[cfg(unix)]
+    let (dir_bytes, name_bytes) = {
+        let spelling = crate::util::os_bytes(path.as_os_str());
+        let (head, tail) = split_bytes(&spelling);
+        let (parent, name): (Vec<u8>, Vec<u8>) = if spelling == b"." {
+            (b".".to_vec(), Vec::new())
+        } else if head.is_empty() {
+            (b".".to_vec(), tail)
+        } else {
+            (head, tail)
+        };
+        let dir = match lexical_abspath(&parent) {
+            Some(dir) => dir,
+            None => return Err(()),
+        };
+        (dir, name)
     };
-    let dir = match lexical_abspath(&parent) {
-        Some(dir) => dir,
-        None => return Err(()),
+    #[cfg(not(unix))]
+    let (dir_path, name_str) = {
+        let file_name = match path.file_name() {
+            Some(name) if !name.is_empty() => name.to_string_lossy().into_owned(),
+            _ => return Err(()),
+        };
+        let parent = match path.parent() {
+            Some(p) if !p.as_os_str().is_empty() => p.to_path_buf(),
+            _ => PathBuf::from("."),
+        };
+        let abs_parent = if parent.is_absolute() {
+            parent
+        } else {
+            std::env::current_dir().map_err(|_| ())?.join(parent)
+        };
+        (lexical_normalize_path(&abs_parent), file_name)
     };
     let mut attempt = 0u32;
     let tmp = loop {
-        let mut candidate_name = name.clone();
-        candidate_name.push(0x2E);
         let counter = TEMP_COUNTER.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         let suffix = match temp_suffix(counter, attempt) {
             Some(suffix) => suffix,
             None => return Err(()),
         };
-        candidate_name.extend_from_slice(&suffix);
-        let candidate = path_from_bytes(&join_bytes(&dir, &candidate_name));
+        #[cfg(unix)]
+        let candidate = {
+            let mut candidate_name = name_bytes.clone();
+            candidate_name.push(0x2E);
+            candidate_name.extend_from_slice(&suffix);
+            path_from_bytes(&join_bytes(&dir_bytes, &candidate_name))
+        };
+        #[cfg(not(unix))]
+        let candidate = {
+            let suffix_str = std::str::from_utf8(&suffix).map_err(|_| ())?;
+            dir_path.join(format!("{name_str}.{suffix_str}"))
+        };
         #[cfg(unix)]
         let opener = {
             use std::os::unix::fs::OpenOptionsExt;
@@ -1212,6 +1486,26 @@ fn read_entries(dir: &std::path::Path) -> Result<Vec<(Text, PathBuf)>, Failure> 
 }
 
 fn run_score(parsed: &SubParsed) -> i32 {
+    let format = parsed
+        .get_text("--format")
+        .and_then(|t| t.as_str())
+        .unwrap_or_else(|| "json".to_string());
+    if !matches!(format.as_str(), "json" | "table" | "markdown" | "github") {
+        let repr = parsed
+            .get_text("--format")
+            .map(|t| repr_text(&t))
+            .unwrap_or_else(|| format!("'{format}'"));
+        if let ParseOutcome::Exit(code) = parse_error(
+            SCORE_USAGE,
+            "unheard score",
+            &format!(
+                "argument --format: invalid choice: {repr} (choose from 'json', 'table', 'markdown', 'github')"
+            ),
+        ) {
+            return code;
+        }
+    }
+    let fail_on_violations = parsed.has_flag("--fail-on-violations");
     let rules_arg = normalize_path(parsed.positionals[0].units());
     let tapes_arg = normalize_path(parsed.positionals[1].units());
     let output = parsed
@@ -1298,7 +1592,139 @@ fn run_score(parsed: &SubParsed) -> i32 {
     } else {
         Mode::Stdout
     };
-    emit(dumps_document(&document, mode), output.as_ref())
+    let rendered = match format.as_str() {
+        "json" => dumps_document(&document, mode),
+        "table" => Ok(render_score_table(&document).into_bytes()),
+        "markdown" => Ok(render_score_markdown(&document).into_bytes()),
+        "github" => Ok(render_score_github(&document, &stderr_render(&rules_arg)).into_bytes()),
+        _ => unreachable!(),
+    };
+    let code = emit(rendered, output.as_ref());
+    if code == 0 && fail_on_violations && total_violations(&document) > 0 {
+        return 3;
+    }
+    code
+}
+
+fn run_inspect(parsed: &SubParsed) -> i32 {
+    let format = parsed
+        .get_text("--format")
+        .and_then(|t| t.as_str())
+        .unwrap_or_else(|| "json".to_string());
+    if !matches!(format.as_str(), "json" | "table") {
+        let repr = parsed
+            .get_text("--format")
+            .map(|t| repr_text(&t))
+            .unwrap_or_else(|| format!("'{format}'"));
+        if let ParseOutcome::Exit(code) = parse_error(
+            INSPECT_USAGE,
+            "unheard inspect",
+            &format!("argument --format: invalid choice: {repr} (choose from 'json', 'table')"),
+        ) {
+            return code;
+        }
+    }
+    let rules_arg = normalize_path(parsed.positionals[0].units());
+    let output = parsed
+        .get_text("--output")
+        .filter(|text| !text.units().is_empty());
+    let rules_path = crate::util::os_path_from_units(&rules_arg);
+    if !rules_path.is_file() {
+        return path_error("no such rules file", &rules_arg);
+    }
+    if let Some(out) = &output {
+        let resolved = (
+            resolve_units(&normalize_path(out.units())),
+            resolve_units(&rules_arg),
+        );
+        let (resolved_out, resolved_rules) = match resolved {
+            (Some(out), Some(rules)) => (out, rules),
+            _ => return 1,
+        };
+        if resolved_out == resolved_rules {
+            return named_error("unheard never writes to its inputs");
+        }
+    }
+    let rules_bytes = match std::fs::read(&rules_path) {
+        Ok(bytes) => bytes,
+        Err(_) => return path_error("cannot read the rules file", &rules_arg),
+    };
+    let rules_text = match decode_utf8_sig(&rules_bytes) {
+        Some(text) => Text::from_str(&text),
+        None => return path_error("cannot read the rules file", &rules_arg),
+    };
+    let (rules, warnings) = match parse_rules(&rules_text) {
+        Ok(pair) => pair,
+        Err(failure) => return report_failure(failure),
+    };
+    let document = build_inspect_document(&rules, &warnings);
+    let mode = if output.is_some() {
+        Mode::Strict
+    } else {
+        Mode::Stdout
+    };
+    let rendered = match format.as_str() {
+        "json" => dumps_document(&document, mode),
+        "table" => Ok(render_inspect_table(&document).into_bytes()),
+        _ => unreachable!(),
+    };
+    emit(rendered, output.as_ref())
+}
+
+fn run_completions(parsed: &SubParsed) -> i32 {
+    let shell = parsed.positionals[0].as_str().unwrap_or_default();
+    match script_for(&shell) {
+        Some(script) => match print_help(script) {
+            ParseOutcome::Exit(code) => code,
+            ParseOutcome::Run(_) => 0,
+        },
+        None => {
+            let choices = SUPPORTED_SHELLS
+                .iter()
+                .map(|s| format!("'{s}'"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            match parse_error(
+                COMPLETIONS_USAGE,
+                "unheard completions",
+                &format!(
+                    "argument shell: invalid choice: {} (choose from {choices})",
+                    repr_text(&parsed.positionals[0])
+                ),
+            ) {
+                ParseOutcome::Exit(code) => code,
+                ParseOutcome::Run(_) => 2,
+            }
+        }
+    }
+}
+
+fn run_mcp_config(parsed: &SubParsed) -> i32 {
+    let client = parsed.positionals[0].as_str().unwrap_or_default();
+    match mcp_config_for(&client) {
+        Some(snippet) => match print_help(snippet) {
+            ParseOutcome::Exit(code) => code,
+            ParseOutcome::Run(_) => 0,
+        },
+        None => {
+            let choices = SUPPORTED_CLIENTS
+                .iter()
+                .map(|c| format!("'{c}'"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            match parse_error(
+                MCP_CONFIG_USAGE,
+                "unheard mcp-config",
+                &format!(
+                    "argument client: invalid choice: {} (choose from {choices})",
+                    repr_text(&parsed.positionals[0])
+                ),
+            ) {
+                ParseOutcome::Exit(code) => code,
+                ParseOutcome::Run(_) => 2,
+            }
+        }
+    }
 }
 
 fn os_error_text(err: &std::io::Error) -> String {
@@ -1319,7 +1745,14 @@ pub fn run_cli() -> i32 {
         .map(|arg| Token::from_units(fsdecode_units(&crate::util::os_bytes(arg.as_os_str()))))
         .collect();
     match parse_top(&tokens) {
-        ParseOutcome::Run(parsed) => run_score(&parsed),
+        ParseOutcome::Run(parsed) => match parsed.command {
+            "score" => run_score(&parsed),
+            "inspect" => run_inspect(&parsed),
+            "completions" => run_completions(&parsed),
+            "mcp" => run_stdio_server(),
+            "mcp-config" => run_mcp_config(&parsed),
+            _ => 2,
+        },
         ParseOutcome::Exit(code) => code,
     }
 }

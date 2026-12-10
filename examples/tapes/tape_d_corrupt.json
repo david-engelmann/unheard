@@ -1,0 +1,20 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "synthetic",
+    "session_id": "synthetic-d-corrupt",
+    "started_at": "2026-01-01T11:00:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "tool_result",
+      "call_id": "unpaired_call",
+      "is_error": false
+    }
+  ],
+  "outcome": {
+    "status": "failed",
+    "basis": "synthetic"
+  }
+}

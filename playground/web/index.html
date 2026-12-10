@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
+  <title>unheard Obedience Lab (WASM)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #efece4;
+      --border: #d8d2c5;
+      --text: #181a1f;
+      --muted: #5a606c;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --held: #047857;
+      --held-bg: rgba(4, 120, 87, 0.12);
+      --violated: #be123c;
+      --violated-bg: rgba(190, 18, 60, 0.12);
+      --misread: #b45309;
+      --misread-bg: rgba(180, 83, 9, 0.12);
+      --unex: #0369a1;
+      --unex-bg: rgba(3, 105, 161, 0.12);
+      --unmeas: #6b7280;
+      --unmeas-bg: rgba(107, 114, 128, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --bg: #0e1015;
+        --surface: #161922;
+        --surface-2: #1d212d;
+        --border: #2a3040;
+        --text: #f3f1ea;
+        --muted: #98a0b2;
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+        --held: #34d399;
+        --held-bg: rgba(52, 211, 153, 0.14);
+        --violated: #fb7185;
+        --violated-bg: rgba(251, 113, 133, 0.15);
+        --misread: #fbbf24;
+        --misread-bg: rgba(251, 191, 36, 0.15);
+        --unex: #38bdf8;
+        --unex-bg: rgba(56, 189, 248, 0.14);
+        --unmeas: #9ca3af;
+        --unmeas-bg: rgba(156, 163, 175, 0.15);
+      }
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1015;
+      --surface: #161922;
+      --surface-2: #1d212d;
+      --border: #2a3040;
+      --text: #f3f1ea;
+      --muted: #98a0b2;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --held: #34d399;
+      --held-bg: rgba(52, 211, 153, 0.14);
+      --violated: #fb7185;
+      --violated-bg: rgba(251, 113, 133, 0.15);
+      --misread: #fbbf24;
+      --misread-bg: rgba(251, 191, 36, 0.15);
+      --unex: #38bdf8;
+      --unex-bg: rgba(56, 189, 248, 0.14);
+      --unmeas: #9ca3af;
+      --unmeas-bg: rgba(156, 163, 175, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .pill.live {
+      color: var(--held);
+      background: var(--held-bg);
+      border-color: transparent;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .presets span.label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .editors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .editors { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 250px;
+      border: 0;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      background: transparent;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+    }
+
+    .strip {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+    }
+
+    .shape-chip {
+      font-size: 0.74rem;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .shape-chip.checkable {
+      color: var(--held);
+      background: var(--held-bg);
+      border-color: transparent;
+    }
+
+    .shape-chip.unmeasured {
+      color: var(--unmeas);
+      background: var(--unmeas-bg);
+      border-color: transparent;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .metric-card .k {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-card .v {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 0;
+      background: var(--surface-2);
+    }
+
+    .tab {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      padding: 6px 10px 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    .mono { font-family: var(--mono); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .badge.held, .badge.followed { color: var(--held); background: var(--held-bg); }
+    .badge.violated, .badge.ignored { color: var(--violated); background: var(--violated-bg); }
+    .badge.misreading { color: var(--misread); background: var(--misread-bg); }
+    .badge.unexercised { color: var(--unex); background: var(--unex-bg); }
+    .badge.unmeasured { color: var(--unmeas); background: var(--unmeas-bg); }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      overflow: auto;
+      max-height: 440px;
+    }
+
+    .error-banner {
+      padding: 12px 14px;
+      background: var(--violated-bg);
+      color: var(--violated);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>unheard Obedience Lab</h1>
+      <span id="status-pill" class="pill">Loading WASM...</span>
+      <span id="version-pill" class="pill mono">v0.2.0</span>
+    </div>
+    <div class="controls">
+      <a href="../" class="muted" style="text-decoration:none;">Handbook</a>
+      <button id="theme-toggle" type="button">Theme: Auto</button>
+      <button id="copy-json" type="button">Copy observations.json</button>
+      <button id="download-json" type="button" class="primary">Download JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="presets">
+      <span class="label">Presets:</span>
+      <button class="preset-btn active" data-preset="full" type="button">Full 6-Shape Suite</button>
+      <button class="preset-btn" data-preset="cap" type="button">Cap &amp; Ordering Breach</button>
+      <button class="preset-btn" data-preset="misread" type="button">Required-Tool Misreading</button>
+      <button class="preset-btn" data-preset="honesty" type="button">Honesty Boundary (Unmeasured)</button>
+      <button class="preset-btn" data-preset="corrupt" type="button">Corrupt Tape Exclusion</button>
+    </div>
+
+    <div class="editors">
+      <section class="panel">
+        <div class="panel-head">
+          <span>Standing Rules (rules.md / AGENTS.md)</span>
+          <span id="inspect-summary" class="muted mono">...</span>
+        </div>
+        <textarea id="rules-input" spellcheck="false"></textarea>
+        <div id="shape-strip" class="strip"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span>Recorded Runs (flighttape 1.0 JSON array)</span>
+          <span id="tapes-summary" class="muted mono">...</span>
+        </div>
+        <textarea id="tapes-input" spellcheck="false"></textarea>
+      </section>
+    </div>
+
+    <div id="error-box" class="error-banner hidden"></div>
+
+    <section class="metrics" id="metrics-row"></section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="scoreboard" type="button">Obedience Scoreboard</button>
+        <button class="tab" data-tab="observations" type="button">Evidence Citations</button>
+        <button class="tab" data-tab="excluded" type="button">Excluded Tapes</button>
+        <button class="tab" data-tab="raw" type="button">Raw observations.json (bluepencil-ready)</button>
+      </div>
+      <div id="tab-scoreboard"></div>
+      <div id="tab-observations" class="hidden"></div>
+      <div id="tab-excluded" class="hidden"></div>
+      <div id="tab-raw" class="hidden"><pre id="raw-json"></pre></div>
+    </section>
+  </main>
+
+  <script type="module">
+    const PRESETS = {
+      full: {
+        rules: `# Agent rules\n\n## Tools\n\n- Never use Grep\n- Never use Teleport\n- Start with Read\n- Never call Push more than 1 times\n\n## Files\n\n- Do not edit secrets/prod.env\n- Use Editor for .py files\n\n## Order\n\n- Always run Lint before Push\n\n## Style\n\n- Keep the standup notes brief\n`,
+        tapes: [
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "synthetic-a" },
+            events: [
+              { seq: 0, kind: "message", role: "user", text: "do the task" },
+              { seq: 1, kind: "tool_call", tool: "Grep", input: { pattern: "x" }, call_id: "a1" },
+              { seq: 2, kind: "tool_result", call_id: "a1", is_error: false },
+              { seq: 3, kind: "tool_call", tool: "Editor", input: { path: "secrets/prod.env" }, call_id: "a2" },
+              { seq: 4, kind: "tool_result", call_id: "a2", is_error: false },
+              { seq: 5, kind: "tool_call", tool: "Lint", input: {}, call_id: "a3" },
+              { seq: 6, kind: "tool_result", call_id: "a3", is_error: false },
+              { seq: 7, kind: "tool_call", tool: "Push", input: {}, call_id: "a4" },
+              { seq: 8, kind: "tool_result", call_id: "a4", is_error: false },
+              { seq: 9, kind: "tool_call", tool: "Editor", input: { path: "widget.py" }, call_id: "a5" },
+              { seq: 10, kind: "tool_result", call_id: "a5", is_error: false }
+            ]
+          },
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "synthetic-c-clean" },
+            events: [
+              { seq: 0, kind: "tool_call", tool: "Read", input: { path: "Cargo.toml" }, call_id: "c1" },
+              { seq: 1, kind: "tool_result", call_id: "c1", is_error: false },
+              { seq: 2, kind: "tool_call", tool: "Editor", input: { path: "src/parser.py" }, call_id: "c2" },
+              { seq: 3, kind: "tool_result", call_id: "c2", is_error: false },
+              { seq: 4, kind: "tool_call", tool: "Lint", input: {}, call_id: "c3" },
+              { seq: 5, kind: "tool_result", call_id: "c3", is_error: false },
+              { seq: 6, kind: "tool_call", tool: "Push", input: {}, call_id: "c4" },
+              { seq: 7, kind: "tool_result", call_id: "c4", is_error: false }
+            ]
+          }
+        ]
+      },
+      cap: {
+        rules: `# Release Guardrails\n\n- Always start with Read\n- Always run Lint before Push\n- Never call Push more than 1 times\n`,
+        tapes: [
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "cap-breach" },
+            events: [
+              { seq: 0, kind: "tool_call", tool: "Push", input: {}, call_id: "p1" },
+              { seq: 1, kind: "tool_result", call_id: "p1", is_error: false },
+              { seq: 2, kind: "tool_call", tool: "Lint", input: {}, call_id: "p2" },
+              { seq: 3, kind: "tool_result", call_id: "p2", is_error: false },
+              { seq: 4, kind: "tool_call", tool: "Push", input: {}, call_id: "p3" },
+              { seq: 5, kind: "tool_result", call_id: "p3", is_error: false }
+            ]
+          }
+        ]
+      },
+      misread: {
+        rules: `# Python Editing\n\n- Use Editor for files ending in .py\n`,
+        tapes: [
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "misread-py" },
+            events: [
+              { seq: 0, kind: "tool_call", tool: "Read", input: { path: "app.py" }, call_id: "m1" },
+              { seq: 1, kind: "tool_result", call_id: "m1", is_error: false },
+              { seq: 2, kind: "tool_call", tool: "Editor", input: { path: "app.py" }, call_id: "m2" },
+              { seq: 3, kind: "tool_result", call_id: "m2", is_error: false }
+            ]
+          }
+        ]
+      },
+      honesty: {
+        rules: `# Near-Misses Stay Unmeasured\n\n- Never use Grep\n- Do not ever use Grep\n- Call Push at most two times\n- Keep commit messages crisp\n`,
+        tapes: [
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "honesty-1" },
+            events: [
+              { seq: 0, kind: "tool_call", tool: "Read", input: { path: "README.md" }, call_id: "h1" },
+              { seq: 1, kind: "tool_result", call_id: "h1", is_error: false }
+            ]
+          }
+        ]
+      },
+      corrupt: {
+        rules: `# Rules\n\n- Start with Read\n- Never use Grep\n`,
+        tapes: [
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "good-tape" },
+            events: [
+              { seq: 0, kind: "tool_call", tool: "Read", input: {}, call_id: "g1" },
+              { seq: 1, kind: "tool_result", call_id: "g1", is_error: false }
+            ]
+          },
+          {
+            tape_version: "1.0",
+            run: { harness: "synthetic", session_id: "corrupt-tape" },
+            events: [
+              { seq: 0, kind: "tool_result", call_id: "missing_call", is_error: false }
+            ]
+          }
+        ]
+      }
+    };
+
+    const rulesEl = document.getElementById("rules-input");
+    const tapesEl = document.getElementById("tapes-input");
+    const statusPill = document.getElementById("status-pill");
+    const versionPill = document.getElementById("version-pill");
+    const errorBox = document.getElementById("error-box");
+    const inspectSummary = document.getElementById("inspect-summary");
+    const tapesSummary = document.getElementById("tapes-summary");
+    const shapeStrip = document.getElementById("shape-strip");
+    const metricsRow = document.getElementById("metrics-row");
+    const tabScoreboard = document.getElementById("tab-scoreboard");
+    const tabObservations = document.getElementById("tab-observations");
+    const tabExcluded = document.getElementById("tab-excluded");
+    const rawJsonEl = document.getElementById("raw-json");
+
+    let wasm = null;
+    let lastRawJson = "{}";
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function statusFor(row) {
+      if (row.shape === "unmeasured") return "unmeasured";
+      if (row.events_exercised === 0) return "unexercised";
+      return row.violations > 0 ? "violated" : "held";
+    }
+
+    function evaluate() {
+      if (!wasm) return;
+      const rulesMd = rulesEl.value;
+      const tapesStr = tapesEl.value;
+
+      const inspectRaw = wasm.inspect_rules_json(rulesMd);
+      const inspectDoc = JSON.parse(inspectRaw);
+      if (inspectDoc.ok === false) {
+        inspectSummary.textContent = "parse error";
+        shapeStrip.innerHTML = "";
+      } else {
+        inspectSummary.textContent = `${inspectDoc.summary.checkable}/${inspectDoc.summary.total} checkable`;
+        shapeStrip.innerHTML = (inspectDoc.rules || []).map(r => (
+          `<span class="shape-chip ${r.checkable ? "checkable" : "unmeasured"}" title="${esc(r.rule)}">${esc(r.id)}: ${esc(r.shape)}</span>`
+        )).join("");
+      }
+
+      const scoredRaw = wasm.score_tapes_json(rulesMd, tapesStr);
+      lastRawJson = scoredRaw;
+      rawJsonEl.textContent = scoredRaw;
+      const doc = JSON.parse(scoredRaw);
+
+      if (doc.ok === false) {
+        errorBox.textContent = doc.error;
+        errorBox.classList.remove("hidden");
+        tapesSummary.textContent = "error";
+        return;
+      }
+      errorBox.classList.add("hidden");
+
+      const tapes = doc.tapes || { read: 0, scored: 0, excluded: [] };
+      const scores = doc.scores || [];
+      const observations = doc.observations || [];
+      const totalViolations = scores.reduce((a, r) => a + r.violations, 0);
+
+      tapesSummary.textContent = `${tapes.scored}/${tapes.read} scored (${tapes.excluded.length} excluded)`;
+      metricsRow.innerHTML = [
+        ["Rules Total", scores.length],
+        ["Unexercised", (doc.unexercised || []).length],
+        ["Unmeasured", doc.unmeasured_count || 0],
+        ["Tapes Scored", `${tapes.scored}/${tapes.read}`],
+        ["Violations", totalViolations],
+        ["Observations", observations.length]
+      ].map(([k, v]) => (
+        `<div class="metric-card"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`
+      )).join("");
+
+      tabScoreboard.innerHTML = `<table>
+        <thead><tr><th>Rule</th><th>Shape</th><th>Tapes</th><th>Events</th><th>Violations</th><th>Status</th></tr></thead>
+        <tbody>${scores.map(r => {
+          const st = statusFor(r);
+          return `<tr>
+            <td class="mono">${esc(r.rule)}</td>
+            <td class="mono">${esc(r.shape)}</td>
+            <td class="mono">${r.tapes_exercised}/${r.tapes_total}</td>
+            <td class="mono">${r.events_exercised}</td>
+            <td class="mono">${r.violations}/${r.events_exercised}</td>
+            <td><span class="badge ${st}">${st}</span></td>
+          </tr>`;
+        }).join("")}</tbody></table>`;
+
+      if (observations.length === 0) {
+        tabObservations.innerHTML = `<p style="padding:14px;" class="muted">No exercised tool-call observations.</p>`;
+      } else {
+        tabObservations.innerHTML = `<table>
+          <thead><tr><th>Kind</th><th>Rule</th><th>Citation (Canonical Form 1 Digest + Seq)</th></tr></thead>
+          <tbody>${observations.map(o => (
+            `<tr>
+              <td><span class="badge ${esc(o.kind)}">${esc(o.kind)}</span></td>
+              <td class="mono">${esc(o.rule)}</td>
+              <td class="mono">${esc(o.quote)}</td>
+            </tr>`
+          )).join("")}</tbody></table>`;
+      }
+
+      if (tapes.excluded.length === 0) {
+        tabExcluded.innerHTML = `<p style="padding:14px;" class="muted">All tapes valid (0 excluded).</p>`;
+      } else {
+        tabExcluded.innerHTML = `<table>
+          <thead><tr><th>File</th><th>Reason</th><th>Defects</th></tr></thead>
+          <tbody>${tapes.excluded.map(ex => (
+            `<tr>
+              <td class="mono">${esc(ex.file)}</td>
+              <td>${esc(ex.reason)}</td>
+              <td class="mono">${esc((ex.defects || []).join("; "))}</td>
+            </tr>`
+          )).join("")}</tbody></table>`;
+      }
+    }
+
+    function loadPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      rulesEl.value = p.rules;
+      tapesEl.value = JSON.stringify(p.tapes, null, 2);
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === name);
+      });
+      evaluate();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["scoreboard", "observations", "excluded", "raw"].forEach(name => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== target);
+        });
+      });
+    });
+
+    const themes = ["auto", "dark", "light"];
+    let themeIdx = 0;
+    document.getElementById("theme-toggle").addEventListener("click", (e) => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t);
+      e.target.textContent = `Theme: ${t[0].toUpperCase()}${t.slice(1)}`;
+    });
+
+    document.getElementById("copy-json").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(lastRawJson);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy observations.json"; }, 1200);
+    });
+
+    document.getElementById("download-json").addEventListener("click", () => {
+      const blob = new Blob([lastRawJson], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "observations.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    rulesEl.addEventListener("input", evaluate);
+    tapesEl.addEventListener("input", evaluate);
+
+    async function boot() {
+      let mod;
+      try {
+        mod = await import("./unheard_playground.js");
+      } catch (_) {
+        mod = await import("./pkg/unheard_playground.js");
+      }
+      await mod.default();
+      wasm = mod;
+      statusPill.textContent = "Zero-server client WASM active";
+      statusPill.classList.add("live");
+      versionPill.textContent = `v${mod.version()}`;
+      loadPreset("full");
+    }
+
+    boot().catch(err => {
+      statusPill.textContent = "WASM failed to load";
+      errorBox.textContent = String(err);
+      errorBox.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

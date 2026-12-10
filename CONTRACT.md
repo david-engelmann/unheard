@@ -5617,3 +5617,78 @@ in the round dossier.
   by name here, not repaired, not
   blocking. No README change stands in
   this round.
+
+## Launch Wave 1. Portability, UH-54 Settlement, Crate API, and 3-OS CI (UH-138)
+
+- UH-138. Settles UH-54 in all three homes (`Cargo.toml`, `README.md`,
+  and GitHub repository description) with the measurement-only lede
+  carrying zero edit-proposal claims. Fixes platform-conditional `ELOOP`
+  (`62` on Apple/BSD, `40` on Linux) and `ENAMETOOLONG` (`63` on
+  Apple/BSD, `36` on Linux) in `src/util.rs` and `src/cli.rs`, adds
+  zero-dependency Windows `BCryptGenRandom` OS entropy and Windows path
+  normalization so atomic `-o OUTPUT` writes work across Linux, macOS,
+  and Windows, exposes crate-root `pub use` re-exports in `src/lib.rs`,
+  completes `0.2.0` crate packaging metadata in `Cargo.toml`, adds
+  `examples/bench.rs` and supply-chain governance (`deny.toml`,
+  `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
+  `ROADMAP.md`), and enables 3-OS SHA-pinned CI in `.github/workflows/ci.yml`.
+  Preserves byte-identical `unheard score rules tapes` output across
+  `UH-1`..`UH-137`. Tests, `tests/test_scoring.rs` and `cargo doc --no-deps`.
+
+## Launch Wave 2. CLI Ergonomics, Inspect, CI Gate, and JSON Schemas (UH-139)
+
+- UH-139. Adds top-level `-V`/`--version` printing `unheard 0.2.0`,
+  additive `score --format json|table|markdown|github` (default `json`
+  preserving byte-identical `UH-1`..`UH-137` output), additive
+  `score --fail-on-violations` returning exit code `3` when any scored
+  rule records a violation (`0` when clean, `1` on domain/I/O refusal,
+  `2` on CLI parse error), `unheard inspect [-h] [-o OUTPUT] [--format {json,table}] rules`
+  emitting `inspect_version: "1.0"` with the `UH-11` never-write-to-input
+  guard, `unheard completions <bash|zsh|fish|powershell>`, Draft 2020-12
+  schemas (`schema/observations.schema.json`, `schema/inspect.schema.json`),
+  and the multi-tape synthetic walkthrough under `examples/`.
+  Tests, `tests/test_ergonomics.rs`.
+
+## Launch Wave 3. Read-Only MCP Server and Multi-Client Plugins (UH-140)
+
+- UH-140. Adds `unheard mcp`, a zero-dependency stdio JSON-RPC 2.0
+  Model Context Protocol server exposing four strictly read-only tools
+  (`inspect_rules`, `score_rules`, `validate_tape`, `list_shapes`) with
+  `readOnlyHint: true` and `openWorldHint: false`, `unheard mcp-config`
+  for `claude-code`, `codex`, and `cursor`, multi-client plugin manifests
+  (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`), `skills/unheard/SKILL.md`,
+  and the `plugin-scan` `100/100` CI gate. Tests, `tests/test_mcp.rs`.
+
+## Launch Wave 4. Zero-Server WASM Obedience Lab Playground (UH-141)
+
+- UH-141. Gates OS-only modules (`cli`, `completions`, `mcp`, `run_cli`,
+  and `load_tape_file`) behind `#[cfg(not(target_arch = "wasm32"))]` so
+  the core scoring, inventory, shape, canonical digest, and tape-defect
+  library compiles cleanly for `wasm32-unknown-unknown`. Adds the
+  standalone `playground/` crate (`publish = false`, `version = "0.2.0"`)
+  and zero-CDN `playground/web/index.html` running the compiled Rust
+  engine strictly in browser memory with five curated synthetic presets,
+  live shape pills, Obedience Scoreboard denominators, evidence
+  citations, excluded-tape defect callouts, and `bluepencil`-ready
+  `observations.json` export. Tests, `playground/src/lib.rs`.
+
+## Launch Wave 5. Brand Media, Storefront README, and 12-Chapter Handbook (UH-142)
+
+- UH-142. Adds deterministic `scripts/media/render_assets.py` (enforced via
+  `--check` in CI) producing dark and light lockups, `icon.{svg,png}`,
+  `1200x360` hero cards, `how-it-works` and `shapes-matrix` diagrams,
+  `1280x640` OpenGraph social cards (`docs/assets/social-card.png` and
+  `docs/media/social-card-dark.png`), and real-binary `docs/media/demo.gif`
+  plus `docs/media/demo-poster.png`. Publishes the storefront `README.md`
+  with measured `v0.2.0` release benchmarks, 12-chapter searchable `mdBook`
+  under `book/`, and `.github/workflows/docs.yml` deploying the handbook,
+  WASM Obedience Lab, and rustdoc API reference to GitHub Pages.
+
+## Launch Wave 6. Release Automation, Installers, and Homebrew (UH-143)
+
+- UH-143. Adds `.github/workflows/release.yml` building five platform
+  release archives with `.sha256`, `SHA256SUMS.txt`, SLSA build provenance,
+  GitHub Release publishing, and idempotent `crates.io` OIDC publishing
+  with `workflow_dispatch` tag re-drive; adds checksum-verifying
+  `install.sh` and `install.ps1` and Homebrew packaging under
+  `packaging/homebrew/`.

@@ -1,0 +1,16 @@
+{
+  "name": "unheard",
+  "owner": {
+    "name": "david-engelmann"
+  },
+  "metadata": {
+    "description": "The unheard plugin, listed from the repository that builds it."
+  },
+  "plugins": [
+    {
+      "name": "unheard",
+      "source": "./",
+      "description": "Scores standing agent instructions by observed obedience across recorded runs, citing every followed, ignored, or misread tool call by tape digest and sequence, never by guesswork."
+    }
+  ]
+}

@@ -12,3 +12,7 @@ target/
 .idea/
 .vscode/
 *.log
+playground/target/
+playground/pkg/
+playground/web/pkg/
+book/book/

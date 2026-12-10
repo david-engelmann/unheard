@@ -22,6 +22,7 @@
 //! proceeds on the tapes that remain.
 
 use std::collections::HashSet;
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::Path;
 
 use crate::json::{self, JsonError};
@@ -42,6 +43,7 @@ const EVENT_KINDS: [&str; 8] = [
 /// The outcome of reading one tape file: the tape,
 /// or the failure's reason with its format defects
 /// when the file parsed but is not a valid tape.
+#[cfg(not(target_arch = "wasm32"))]
 pub enum TapeLoad {
     Loaded(Value),
     Failed(&'static str, Vec<Text>),
@@ -173,6 +175,7 @@ pub fn tape_defects(tape: &Value) -> Vec<Text> {
 /// with that reason and no defects; a file that
 /// parses but breaks the format fails as not a
 /// valid tape, with its defects.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn load_tape_file(path: &Path) -> TapeLoad {
     let raw = match std::fs::read(path) {
         Ok(raw) => raw,
@@ -195,4 +198,21 @@ pub fn load_tape_file(path: &Path) -> TapeLoad {
         return TapeLoad::Failed("not a valid tape", defects);
     }
     TapeLoad::Loaded(tape)
+}
+
+/// Parse and validate an in-memory `flighttape 1.0` JSON string.
+pub fn parse_tape_str(raw: &str) -> Result<Value, (&'static str, Vec<Text>)> {
+    let scalars: Vec<u32> = raw.chars().map(|ch| ch as u32).collect();
+    let tape = match json::parse(&scalars) {
+        Ok(value) => value,
+        Err(JsonError::IntTooLong) => {
+            return Err(("the file holds a number too large to read", Vec::new()));
+        }
+        Err(_) => return Err(("the file is not valid JSON", Vec::new())),
+    };
+    let defects = tape_defects(&tape);
+    if !defects.is_empty() {
+        return Err(("not a valid tape", defects));
+    }
+    Ok(tape)
 }

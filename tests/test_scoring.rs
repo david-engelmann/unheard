@@ -833,3 +833,47 @@ fn the_first_step_reads_seq_not_array_order() {
         vec![exercise("3", true, "Push"), exercise("5", false, "Push")]
     );
 }
+
+#[cfg(unix)]
+#[test]
+fn eloop_symlink_loop_output_is_rejected_cleanly() {
+    let base = temp_dir("eloop");
+    let tapes = tape_dir(&base, &["tape_a.json"]);
+    let loop_a = base.join("loop_a");
+    let loop_b = base.join("loop_b");
+    std::os::unix::fs::symlink(&loop_b, &loop_a).expect("symlink a");
+    std::os::unix::fs::symlink(&loop_a, &loop_b).expect("symlink b");
+    let run = run_cli(
+        &[
+            "score",
+            fixture("rules_synthetic.md").to_str().expect("a path"),
+            tapes.to_str().expect("a path"),
+            "-o",
+            loop_a.to_str().expect("a path"),
+        ],
+        None,
+    );
+    assert_eq!(run.code, 1);
+    assert!(run.stdout.is_empty());
+}
+
+#[test]
+fn atomic_output_write_succeeds_on_all_platforms() {
+    let base = temp_dir("atomic-out");
+    let tapes = tape_dir(&base, &["tape_a.json"]);
+    let out = base.join("nested_out.json");
+    let run = run_cli(
+        &[
+            "score",
+            fixture("rules_synthetic.md").to_str().expect("a path"),
+            tapes.to_str().expect("a path"),
+            "-o",
+            out.to_str().expect("a path"),
+        ],
+        None,
+    );
+    assert_eq!(run.code, 0);
+    assert!(run.stdout.is_empty());
+    let doc = parse_output(&std::fs::read(&out).expect("written output"));
+    assert_eq!(as_text(get(&doc, "observations_version")), "1.0");
+}
