@@ -279,6 +279,44 @@ pub(crate) fn py_is_space(scalar: u32) -> bool {
         | 0x3000)
 }
 
+#[cfg(any(
+    target_os = "macos",
+    target_os = "freebsd",
+    target_os = "netbsd",
+    target_os = "openbsd",
+    target_os = "dragonfly",
+    target_os = "ios",
+))]
+pub(crate) const ELOOP: i32 = 62;
+#[cfg(not(any(
+    target_os = "macos",
+    target_os = "freebsd",
+    target_os = "netbsd",
+    target_os = "openbsd",
+    target_os = "dragonfly",
+    target_os = "ios",
+)))]
+pub(crate) const ELOOP: i32 = 40;
+
+#[cfg(any(
+    target_os = "macos",
+    target_os = "freebsd",
+    target_os = "netbsd",
+    target_os = "openbsd",
+    target_os = "dragonfly",
+    target_os = "ios",
+))]
+pub(crate) const ENAMETOOLONG: i32 = 63;
+#[cfg(not(any(
+    target_os = "macos",
+    target_os = "freebsd",
+    target_os = "netbsd",
+    target_os = "openbsd",
+    target_os = "dragonfly",
+    target_os = "ios",
+)))]
+pub(crate) const ENAMETOOLONG: i32 = 36;
+
 /// The strerror text for an OS error, from the
 /// table this platform's CPython prints; errnos
 /// outside the table fall back to the Rust display
@@ -296,8 +334,8 @@ pub fn strerror_text(err: &std::io::Error) -> String {
                 28 => "No space left on device",
                 30 => "Read-only file system",
                 32 => "Broken pipe",
-                36 => "File name too long",
-                40 => "Too many levels of symbolic links",
+                e if e == ENAMETOOLONG => "File name too long",
+                e if e == ELOOP => "Too many levels of symbolic links",
                 _ => "",
             };
             if text.is_empty() {

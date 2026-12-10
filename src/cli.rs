@@ -23,7 +23,7 @@ use crate::inventory::parse_rules;
 use crate::pyrepr::repr_text;
 use crate::scoring::score;
 use crate::tapes::{load_tape_file, TapeLoad};
-use crate::util::{decode_utf8_sig, fsdecode_units, scalars_of, stderr_render};
+use crate::util::{decode_utf8_sig, fsdecode_units, scalars_of, stderr_render, ELOOP};
 use crate::value::{Text, Value};
 
 /// One argument token: its text, and its decoded
@@ -685,10 +685,6 @@ fn normalize_path(units: &[u16]) -> Vec<u16> {
 /// is stat'ed whole, and the ELOOP the kernel
 /// reports there fails the resolution outright.
 /// No other stat failure fails it.
-/// The kernel's symlink-loop errno on this
-/// platform family.
-const ELOOP: i32 = 40;
-
 /// The walk's recursion budget (UH-25a): at the
 /// shipped CLI the interpreter's default
 /// recursion limit leaves room for 990 nested
@@ -698,12 +694,14 @@ const ELOOP: i32 = 40;
 /// at depth 0 and each splice's call stands one
 /// deeper, so a spelling carrying two sequential
 /// chains nests only as deep as the deeper one.
+#[cfg(unix)]
 const MAX_WALK_DEPTH: usize = 990;
 
 /// os.path.join on byte strings: an absolute
 /// second part stands alone, an empty or
 /// separator-ending first part takes the second
 /// as it is, anything else joins on a separator.
+#[cfg(unix)]
 fn join_bytes(first: &[u8], second: &[u8]) -> Vec<u8> {
     if second.first() == Some(&0x2F) {
         return second.to_vec();
@@ -720,6 +718,7 @@ fn join_bytes(first: &[u8], second: &[u8]) -> Vec<u8> {
 /// everything up to the last separator, trailing
 /// separators stripped unless the head is nothing
 /// but separators, and the tail is what follows.
+#[cfg(unix)]
 fn split_bytes(path: &[u8]) -> (Vec<u8>, Vec<u8>) {
     let index = path
         .iter()
@@ -736,6 +735,7 @@ fn split_bytes(path: &[u8]) -> (Vec<u8>, Vec<u8>) {
 
 /// A transient path over raw bytes, for the
 /// walk's stats and link reads.
+#[cfg(unix)]
 fn path_from_bytes(bytes: &[u8]) -> PathBuf {
     crate::util::os_path_from_units(&fsdecode_units(bytes))
 }
@@ -757,6 +757,7 @@ fn path_from_bytes(bytes: &[u8]) -> PathBuf {
 /// be read aborts the walk the way the
 /// interpreter's uncaught raise does, likewise
 /// read as None.
+#[cfg(unix)]
 fn joinrealpath(
     mut path: Vec<u8>,
     rest: Vec<u8>,
@@ -832,6 +833,7 @@ fn joinrealpath(
 /// None, the way the interpreter's uncaught raise
 /// out of getcwd aborts its resolve (UH-28); an
 /// absolute spelling never consults it.
+#[cfg(unix)]
 fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
     let raw = crate::util::os_path_from_units(units);
     let absolute = if raw.is_absolute() {
@@ -873,6 +875,59 @@ fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
     Some(finished)
 }
 
+#[cfg(not(unix))]
+fn lexical_normalize_path(path: &std::path::Path) -> PathBuf {
+    use std::path::Component;
+    let mut prefix: Option<std::ffi::OsString> = None;
+    let mut has_root = false;
+    let mut stack: Vec<std::ffi::OsString> = Vec::new();
+    for comp in path.components() {
+        match comp {
+            Component::Prefix(p) => prefix = Some(p.as_os_str().to_os_string()),
+            Component::RootDir => {
+                has_root = true;
+                stack.clear();
+            }
+            Component::CurDir => {}
+            Component::ParentDir => {
+                stack.pop();
+            }
+            Component::Normal(s) => stack.push(s.to_os_string()),
+        }
+    }
+    let mut out = PathBuf::new();
+    if let Some(p) = prefix {
+        out.push(p);
+    }
+    if has_root {
+        out.push(std::path::MAIN_SEPARATOR_STR);
+    }
+    for part in stack {
+        out.push(part);
+    }
+    out
+}
+
+#[cfg(not(unix))]
+fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
+    let raw = crate::util::os_path_from_units(units);
+    let abs = if raw.is_absolute() {
+        raw
+    } else {
+        std::env::current_dir().ok()?.join(raw)
+    };
+    let resolved = std::fs::canonicalize(&abs).unwrap_or_else(|_| lexical_normalize_path(&abs));
+    let mut text = resolved.to_string_lossy().replace('\\', "/");
+    if let Some(stripped) = text.strip_prefix("//?/") {
+        text = stripped.to_string();
+    }
+    #[cfg(windows)]
+    {
+        text = text.to_lowercase();
+    }
+    Some(text.encode_utf16().collect())
+}
+
 /// Whether one resolved path stands strictly above
 /// another: the tapes directory among the output's
 /// parents, read component by component.
@@ -898,6 +953,7 @@ static TEMP_COUNTER: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32
 /// at the root dropping. No link is read: the
 /// normalization is lexical, the way mkstemp's
 /// abspath reads its directory.
+#[cfg(unix)]
 fn normpath_bytes(path: &[u8]) -> Vec<u8> {
     let leading = path.iter().take_while(|byte| **byte == 0x2F).count();
     let anchor: &[u8] = if leading == 2 { b"//" } else { b"/" };
@@ -930,6 +986,7 @@ fn normpath_bytes(path: &[u8]) -> Vec<u8> {
 /// first, and a working directory that cannot
 /// be read fails the step, the way mkstemp's
 /// own raise fails the oracle's write.
+#[cfg(unix)]
 fn lexical_abspath(parent: &[u8]) -> Option<Vec<u8>> {
     let joined = if parent.first() == Some(&0x2F) {
         parent.to_vec()
@@ -942,11 +999,10 @@ fn lexical_abspath(parent: &[u8]) -> Option<Vec<u8>> {
 
 /// The 16 bytes of operating system entropy one
 /// candidate mixes (UH-58): read fresh from
-/// /dev/urandom for every candidate. A failed or
-/// short read yields None, and the draw fails
-/// with it; there is no fallback source. Off
-/// unix there is no contracted source, so the
-/// draw fails there too.
+/// /dev/urandom on Unix or BCryptGenRandom on Windows
+/// for every candidate. A failed or short read yields
+/// None, and the draw fails with it; there is no
+/// fallback source.
 fn entropy_bytes() -> Option<[u8; 16]> {
     #[cfg(unix)]
     {
@@ -956,7 +1012,35 @@ fn entropy_bytes() -> Option<[u8; 16]> {
         file.read_exact(&mut bytes).ok()?;
         Some(bytes)
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
+    {
+        #[link(name = "bcrypt")]
+        extern "system" {
+            fn BCryptGenRandom(
+                h_algorithm: *mut core::ffi::c_void,
+                pb_buffer: *mut u8,
+                cb_buffer: u32,
+                dw_flags: u32,
+            ) -> i32;
+        }
+        let mut bytes = [0u8; 16];
+        // SAFETY: `bytes` is a valid mutable 16-byte buffer and
+        // BCRYPT_USE_SYSTEM_PREFERRED_RNG (0x00000002) uses the OS CSPRNG.
+        let status = unsafe {
+            BCryptGenRandom(
+                core::ptr::null_mut(),
+                bytes.as_mut_ptr(),
+                bytes.len() as u32,
+                0x0000_0002,
+            )
+        };
+        if status >= 0 {
+            Some(bytes)
+        } else {
+            None
+        }
+    }
+    #[cfg(not(any(unix, windows)))]
     {
         None
     }
@@ -1040,30 +1124,59 @@ fn temp_suffix(counter: u32, attempt: u32) -> Option<[u8; 8]> {
 /// replaced onto the constructed path itself,
 /// and unlinked on any failure.
 fn write_atomically(path: &std::path::Path, bytes: &[u8]) -> Result<(), ()> {
-    let spelling = crate::util::os_bytes(path.as_os_str());
-    let (head, tail) = split_bytes(&spelling);
-    let (parent, name): (Vec<u8>, Vec<u8>) = if spelling == b"." {
-        (b".".to_vec(), Vec::new())
-    } else if head.is_empty() {
-        (b".".to_vec(), tail)
-    } else {
-        (head, tail)
+    #[cfg(unix)]
+    let (dir_bytes, name_bytes) = {
+        let spelling = crate::util::os_bytes(path.as_os_str());
+        let (head, tail) = split_bytes(&spelling);
+        let (parent, name): (Vec<u8>, Vec<u8>) = if spelling == b"." {
+            (b".".to_vec(), Vec::new())
+        } else if head.is_empty() {
+            (b".".to_vec(), tail)
+        } else {
+            (head, tail)
+        };
+        let dir = match lexical_abspath(&parent) {
+            Some(dir) => dir,
+            None => return Err(()),
+        };
+        (dir, name)
     };
-    let dir = match lexical_abspath(&parent) {
-        Some(dir) => dir,
-        None => return Err(()),
+    #[cfg(not(unix))]
+    let (dir_path, name_str) = {
+        let file_name = match path.file_name() {
+            Some(name) if !name.is_empty() => name.to_string_lossy().into_owned(),
+            _ => return Err(()),
+        };
+        let parent = match path.parent() {
+            Some(p) if !p.as_os_str().is_empty() => p.to_path_buf(),
+            _ => PathBuf::from("."),
+        };
+        let abs_parent = if parent.is_absolute() {
+            parent
+        } else {
+            std::env::current_dir().map_err(|_| ())?.join(parent)
+        };
+        (lexical_normalize_path(&abs_parent), file_name)
     };
     let mut attempt = 0u32;
     let tmp = loop {
-        let mut candidate_name = name.clone();
-        candidate_name.push(0x2E);
         let counter = TEMP_COUNTER.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         let suffix = match temp_suffix(counter, attempt) {
             Some(suffix) => suffix,
             None => return Err(()),
         };
-        candidate_name.extend_from_slice(&suffix);
-        let candidate = path_from_bytes(&join_bytes(&dir, &candidate_name));
+        #[cfg(unix)]
+        let candidate = {
+            let mut candidate_name = name_bytes.clone();
+            candidate_name.push(0x2E);
+            candidate_name.extend_from_slice(&suffix);
+            path_from_bytes(&join_bytes(&dir_bytes, &candidate_name))
+        };
+        #[cfg(not(unix))]
+        let candidate = {
+            let suffix_str = std::str::from_utf8(&suffix).map_err(|_| ())?;
+            dir_path.join(format!("{name_str}.{suffix_str}"))
+        };
         #[cfg(unix)]
         let opener = {
             use std::os::unix::fs::OpenOptionsExt;

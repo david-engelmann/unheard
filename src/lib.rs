@@ -1,18 +1,25 @@
-//! unheard: obedience scoring for standing
-//! instructions. It takes a rules file and a
-//! directory of recorded runs, and scores the
-//! checkable rules by what the runs actually did:
-//! counts of exercises and violations, never
-//! impressions (UH-1 to UH-16). It measures the
-//! hearing and never edits; the editing is the
-//! sibling tool's work.
+//! `unheard`: obedience scoring for standing agent instructions.
 //!
-//! Round 3 is the Rust port (UH-17 to UH-24). It
-//! consumes no sibling crate: the tape reader and
-//! the canonical digest stand in this crate, the
-//! format consumed pinned by the family's golden
-//! fixture (UH-18), and sha2 is the only external
-//! dependency, for that digest.
+//! It takes a rules file (`rules.md`, `AGENTS.md`, `CLAUDE.md`) and a
+//! set of recorded runs in `flighttape` format `1.0`, classifies every
+//! checkable rule into one of six deterministic shapes (leaving every
+//! other rule explicitly `unmeasured`), and reports exercised and
+//! violation counts with canonical Form 1 SHA-256 tape citations.
+//!
+//! # Example
+//!
+//! ```
+//! use unheard::{classify, parse_rules, Shape, Text};
+//!
+//! let md = Text::from_str("# Rules\n\n- Never use Grep\n- Keep notes brief\n");
+//! let (rules, warnings) = parse_rules(&md).expect("valid rules");
+//! assert!(warnings.is_empty());
+//! assert_eq!(
+//!     classify(&rules[0].text),
+//!     Some(Shape::ProhibitTool { tool: Text::from_str("Grep") }),
+//! );
+//! assert_eq!(classify(&rules[1].text), None);
+//! ```
 
 pub mod cli;
 pub mod digest;
@@ -28,6 +35,15 @@ pub mod shapes;
 pub mod tapes;
 pub mod util;
 pub mod value;
+
+pub use crate::digest::{canonical_bytes, digest_of, DigestError};
+pub use crate::emit::{dumps_document, Mode};
+pub use crate::failure::Failure;
+pub use crate::inventory::{parse_rules, Rule};
+pub use crate::scoring::{exercises, score, Exercise};
+pub use crate::shapes::{classify, Shape};
+pub use crate::tapes::{load_tape_file, tape_defects, TapeLoad};
+pub use crate::value::{Text, Value};
 
 /// The command line entry, in the cli module.
 pub fn run_cli() -> i32 {

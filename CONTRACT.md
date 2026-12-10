@@ -5617,3 +5617,20 @@ in the round dossier.
   by name here, not repaired, not
   blocking. No README change stands in
   this round.
+
+## Launch Wave 1. Portability, UH-54 Settlement, Crate API, and 3-OS CI (UH-138)
+
+- UH-138. Settles UH-54 in all three homes (`Cargo.toml`, `README.md`,
+  and GitHub repository description) with the measurement-only lede
+  carrying zero edit-proposal claims. Fixes platform-conditional `ELOOP`
+  (`62` on Apple/BSD, `40` on Linux) and `ENAMETOOLONG` (`63` on
+  Apple/BSD, `36` on Linux) in `src/util.rs` and `src/cli.rs`, adds
+  zero-dependency Windows `BCryptGenRandom` OS entropy and Windows path
+  normalization so atomic `-o OUTPUT` writes work across Linux, macOS,
+  and Windows, exposes crate-root `pub use` re-exports in `src/lib.rs`,
+  completes `0.2.0` crate packaging metadata in `Cargo.toml`, adds
+  `examples/bench.rs` and supply-chain governance (`deny.toml`,
+  `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
+  `ROADMAP.md`), and enables 3-OS SHA-pinned CI in `.github/workflows/ci.yml`.
+  Preserves byte-identical `unheard score rules tapes` output across
+  `UH-1`..`UH-137`. Tests, `tests/test_scoring.rs` and `cargo doc --no-deps`.
