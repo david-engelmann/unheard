@@ -18,9 +18,13 @@ use crate::value::Text;
 /// in 1-based line numbers.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Rule {
+    /// The rule's id, assigned by its position in the file.
     pub id: Text,
+    /// The headings the rule sits under, outermost first.
     pub section: Vec<Text>,
+    /// The rule's exact text.
     pub text: Text,
+    /// The first and last 1-based line numbers the rule occupies.
     pub line_span: [i64; 2],
 }
 
