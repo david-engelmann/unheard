@@ -29,7 +29,9 @@ use crate::render::{
 };
 use crate::scoring::score;
 use crate::tapes::{load_tape_file, TapeLoad};
-use crate::util::{decode_utf8_sig, fsdecode_units, scalars_of, stderr_render, ELOOP};
+#[cfg(unix)]
+use crate::util::ELOOP;
+use crate::util::{decode_utf8_sig, fsdecode_units, scalars_of, stderr_render};
 use crate::value::{Text, Value};
 
 /// One argument token: its text, and its decoded
