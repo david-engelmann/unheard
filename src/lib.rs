@@ -21,7 +21,9 @@
 //! assert_eq!(classify(&rules[1].text), None);
 //! ```
 
+#[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod completions;
 pub mod digest;
 pub mod emit;
@@ -29,6 +31,7 @@ pub mod failure;
 pub mod helptext;
 pub mod inventory;
 pub mod json;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod mcp;
 pub mod pyrepr;
 pub mod render;
@@ -43,12 +46,16 @@ pub use crate::digest::{canonical_bytes, digest_of, DigestError};
 pub use crate::emit::{dumps_document, Mode};
 pub use crate::failure::Failure;
 pub use crate::inventory::{parse_rules, Rule};
+pub use crate::render::build_inspect_document;
 pub use crate::scoring::{exercises, score, Exercise};
 pub use crate::shapes::{classify, Shape};
-pub use crate::tapes::{load_tape_file, tape_defects, TapeLoad};
+#[cfg(not(target_arch = "wasm32"))]
+pub use crate::tapes::{load_tape_file, TapeLoad};
+pub use crate::tapes::{parse_tape_str, tape_defects};
 pub use crate::value::{Text, Value};
 
 /// The command line entry, in the cli module.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn run_cli() -> i32 {
     // A generous stack on a spawned thread, the
     // family precedent: parsed values nest as deep

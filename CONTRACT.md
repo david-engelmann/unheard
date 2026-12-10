@@ -5658,3 +5658,16 @@ in the round dossier.
   for `claude-code`, `codex`, and `cursor`, multi-client plugin manifests
   (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`), `skills/unheard/SKILL.md`,
   and the `plugin-scan` `100/100` CI gate. Tests, `tests/test_mcp.rs`.
+
+## Launch Wave 4. Zero-Server WASM Obedience Lab Playground (UH-141)
+
+- UH-141. Gates OS-only modules (`cli`, `completions`, `mcp`, `run_cli`,
+  and `load_tape_file`) behind `#[cfg(not(target_arch = "wasm32"))]` so
+  the core scoring, inventory, shape, canonical digest, and tape-defect
+  library compiles cleanly for `wasm32-unknown-unknown`. Adds the
+  standalone `playground/` crate (`publish = false`, `version = "0.2.0"`)
+  and zero-CDN `playground/web/index.html` running the compiled Rust
+  engine strictly in browser memory with five curated synthetic presets,
+  live shape pills, Obedience Scoreboard denominators, evidence
+  citations, excluded-tape defect callouts, and `bluepencil`-ready
+  `observations.json` export. Tests, `playground/src/lib.rs`.
