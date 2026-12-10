@@ -5634,3 +5634,17 @@ in the round dossier.
   `ROADMAP.md`), and enables 3-OS SHA-pinned CI in `.github/workflows/ci.yml`.
   Preserves byte-identical `unheard score rules tapes` output across
   `UH-1`..`UH-137`. Tests, `tests/test_scoring.rs` and `cargo doc --no-deps`.
+
+## Launch Wave 2. CLI Ergonomics, Inspect, CI Gate, and JSON Schemas (UH-139)
+
+- UH-139. Adds top-level `-V`/`--version` printing `unheard 0.2.0`,
+  additive `score --format json|table|markdown|github` (default `json`
+  preserving byte-identical `UH-1`..`UH-137` output), additive
+  `score --fail-on-violations` returning exit code `3` when any scored
+  rule records a violation (`0` when clean, `1` on domain/I/O refusal,
+  `2` on CLI parse error), `unheard inspect [-h] [-o OUTPUT] [--format {json,table}] rules`
+  emitting `inspect_version: "1.0"` with the `UH-11` never-write-to-input
+  guard, `unheard completions <bash|zsh|fish|powershell>`, Draft 2020-12
+  schemas (`schema/observations.schema.json`, `schema/inspect.schema.json`),
+  and the multi-tape synthetic walkthrough under `examples/`.
+  Tests, `tests/test_ergonomics.rs`.

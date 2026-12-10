@@ -15,12 +15,17 @@ use sha2::{Digest, Sha256};
 use std::io::Write;
 use std::path::PathBuf;
 
+use crate::completions::{script_for, SUPPORTED_SHELLS};
 use crate::digest::digest_of;
 use crate::emit::{dumps_document, Mode};
 use crate::failure::Failure;
 use crate::helptext::*;
 use crate::inventory::parse_rules;
 use crate::pyrepr::repr_text;
+use crate::render::{
+    build_inspect_document, render_inspect_table, render_score_github, render_score_markdown,
+    render_score_table, total_violations,
+};
 use crate::scoring::score;
 use crate::tapes::{load_tape_file, TapeLoad};
 use crate::util::{decode_utf8_sig, fsdecode_units, scalars_of, stderr_render, ELOOP};
@@ -215,6 +220,7 @@ fn print_help(text: &str) -> ParseOutcome {
 }
 
 struct SubParsed {
+    command: &'static str,
     positionals: Vec<Text>,
     values: Vec<(&'static str, Text)>,
 }
@@ -226,12 +232,17 @@ impl SubParsed {
             .rev()
             .find_map(|(name, value)| (*name == canonical).then(|| value.clone()))
     }
+
+    fn has_flag(&self, canonical: &str) -> bool {
+        self.values.iter().any(|(name, _)| *name == canonical)
+    }
 }
 
 #[derive(Clone, Copy, PartialEq)]
 enum OptKind {
     Help,
     Value,
+    Flag,
 }
 
 struct OptSpec {
@@ -242,6 +253,7 @@ struct OptSpec {
 }
 
 struct SubSpec {
+    command: &'static str,
     usage: &'static str,
     prog: &'static str,
     help: &'static str,
@@ -266,13 +278,48 @@ const OUTPUT_OPT: OptSpec = OptSpec {
     short: Some('o'),
 };
 
+const FORMAT_OPT: OptSpec = OptSpec {
+    canonical: "--format",
+    label: "--format",
+    kind: OptKind::Value,
+    short: None,
+};
+
+const FAIL_ON_VIOLATIONS_OPT: OptSpec = OptSpec {
+    canonical: "--fail-on-violations",
+    label: "--fail-on-violations",
+    kind: OptKind::Flag,
+    short: None,
+};
+
 const SCORE_SPEC: SubSpec = SubSpec {
+    command: "score",
     usage: SCORE_USAGE,
     prog: "unheard score",
     help: SCORE_HELP,
     positionals: &["rules", "tapes"],
-    options: &[HELP_OPT, OUTPUT_OPT],
+    options: &[HELP_OPT, OUTPUT_OPT, FORMAT_OPT, FAIL_ON_VIOLATIONS_OPT],
     required: &[("rules", true), ("tapes", true)],
+};
+
+const INSPECT_SPEC: SubSpec = SubSpec {
+    command: "inspect",
+    usage: INSPECT_USAGE,
+    prog: "unheard inspect",
+    help: INSPECT_HELP,
+    positionals: &["rules"],
+    options: &[HELP_OPT, OUTPUT_OPT, FORMAT_OPT],
+    required: &[("rules", true)],
+};
+
+const COMPLETIONS_SPEC: SubSpec = SubSpec {
+    command: "completions",
+    usage: COMPLETIONS_USAGE,
+    prog: "unheard completions",
+    help: COMPLETIONS_HELP,
+    positionals: &["shell"],
+    options: &[HELP_OPT],
+    required: &[("shell", true)],
 };
 
 /// Take the value for an option: a glued form wins,
@@ -360,6 +407,23 @@ fn short_cluster(
             .iter()
             .find(|opt| opt.short == Some(letter) && opt.kind != OptKind::Help);
         match opt {
+            Some(opt) if opt.kind == OptKind::Flag => {
+                if cluster.get(at + 1) == Some(&('=' as u32)) {
+                    let value = text_from_scalar(token, at + 3);
+                    return ClusterFlow::Exit(parse_error(
+                        spec.usage,
+                        spec.prog,
+                        &format!(
+                            "argument {}: ignored explicit argument {}",
+                            opt.label,
+                            repr_text(&value)
+                        ),
+                    ));
+                }
+                values.push((opt.canonical, Text::from_str("true")));
+                recorded = true;
+                at += 1;
+            }
             Some(opt) => {
                 let rest = &cluster[at + 1..];
                 let glued = if rest.is_empty() {
@@ -403,8 +467,7 @@ fn short_cluster(
     ClusterFlow::Skip
 }
 
-fn parse_sub(tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
-    let spec = &SCORE_SPEC;
+fn parse_sub(spec: &'static SubSpec, tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
     let candidates: Vec<&'static str> = spec.options.iter().map(|opt| opt.canonical).collect();
     let mut positionals: Vec<Text> = Vec::new();
     let mut extras: Vec<Text> = top_extras.to_vec();
@@ -482,6 +545,22 @@ fn parse_sub(tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
                 }
                 return print_help(spec.help);
             }
+            if opt.kind == OptKind::Flag {
+                if let Some(value) = glued {
+                    return parse_error(
+                        spec.usage,
+                        spec.prog,
+                        &format!(
+                            "argument {}: ignored explicit argument {}",
+                            opt.label,
+                            repr_text(&value)
+                        ),
+                    );
+                }
+                values.push((opt.canonical, Text::from_str("true")));
+                index += 1;
+                continue;
+            }
             match take_value(spec, tokens, &mut index, glued, opt) {
                 Ok(value) => values.push((opt.canonical, value)),
                 Err(outcome) => return outcome,
@@ -541,16 +620,18 @@ fn parse_sub(tokens: &[Token], top_extras: &[Text]) -> ParseOutcome {
         );
     }
     ParseOutcome::Run(Box::new(SubParsed {
+        command: spec.command,
         positionals,
         values,
     }))
 }
 
-/// Parse the top level: help, the command word, and
-/// the held extras an unknown token becomes.
+/// Parse the top level: help, version, the command word,
+/// and the held extras an unknown token becomes.
 fn parse_top(tokens: &[Token]) -> ParseOutcome {
     let mut extras: Vec<Text> = Vec::new();
     let mut index = 0usize;
+    let version_text = format!("unheard {}\n", env!("CARGO_PKG_VERSION"));
     while index < tokens.len() {
         let token = &tokens[index];
         if token.scalars.len() >= 2
@@ -559,7 +640,7 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
             && token.scalars != scalars_of_str("--")
         {
             let (name, glued) = split_long(token);
-            match match_long(name, &["--help"]) {
+            match match_long(name, &["--help", "--version"]) {
                 LongMatch::Exact("--help") | LongMatch::Unique("--help") => {
                     if let Some(value) = glued {
                         return parse_error(
@@ -573,6 +654,19 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
                     }
                     return print_help(TOP_HELP);
                 }
+                LongMatch::Exact("--version") | LongMatch::Unique("--version") => {
+                    if let Some(value) = glued {
+                        return parse_error(
+                            TOP_USAGE,
+                            "unheard",
+                            &format!(
+                                "argument -V/--version: ignored explicit argument {}",
+                                repr_text(&value)
+                            ),
+                        );
+                    }
+                    return print_help(&version_text);
+                }
                 _ => {
                     extras.push(token.text.clone());
                     index += 1;
@@ -585,13 +679,19 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
                 break;
             }
             if token.text.units() == Text::from_str("score").units() {
-                return parse_sub(&tokens[index + 1..], &extras);
+                return parse_sub(&SCORE_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("inspect").units() {
+                return parse_sub(&INSPECT_SPEC, &tokens[index + 1..], &extras);
+            }
+            if token.text.units() == Text::from_str("completions").units() {
+                return parse_sub(&COMPLETIONS_SPEC, &tokens[index + 1..], &extras);
             }
             return parse_error(
                 TOP_USAGE,
                 "unheard",
                 &format!(
-                    "argument command: invalid choice: {} (choose from 'score')",
+                    "argument command: invalid choice: {} (choose from 'score', 'inspect', 'completions')",
                     repr_text(&token.text)
                 ),
             );
@@ -609,6 +709,20 @@ fn parse_top(tokens: &[Token]) -> ParseOutcome {
                 );
             }
             return print_help(TOP_HELP);
+        }
+        if token.scalars[1] == 'V' as u32 {
+            if token.scalars.get(2) == Some(&('=' as u32)) {
+                let value = text_from_scalar(token, 3);
+                return parse_error(
+                    TOP_USAGE,
+                    "unheard",
+                    &format!(
+                        "argument -V/--version: ignored explicit argument {}",
+                        repr_text(&value)
+                    ),
+                );
+            }
+            return print_help(&version_text);
         }
         extras.push(token.text.clone());
         index += 1;
@@ -1325,6 +1439,26 @@ fn read_entries(dir: &std::path::Path) -> Result<Vec<(Text, PathBuf)>, Failure> 
 }
 
 fn run_score(parsed: &SubParsed) -> i32 {
+    let format = parsed
+        .get_text("--format")
+        .and_then(|t| t.as_str())
+        .unwrap_or_else(|| "json".to_string());
+    if !matches!(format.as_str(), "json" | "table" | "markdown" | "github") {
+        let repr = parsed
+            .get_text("--format")
+            .map(|t| repr_text(&t))
+            .unwrap_or_else(|| format!("'{format}'"));
+        if let ParseOutcome::Exit(code) = parse_error(
+            SCORE_USAGE,
+            "unheard score",
+            &format!(
+                "argument --format: invalid choice: {repr} (choose from 'json', 'table', 'markdown', 'github')"
+            ),
+        ) {
+            return code;
+        }
+    }
+    let fail_on_violations = parsed.has_flag("--fail-on-violations");
     let rules_arg = normalize_path(parsed.positionals[0].units());
     let tapes_arg = normalize_path(parsed.positionals[1].units());
     let output = parsed
@@ -1411,7 +1545,111 @@ fn run_score(parsed: &SubParsed) -> i32 {
     } else {
         Mode::Stdout
     };
-    emit(dumps_document(&document, mode), output.as_ref())
+    let rendered = match format.as_str() {
+        "json" => dumps_document(&document, mode),
+        "table" => Ok(render_score_table(&document).into_bytes()),
+        "markdown" => Ok(render_score_markdown(&document).into_bytes()),
+        "github" => Ok(render_score_github(&document, &stderr_render(&rules_arg)).into_bytes()),
+        _ => unreachable!(),
+    };
+    let code = emit(rendered, output.as_ref());
+    if code == 0 && fail_on_violations && total_violations(&document) > 0 {
+        return 3;
+    }
+    code
+}
+
+fn run_inspect(parsed: &SubParsed) -> i32 {
+    let format = parsed
+        .get_text("--format")
+        .and_then(|t| t.as_str())
+        .unwrap_or_else(|| "json".to_string());
+    if !matches!(format.as_str(), "json" | "table") {
+        let repr = parsed
+            .get_text("--format")
+            .map(|t| repr_text(&t))
+            .unwrap_or_else(|| format!("'{format}'"));
+        if let ParseOutcome::Exit(code) = parse_error(
+            INSPECT_USAGE,
+            "unheard inspect",
+            &format!("argument --format: invalid choice: {repr} (choose from 'json', 'table')"),
+        ) {
+            return code;
+        }
+    }
+    let rules_arg = normalize_path(parsed.positionals[0].units());
+    let output = parsed
+        .get_text("--output")
+        .filter(|text| !text.units().is_empty());
+    let rules_path = crate::util::os_path_from_units(&rules_arg);
+    if !rules_path.is_file() {
+        return path_error("no such rules file", &rules_arg);
+    }
+    if let Some(out) = &output {
+        let resolved = (
+            resolve_units(&normalize_path(out.units())),
+            resolve_units(&rules_arg),
+        );
+        let (resolved_out, resolved_rules) = match resolved {
+            (Some(out), Some(rules)) => (out, rules),
+            _ => return 1,
+        };
+        if resolved_out == resolved_rules {
+            return named_error("unheard never writes to its inputs");
+        }
+    }
+    let rules_bytes = match std::fs::read(&rules_path) {
+        Ok(bytes) => bytes,
+        Err(_) => return path_error("cannot read the rules file", &rules_arg),
+    };
+    let rules_text = match decode_utf8_sig(&rules_bytes) {
+        Some(text) => Text::from_str(&text),
+        None => return path_error("cannot read the rules file", &rules_arg),
+    };
+    let (rules, warnings) = match parse_rules(&rules_text) {
+        Ok(pair) => pair,
+        Err(failure) => return report_failure(failure),
+    };
+    let document = build_inspect_document(&rules, &warnings);
+    let mode = if output.is_some() {
+        Mode::Strict
+    } else {
+        Mode::Stdout
+    };
+    let rendered = match format.as_str() {
+        "json" => dumps_document(&document, mode),
+        "table" => Ok(render_inspect_table(&document).into_bytes()),
+        _ => unreachable!(),
+    };
+    emit(rendered, output.as_ref())
+}
+
+fn run_completions(parsed: &SubParsed) -> i32 {
+    let shell = parsed.positionals[0].as_str().unwrap_or_default();
+    match script_for(&shell) {
+        Some(script) => match print_help(script) {
+            ParseOutcome::Exit(code) => code,
+            ParseOutcome::Run(_) => 0,
+        },
+        None => {
+            let choices = SUPPORTED_SHELLS
+                .iter()
+                .map(|s| format!("'{s}'"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            match parse_error(
+                COMPLETIONS_USAGE,
+                "unheard completions",
+                &format!(
+                    "argument shell: invalid choice: {} (choose from {choices})",
+                    repr_text(&parsed.positionals[0])
+                ),
+            ) {
+                ParseOutcome::Exit(code) => code,
+                ParseOutcome::Run(_) => 2,
+            }
+        }
+    }
 }
 
 fn os_error_text(err: &std::io::Error) -> String {
@@ -1432,7 +1670,12 @@ pub fn run_cli() -> i32 {
         .map(|arg| Token::from_units(fsdecode_units(&crate::util::os_bytes(arg.as_os_str()))))
         .collect();
     match parse_top(&tokens) {
-        ParseOutcome::Run(parsed) => run_score(&parsed),
+        ParseOutcome::Run(parsed) => match parsed.command {
+            "score" => run_score(&parsed),
+            "inspect" => run_inspect(&parsed),
+            "completions" => run_completions(&parsed),
+            _ => 2,
+        },
         ParseOutcome::Exit(code) => code,
     }
 }

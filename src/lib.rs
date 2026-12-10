@@ -22,6 +22,7 @@
 //! ```
 
 pub mod cli;
+pub mod completions;
 pub mod digest;
 pub mod emit;
 pub mod failure;
@@ -29,6 +30,7 @@ pub mod helptext;
 pub mod inventory;
 pub mod json;
 pub mod pyrepr;
+pub mod render;
 pub mod repr_table;
 pub mod scoring;
 pub mod shapes;

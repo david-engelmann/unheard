@@ -3,6 +3,7 @@
 ## Tools
 
 - Never use Grep
+- Never use Teleport
 - Start with Read
 - Never call Push more than 1 times
 

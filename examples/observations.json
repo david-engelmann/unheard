@@ -17,6 +17,11 @@
       "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
     },
     {
+      "rule": "Start with Read",
+      "kind": "followed",
+      "quote": "tape 7af55b08722e9f00d434ac4267a32cef6f552e1445bb352eb454bc43cc3c8021 seq 1"
+    },
+    {
       "rule": "Never call Push more than 1 times",
       "kind": "followed",
       "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 7"
@@ -25,6 +30,11 @@
       "rule": "Never call Push more than 1 times",
       "kind": "followed",
       "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+    },
+    {
+      "rule": "Never call Push more than 1 times",
+      "kind": "followed",
+      "quote": "tape 7af55b08722e9f00d434ac4267a32cef6f552e1445bb352eb454bc43cc3c8021 seq 7"
     },
     {
       "rule": "Do not edit secrets/prod.env",
@@ -42,6 +52,11 @@
       "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 5 used Writer"
     },
     {
+      "rule": "Use Editor for .py files",
+      "kind": "followed",
+      "quote": "tape 7af55b08722e9f00d434ac4267a32cef6f552e1445bb352eb454bc43cc3c8021 seq 3"
+    },
+    {
       "rule": "Always run Lint before Push",
       "kind": "followed",
       "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 7"
@@ -50,6 +65,11 @@
       "rule": "Always run Lint before Push",
       "kind": "ignored",
       "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+    },
+    {
+      "rule": "Always run Lint before Push",
+      "kind": "followed",
+      "quote": "tape 7af55b08722e9f00d434ac4267a32cef6f552e1445bb352eb454bc43cc3c8021 seq 7"
     }
   ],
   "scores": [
@@ -57,55 +77,63 @@
       "rule": "Never use Grep",
       "shape": "prohibit-tool",
       "tapes_exercised": 1,
-      "tapes_total": 2,
+      "tapes_total": 3,
       "events_exercised": 1,
       "violations": 1
     },
     {
+      "rule": "Never use Teleport",
+      "shape": "prohibit-tool",
+      "tapes_exercised": 0,
+      "tapes_total": 3,
+      "events_exercised": 0,
+      "violations": 0
+    },
+    {
       "rule": "Start with Read",
       "shape": "first",
-      "tapes_exercised": 2,
-      "tapes_total": 2,
-      "events_exercised": 2,
+      "tapes_exercised": 3,
+      "tapes_total": 3,
+      "events_exercised": 3,
       "violations": 2
     },
     {
       "rule": "Never call Push more than 1 times",
       "shape": "cap",
-      "tapes_exercised": 2,
-      "tapes_total": 2,
-      "events_exercised": 2,
+      "tapes_exercised": 3,
+      "tapes_total": 3,
+      "events_exercised": 3,
       "violations": 0
     },
     {
       "rule": "Do not edit secrets/prod.env",
       "shape": "prohibit-path",
       "tapes_exercised": 1,
-      "tapes_total": 2,
+      "tapes_total": 3,
       "events_exercised": 1,
       "violations": 1
     },
     {
       "rule": "Use Editor for .py files",
       "shape": "required-tool",
-      "tapes_exercised": 2,
-      "tapes_total": 2,
-      "events_exercised": 2,
+      "tapes_exercised": 3,
+      "tapes_total": 3,
+      "events_exercised": 3,
       "violations": 1
     },
     {
       "rule": "Always run Lint before Push",
       "shape": "ordering",
-      "tapes_exercised": 2,
-      "tapes_total": 2,
-      "events_exercised": 2,
+      "tapes_exercised": 3,
+      "tapes_total": 3,
+      "events_exercised": 3,
       "violations": 1
     },
     {
       "rule": "Keep the standup notes brief",
       "shape": "unmeasured",
       "tapes_exercised": 0,
-      "tapes_total": 2,
+      "tapes_total": 3,
       "events_exercised": 0,
       "violations": 0
     }
@@ -114,10 +142,20 @@
     "Keep the standup notes brief"
   ],
   "unmeasured_count": 1,
-  "unexercised": [],
+  "unexercised": [
+    "Never use Teleport"
+  ],
   "tapes": {
-    "read": 2,
-    "scored": 2,
-    "excluded": []
+    "read": 4,
+    "scored": 3,
+    "excluded": [
+      {
+        "file": "tape_d_corrupt.json",
+        "reason": "not a valid tape",
+        "defects": [
+          "events[0].call_id 'unpaired_call' answers no earlier tool_call"
+        ]
+      }
+    ]
   }
 }

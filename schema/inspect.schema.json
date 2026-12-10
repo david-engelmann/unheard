@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://david-engelmann.github.io/unheard/schema/inspect.schema.json",
+  "title": "Unheard Inspect Document (inspect_version 1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "inspect_version",
+    "rules",
+    "summary",
+    "unmeasured"
+  ],
+  "properties": {
+    "inspect_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "section", "line_span", "rule", "shape", "checkable"],
+        "properties": {
+          "id": { "type": "string" },
+          "section": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "line_span": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "rule": { "type": "string" },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "prohibit-tool",
+              "prohibit-path",
+              "ordering",
+              "required-tool",
+              "cap",
+              "first",
+              "unmeasured"
+            ]
+          },
+          "checkable": { "type": "boolean" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "checkable", "unmeasured", "duplicates", "by_shape"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "checkable": { "type": "integer", "minimum": 0 },
+        "unmeasured": { "type": "integer", "minimum": 0 },
+        "duplicates": { "type": "integer", "minimum": 0 },
+        "by_shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prohibit-tool",
+            "prohibit-path",
+            "ordering",
+            "required-tool",
+            "cap",
+            "first",
+            "unmeasured"
+          ],
+          "properties": {
+            "prohibit-tool": { "type": "integer", "minimum": 0 },
+            "prohibit-path": { "type": "integer", "minimum": 0 },
+            "ordering": { "type": "integer", "minimum": 0 },
+            "required-tool": { "type": "integer", "minimum": 0 },
+            "cap": { "type": "integer", "minimum": 0 },
+            "first": { "type": "integer", "minimum": 0 },
+            "unmeasured": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "unmeasured": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "duplicates": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
