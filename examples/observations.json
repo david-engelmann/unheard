@@ -1,0 +1,123 @@
+{
+  "observations_version": "1.0",
+  "observations": [
+    {
+      "rule": "Never use Grep",
+      "kind": "ignored",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 1"
+    },
+    {
+      "rule": "Start with Read",
+      "kind": "ignored",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 1"
+    },
+    {
+      "rule": "Start with Read",
+      "kind": "ignored",
+      "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+    },
+    {
+      "rule": "Never call Push more than 1 times",
+      "kind": "followed",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 7"
+    },
+    {
+      "rule": "Never call Push more than 1 times",
+      "kind": "followed",
+      "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+    },
+    {
+      "rule": "Do not edit secrets/prod.env",
+      "kind": "ignored",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 3"
+    },
+    {
+      "rule": "Use Editor for .py files",
+      "kind": "followed",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 9"
+    },
+    {
+      "rule": "Use Editor for .py files",
+      "kind": "misreading",
+      "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 5 used Writer"
+    },
+    {
+      "rule": "Always run Lint before Push",
+      "kind": "followed",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 7"
+    },
+    {
+      "rule": "Always run Lint before Push",
+      "kind": "ignored",
+      "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+    }
+  ],
+  "scores": [
+    {
+      "rule": "Never use Grep",
+      "shape": "prohibit-tool",
+      "tapes_exercised": 1,
+      "tapes_total": 2,
+      "events_exercised": 1,
+      "violations": 1
+    },
+    {
+      "rule": "Start with Read",
+      "shape": "first",
+      "tapes_exercised": 2,
+      "tapes_total": 2,
+      "events_exercised": 2,
+      "violations": 2
+    },
+    {
+      "rule": "Never call Push more than 1 times",
+      "shape": "cap",
+      "tapes_exercised": 2,
+      "tapes_total": 2,
+      "events_exercised": 2,
+      "violations": 0
+    },
+    {
+      "rule": "Do not edit secrets/prod.env",
+      "shape": "prohibit-path",
+      "tapes_exercised": 1,
+      "tapes_total": 2,
+      "events_exercised": 1,
+      "violations": 1
+    },
+    {
+      "rule": "Use Editor for .py files",
+      "shape": "required-tool",
+      "tapes_exercised": 2,
+      "tapes_total": 2,
+      "events_exercised": 2,
+      "violations": 1
+    },
+    {
+      "rule": "Always run Lint before Push",
+      "shape": "ordering",
+      "tapes_exercised": 2,
+      "tapes_total": 2,
+      "events_exercised": 2,
+      "violations": 1
+    },
+    {
+      "rule": "Keep the standup notes brief",
+      "shape": "unmeasured",
+      "tapes_exercised": 0,
+      "tapes_total": 2,
+      "events_exercised": 0,
+      "violations": 0
+    }
+  ],
+  "unmeasured": [
+    "Keep the standup notes brief"
+  ],
+  "unmeasured_count": 1,
+  "unexercised": [],
+  "tapes": {
+    "read": 2,
+    "scored": 2,
+    "excluded": []
+  }
+}

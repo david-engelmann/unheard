@@ -1,10 +1,87 @@
 # unheard
 
-Scores every instruction by observed obedience across hundreds of runs and names the ones agents systematically ignore, then proposes rewording, relocation, or deletion.
+Unheard reads a rules file and a directory of recorded agent runs, matches each rule it can check against the tool calls on every run, and reports how many runs exercised the rule and how many calls broke it.
 
-Unheard scores a file of standing instructions against a directory of recorded runs. Each run is a flight tape in the flighttape format. For every rule it can measure it reports how many tapes exercised the rule and how many events violated it, and it prints an observation for each instance it finds, followed, ignored, or misread, citing the tape by digest and the event by its sequence number. A rule it cannot measure is named as unmeasured and counted, never scored by guesswork. Unheard measures the hearing and never edits. Bluepencil does the editing.
+Each run is a flight tape in the flighttape format. For every rule it can measure it prints an observation for each instance it finds, followed, ignored, or misread, citing the tape by digest and the event by its sequence number. A rule it cannot measure is named as unmeasured and counted, never scored by guesswork. Unheard measures the hearing and never edits. Bluepencil does the editing.
 
 ![ci](https://github.com/david-engelmann/unheard/actions/workflows/ci.yml/badge.svg)
+
+## Run it in 30 seconds
+
+The repo ships a sample rules file and two sample runs in examples/. This builds the binary and scores them, and the first lines of the output are the first observations.
+
+```console
+$ git clone https://github.com/david-engelmann/unheard.git
+$ cd unheard
+$ cargo run --release --quiet -- score examples/rules.md examples/tapes | head -n 17
+{
+  "observations_version": "1.0",
+  "observations": [
+    {
+      "rule": "Never use Grep",
+      "kind": "ignored",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 1"
+    },
+    {
+      "rule": "Start with Read",
+      "kind": "ignored",
+      "quote": "tape c5135417148323730f91d8fe01c3eea9336ee209a6afc9cf3232c28c8c0b3841 seq 1"
+    },
+    {
+      "rule": "Start with Read",
+      "kind": "ignored",
+      "quote": "tape b71e85806f10ebbda045a1193811647118f2fb55616e8dd7455d55a2aea24bd6 seq 1"
+```
+
+The whole document, with the score for every rule, is checked in as [examples/observations.json](examples/observations.json), and [examples/README.md](examples/README.md) walks through it.
+
+## Scope
+
+| Unheard does | Unheard does not |
+| --- | --- |
+| Read a rules file written as lists under headings | Read rules from prose paragraphs |
+| Read flight tapes in the flighttape format, version 1.0 | Read any other run format |
+| Score rules written in six checkable shapes | Guess at a rule outside those shapes, which it names unmeasured instead |
+| Report exercised of total and violations of exercised for every rule | Print a bare obedience rate |
+| Cite each observation by tape digest and event sequence number | Edit the rules file or any other input |
+| Write one observations document to stdout or to a file | Propose rewrites, which is the job of bluepencil |
+
+## Related projects
+
+- [flighttape](https://github.com/david-engelmann/flighttape) records agent runs as the tapes unheard reads.
+- [bluepencil](https://github.com/david-engelmann/bluepencil) reads an observations document and proposes edits to the rules file.
+
+## Docs
+
+- [docs/README.md](docs/README.md) is the index.
+- [docs/rule-shapes.md](docs/rule-shapes.md) lists the six rule shapes with an example of each.
+- [docs/observations.md](docs/observations.md) describes every field of the observations document.
+- [examples/README.md](examples/README.md) runs the sample rules against the sample tapes.
+
+## Install
+
+The install needs Git and a Rust toolchain.
+
+```sh
+git clone https://github.com/david-engelmann/unheard.git
+cd unheard
+export CARGO_HOME="$PWD/.cargo-home"
+export PATH="$CARGO_HOME/bin:$PATH"
+cargo install --path .
+```
+
+## Quickstart
+
+Score the sample rules against the sample tape that ships in the test fixtures.
+
+```sh
+cp tests/fixtures/rules_synthetic.md rules.md
+mkdir tapes
+cp tests/fixtures/tape_synthetic.json tapes/
+unheard score rules.md tapes
+```
+
+The output is this document.
 
 ```json
 {
@@ -82,29 +159,6 @@ Unheard scores a file of standing instructions against a directory of recorded r
     "excluded": []
   }
 }
-```
-
-## Install
-
-The install needs Git and a Rust toolchain.
-
-```sh
-git clone https://github.com/david-engelmann/unheard.git
-cd unheard
-export CARGO_HOME="$PWD/.cargo-home"
-export PATH="$CARGO_HOME/bin:$PATH"
-cargo install --path .
-```
-
-## Quickstart
-
-Score the sample rules against the sample tape that ships in the test fixtures. The output is the document the first screen shows.
-
-```sh
-cp tests/fixtures/rules_synthetic.md rules.md
-mkdir tapes
-cp tests/fixtures/tape_synthetic.json tapes/
-unheard score rules.md tapes
 ```
 
 ## Usage
