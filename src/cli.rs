@@ -1059,8 +1059,26 @@ fn resolve_units(units: &[u16]) -> Option<Vec<u16>> {
     } else {
         std::env::current_dir().ok()?.join(raw)
     };
-    let resolved = std::fs::canonicalize(&abs).unwrap_or_else(|_| lexical_normalize_path(&abs));
-    let mut text = resolved.to_string_lossy().replace('\\', "/");
+    let norm = lexical_normalize_path(&abs);
+    let mut existing = norm.as_path();
+    let mut tail: Vec<std::ffi::OsString> = Vec::new();
+    let base_resolved = loop {
+        if let Ok(canon) = std::fs::canonicalize(existing) {
+            break canon;
+        }
+        match (existing.parent(), existing.file_name()) {
+            (Some(p), Some(name)) => {
+                tail.push(name.to_os_string());
+                existing = p;
+            }
+            _ => break norm.clone(),
+        }
+    };
+    let mut full = base_resolved;
+    for part in tail.into_iter().rev() {
+        full.push(part);
+    }
+    let mut text = full.to_string_lossy().replace('\\', "/");
     if let Some(stripped) = text.strip_prefix("//?/") {
         text = stripped.to_string();
     }
