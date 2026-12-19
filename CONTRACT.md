@@ -7656,3 +7656,50 @@ in the round dossier.
   equal to their stdout renderings and
   the document's version and summary
   standing as stated.
+
+- UH-161. Closure, in closure form. The
+  CONTRACT records 25 of 100. The slice
+  carries UH-156 to UH-160 in their
+  slice forms: UH-157 with the
+  regression's head half standing
+  charged, UH-158 with both gates'
+  accounts standing charged (the base
+  gate standing queued for the build
+  slot at the slice's drafting on the
+  fleet's contention, its holder
+  standing as UH-158 states), UH-159 and
+  UH-160 with their gated runs at the
+  head build standing charged. This
+  item's account of the round's step 0
+  stands scoped to the closure head,
+  whose account stands complete in it;
+  the final head's step 0 account stands
+  in the body's UH-161 bullet and in the
+  gate report, and the post-landing
+  hands stand charged to the owner's
+  read-back. Step 0 at the closure head
+  stands polled with every census banked
+  at every hand by this round's own
+  charge (poll25.py banks the body read,
+  every comment whole, the PR object,
+  the check-run census, and the printed
+  census itself under per-poll
+  filenames), and the placeholder scan
+  (scan25.py, its dash codepoint scan
+  and its placeholder scan each proven
+  on a planted control) stands run clean
+  over the CONTRACT item texts as staged
+  at this head, its instrument and
+  result banked at this head. No README
+  change rides this round; CONTRACT.md
+  alone changes in every commit. The
+  codespace gates never ran, the route
+  standing refused on the account
+  billing disallowance at this round's
+  single banked probe, the launch
+  divergence stands measured and
+  unrepaired by design of the charge,
+  and the gate's confirmation of the
+  base build's bytes stands charged to
+  the completion, each standing as the
+  round's stated limitations.
