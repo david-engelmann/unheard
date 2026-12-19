@@ -60,8 +60,8 @@ pub enum Value {
 }
 
 impl Value {
-    /// The value under `key` when this is an object. With a duplicate key,
-    /// the last entry wins.
+    /// The value under `key` when this is an object. If `key` appears more
+    /// than once, the value of the last matching entry is returned.
     pub fn get(&self, key: &str) -> Option<&Value> {
         // A Python dictionary's lookup: the reader
         // collapses a duplicate key onto its first
