@@ -19,12 +19,42 @@ use crate::value::Text;
 /// limit it names.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Shape {
-    ProhibitTool { tool: Text },
-    ProhibitPath { path: Text },
-    Ordering { first: Text, second: Text },
-    RequiredTool { tool: Text, extension: Text },
-    Cap { tool: Text, limit: u64 },
-    First { tool: Text },
+    /// `Never use X` and its accepted variants.
+    ProhibitTool {
+        /// The tool the rule forbids.
+        tool: Text,
+    },
+    /// `Never edit P` and its accepted variants.
+    ProhibitPath {
+        /// The path the rule forbids editing.
+        path: Text,
+    },
+    /// `Run A before B` and its accepted variants.
+    Ordering {
+        /// The tool that must run first.
+        first: Text,
+        /// The tool that must come after `first`.
+        second: Text,
+    },
+    /// `Use X for .ext files` and its accepted variants.
+    RequiredTool {
+        /// The tool the rule requires.
+        tool: Text,
+        /// The file extension the requirement applies to.
+        extension: Text,
+    },
+    /// `Never call X more than N times` and its accepted variants.
+    Cap {
+        /// The tool the cap counts.
+        tool: Text,
+        /// The most calls the rule allows.
+        limit: u64,
+    },
+    /// `Start with X` and its accepted variants.
+    First {
+        /// The tool the first call must use.
+        tool: Text,
+    },
 }
 
 impl Shape {
