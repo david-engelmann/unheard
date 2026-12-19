@@ -7100,3 +7100,28 @@ in the round dossier.
   stdout document on the port's arm and
   the landing and equals forms equal to
   their stdout renderings.
+
+- UH-155. Closure, in closure form. The
+  CONTRACT records 24 of 100. The slice
+  carries UH-150 to UH-154 in their
+  slice forms: UH-151 with the
+  regression's head half standing
+  charged, UH-152 with the head gate
+  standing charged, UH-153 and UH-154
+  with their gated runs at both builds
+  standing charged. Step 0 at this head,
+  the head gate and the regression's
+  head half, the completion carrying
+  UH-155 in full with UH-153 and UH-154
+  restated on their gated runs, and the
+  queue's landing stand ahead. No README
+  change rides this round; CONTRACT.md
+  alone changes in every commit. The
+  codespace gates never ran, the route
+  standing refused on the account
+  billing disallowance at this round's
+  single banked probe, and the launch
+  divergence stands measured and
+  unrepaired by design of the charge,
+  each standing as the round's stated
+  limitations.
