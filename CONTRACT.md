@@ -6307,3 +6307,149 @@ in the round dossier.
   UH-149's completion form to be re-run
   whole, gated, at the base and head
   builds.
+
+- UH-149. Round 23 stands closed on main
+  at 23 of 100 when the queue lands this
+  branch. This item's account scopes to
+  the closure head: it states the chain
+  as it stands here, the gate as it
+  stands here, and the events standing
+  at this head, and it charges the
+  completion with the head gate, the
+  regression's head half, and the final
+  head's whole account. One commit
+  stands on refine/uh-round23 at this
+  head's parent: slice
+  02b03b237ecdcad53617596e20e85869df32630e
+  at tree
+  ec8f58a6c58da56a61d96c56474985625a6533eb
+  on main
+  178c252c2180e06387a63ac8a0ced2937df9a49c,
+  carrying UH-144 to UH-148, and this
+  closure commit stands as the head
+  carrying this item in its closure
+  form, each commit CONTRACT.md alone,
+  the chain standing at two commits as a
+  count at this head. The survival check
+  stands run against current main read
+  fresh before the pushes (main standing
+  at 178c252c, the staged trees
+  differing from it in CONTRACT.md
+  alone, README standing at the base
+  bytes in both trees, the slice tree
+  carrying no closure item and no
+  count). The pull request stands to be
+  opened from this head with the body in
+  its closure form, and step 0 stands to
+  run at this head in the standing form
+  (every censused comment's text banked
+  whole under per-form filenames
+  carrying its poll tag at every hand,
+  the final read-back hand and the
+  post-landing hand included, the Trunk
+  note included). The gate stands at
+  this head as UH-146 records it: the
+  codespace probe refused with HTTP 402
+  on the account billing disallowance
+  (cs_probe23.log, 272 bytes, at
+  2026-12-19T07:33:55Z), the codespace
+  gates never running in this round; the
+  base gate green whole by the local
+  build-slot fallback
+  (logs/gate-base23-local.log, 5,478
+  bytes; cargo test 45 passed and 0
+  failed in the 4 unit, 7 ergonomics, 2
+  mcp, 26 scoring, 5 shapes, and 1 doc
+  split; clippy and fmt at exit 0; the
+  base binary at 1,986,912 bytes, sha256
+  23d668da); the head gate standing
+  charged to the completion, to run
+  against this closure tree by the same
+  fallback in its corrected form, its
+  binary standing to be compared byte
+  for byte against the base binary. The
+  regression stands at this head as
+  UH-145 records it at the base build,
+  its head half standing charged to the
+  completion: the families re-run whole
+  at the head build (batteries 10 and
+  11, batteries 12 to 22 in their
+  extended form where UH-147 extends
+  them, battery23 in its re-baselined
+  and extended form, battery24, the
+  oracle suite, the differential, and
+  the Quickstart capture at both trees).
+  The environmental events standing at
+  this head, each in its own clause:
+  five launch landings stand on main
+  past Round 22's squash (34ca1eac,
+  150e8279, 5bc9fe8b, deab69bd, and
+  178c252c, landed 2026-12-10 by the
+  launch line), appending UH-138 to
+  UH-143 to this CONTRACT, settling
+  UH-54, rewriting the README and
+  Cargo.toml, and moving the round's
+  base to 178c252c, as UH-144 records.
+  The codespace start probe stood
+  refused on the account billing
+  disallowance, as UH-146 records. The
+  base gate's flock line stood defective
+  in the form copied from Round 22 and
+  the base gate ran without the build
+  slot held, as UH-146 records, the head
+  gate's script standing corrected
+  before its run. The split runner's
+  session ended in a runtime drain
+  window after battery23's second try
+  and stood relaunched whole, and the
+  runner stood stopped by this lane
+  after battery23's sixth deterministic
+  failure, battery10 and battery11 then
+  run directly, as UH-145 records. The
+  differential's first run stood cut
+  short by a tool timeout and stands
+  banked as a partial, no figure resting
+  on it, its rerun standing whole, as
+  UH-145 records. The launch divergence
+  stands measured, not repaired:
+  battery23 as copied failing its
+  fifteen text cells on the launch
+  argument texts alone, battery11's W2
+  failing on the help bytes, and the
+  differential's help and parse errors
+  section failing on the same texts,
+  each named to UH-139 at UH-145, the
+  scoring path standing preserved whole
+  on every scoring family. The negatives
+  stand in full at this head: the
+  codespace gates never ran in this
+  round, the probe's refusal standing
+  banked; the head gate and the
+  regression's head half stand charged,
+  not run, at this head; item 3 of the
+  storefront census stands PASSING in
+  its settled 180-char form, verified at
+  this round's seating and not repaired;
+  UH-54 stands settled by UH-138 and
+  stands carried by name, not repaired
+  and not open; no README change rides
+  this round; the lane merges nothing,
+  its one outward act at its gate
+  standing charged as the single
+  census-first /trunk merge comment. The
+  completion stands charged: the head
+  gate gated whole with its banks, the
+  regression's head half, step 0 at this
+  head and at the final head with any
+  finding's disposition in the standing
+  form (a valid finding repaired
+  confined in an amendment of
+  CONTRACT.md alone in the completion
+  commit, an invalid one dismissed
+  silently with its one-line reason in
+  the gate report), UH-147 and UH-148
+  restated with their gated runs at both
+  builds, this item restated in full,
+  the body re-patched whole at the final
+  head, and the merge comment posted at
+  the gate.
