@@ -8104,3 +8104,19 @@ in the round dossier.
   (logs/battery27.log at 128 bytes),
   standing at 11 of 11 with HX and
   FAILURES: 0 at each.
+
+- UH-167. Round 26 closes at 26 of 100:
+  the read-back of PR 52 in the remedy's
+  form (UH-162), the standing regression
+  run whole at the base build with the
+  pairing re-verified and the launch
+  divergence carried by name (UH-163),
+  the gate under this round's stated
+  posture (UH-164), the Round 25 red
+  team's twenty shapes celled in
+  battery26 (UH-165), and the
+  completions surface measured fresh
+  (UH-166) stand in this round's items;
+  the chain, the step 0 account, and the
+  closure stand charged to the
+  completion.
