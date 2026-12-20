@@ -8612,11 +8612,10 @@ in the round dossier.
   recorded-stdout equalities the new
   cells imply (H21 to H1, and H25, H27,
   and H29 to H8), the refusal cells'
-  equalities to H5, H6, H7, and H9
-  standing enforced by their pins
-  themselves, and the extension ran at
-  the pre-check on the base build's
-  bytes
+  equalities to H6, H7, and H9 standing
+  enforced by their pins themselves, and
+  the extension ran at the pre-check on
+  the base build's bytes
   (logs/battery27-extended-precheck.log
   at 290 bytes) and whole in the base
   split (logs/battery27.log at 290
@@ -8628,7 +8627,28 @@ in the round dossier.
   (logs/battery27-standing-precheck.log
   at 128 bytes); the gated run at the
   head build stands charged to the
-  completion. Every boundary class the
+  completion. One correction stands in
+  this item as amended: the equality
+  list in the sentence above stood at
+  H5, H6, H7, and H9 in this item's
+  slice and closure forms, and H5 stands
+  removed from it on the closure head's
+  CodeRabbit finding (review 6428345042,
+  review comment 4991381625), the
+  finding standing VALID on its premise
+  verified at this lane's hand: the
+  cased and near-miss refusal cells pin
+  their own spellings' bytes, which
+  differ from H5's bytes at the name,
+  X6's standing equal in length alone at
+  177 bytes, so no byte equality to H5
+  stands enforced by any pin; the
+  likeness to H5 stands as the form
+  comparison stated in this item (X6
+  standing in H5's form differing only
+  at the name), not a byte equality, and
+  the remaining equalities stand as
+  verified. Every boundary class the
   surfaces state stands celled at its
   boundary: the spelling classes by the
   stderr cells, the separator classes by
