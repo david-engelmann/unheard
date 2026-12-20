@@ -8705,3 +8705,18 @@ in the round dossier.
   cursor snippets byte-identical, so JX
   stands contracted in the measured form
   stated here.
+
+- UH-173. Round 27 closes at 27 of 100:
+  the read-back of PR 54 in the remedy's
+  form (UH-168), the standing regression
+  run whole at the base build with the
+  pairing re-verified and the launch
+  divergence carried by name (UH-169),
+  the gate under this round's stated
+  posture (UH-170), the Round 26 red
+  team's eighteen shapes celled in
+  battery27 (UH-171), and the mcp-config
+  surface measured fresh (UH-172) stand
+  in this round's items; the chain, the
+  step 0 account, and the closure stand
+  charged to the completion.
