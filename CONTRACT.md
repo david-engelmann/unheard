@@ -9537,3 +9537,20 @@ in the round dossier.
   base build (FAILURES: 0;
   battery29_precheck.out) and runs gated
   at both builds in the split (UH-175).
+
+- UH-179. Round 28 closes at 28 of 100:
+  the read-back of PR 56 in the remedy's
+  form with the three statements owed
+  from Round 27 discharged in it
+  (UH-174), the standing regression run
+  whole at the base build with the
+  pairing re-verified and the launch
+  divergence carried by name (UH-175),
+  the gate under this round's stated
+  posture (UH-176), the Round 27 red
+  team's sixteen shapes celled in
+  battery28 (UH-177), and the mcp server
+  surface measured fresh (UH-178) stand
+  in this round's items; the chain, the
+  step 0 account, and the closure stand
+  charged to the completion.
