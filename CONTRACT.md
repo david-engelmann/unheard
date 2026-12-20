@@ -9788,3 +9788,512 @@ in the round dossier.
   comment standing charged to this
   lane's gate after the final head's
   polls.
+
+## Round 29. The read-back of PR 58, the standing regression and the gate, the red team's twenty shapes celled, a fresh surface, and the closure.
+
+- UH-180. PR 58 stands discharged in the
+  remedy's form, drift-aware: the Trunk
+  note (7891735854) at its 227-char
+  merged form, banked at the Round 28
+  lane's post-landing hands in
+  uh28-scratch (comment28_post1.md to
+  comment28_post5.md), at its red team's
+  hand in uh28-reviews/rt
+  (comment28_rt_7891735854.md), and at
+  this round's read-back hand in
+  uh29-scratch/readback29
+  (comment29_readback_7891735854.md);
+  merge comment 7892394321; the landing
+  squash 9a45be13 at tree 45172047,
+  single parent 1274179f; the owner
+  completion record at body 35,313 chars
+  with landing comment 7894153334, the
+  body verified byte-equal at this hand
+  to the lane's final body (25,741
+  chars) plus the record as substituted
+  (9,572 chars) and the landing comment
+  verified byte-equal to its substituted
+  bank at 2,377 chars; the twenty-first
+  hosted run at the final head named as
+  the queue's own, the final head's
+  check runs standing at 21 at this
+  read-back (twenty completed success,
+  one completed neutral) against the
+  twenty the lane's polls banked before
+  the landing, and the squash's own
+  check runs standing at 13, all
+  completed success; the gate's
+  resolution in one line: the codespace
+  start probe refused with HTTP 402, the
+  billing disallowance (cs_probe28.log,
+  286 bytes), and both gates ran as the
+  local build-slot fallback under the
+  hold test (flock_hold_test28.log, 256
+  bytes), the base gate's bank at
+  gate-base28-local.log (5,170 bytes)
+  and the head gate's at
+  gate-head28-local.log (5,170 bytes),
+  the binary standing at 1,986,912 bytes
+  with sha256 23d668da at both gated
+  builds, cargo test 45 passed and 0
+  failed with TEST, CLIPPY, and FMT
+  exits 0; the three verdicts one line
+  each: spec fidelity APPROVE WITHHELD
+  with one Minor (uh28-reviews/spec.md,
+  15,553 bytes), standards APPROVE
+  WITHHELD with one Minor
+  (uh28-reviews/standards.md, 21,271
+  bytes), red team APPROVE WITHHELD with
+  one Minor (uh28-reviews/redteam.md,
+  13,401 bytes). The chain stood at
+  three commits, each CONTRACT.md alone
+  in content and in mode: slice 75308652
+  at tree b217ed01 (UH-174 to UH-178),
+  closure a36dfb70 at tree 0bf254b5
+  (UH-179 in closure form), completion
+  4c5939bd at tree 45172047 (UH-179 in
+  full form, UH-175, UH-177, and UH-178
+  restated, UH-176 amended); the body
+  stood at 25,741 chars at the final
+  head before the owner's record; the
+  one review (6431688208, COMMENTED)
+  stands at 4,838 chars in the API's
+  current form against the 4,841 bytes
+  the lane banked at its closure polls,
+  the drift standing as the lane banked
+  it, and its one review comment
+  (4994294963) at 1,869 chars in the
+  platform's addressed form; PR 56's
+  body stands at 36,281 chars with no
+  token residue, verified at this hand.
+  The homes claim owed from Round 28
+  stands discharged in one line:
+  UH-179's scoping sentence places the
+  final head's step 0 account in the
+  body's UH-179 bullet and in the gate
+  report, and the body's bullet repeats
+  that placement, the bullet carrying
+  the final head's polls, its per-form
+  banking, its census banking, and the
+  append cure but no statement of the
+  final head's runs standing (twenty
+  runs, nineteen completed success with
+  the CodeRabbit run completed neutral
+  at every poll), which stands in the
+  gate report alone, no shipped text
+  stating an untrue runs figure, the
+  fault standing in the placement claim,
+  the class of tetlock Round 67's
+  homes-claim Minor. The derivation owed
+  from Round 28 stands corrected in one
+  line: UH-178's settled enumeration
+  states the draft's twelve cells with
+  three added (the unsupported-version
+  negotiation at L2, the wrong-version
+  refusal at L13, and the empty session
+  at L14) settling at fourteen, and
+  twelve with three added settles at
+  fifteen, not fourteen, a renumbering
+  changing no count; the settled
+  fourteen stand verified true against
+  battery29.py's own table at L1 to L14,
+  the draft's twelve stand nowhere
+  preserved for re-counting (progress.md
+  carrying the settled enumeration in
+  place of the draft), so no reconciling
+  part can be stated from the preserved
+  record, and no measurement, cell
+  figure, or disposition rests on the
+  derivation, the class of retroforge
+  Round 44's variant-count Minor. The
+  L11 boundary class owed from Round 28
+  stands discharged in one line by this
+  round's celling under UH-183:
+  battery29's L11 cells a non-empty
+  malformed line at the parse-error
+  answer (-32700), the red team's probe
+  M13 having placed an empty line
+  between two pings with both pings
+  answered in their celled forms (37
+  bytes each) and the empty line drawing
+  silence, and the empty line now
+  standing celled at battery29's L27
+  with L11's sentence scoped to the
+  non-empty malformed line in
+  battery29's own text and in UH-183,
+  the split stated in both, the
+  behaviour orderly and cross-arm
+  consistent, the form of retroforge
+  Round 44's no-object Minor.
+
+- UH-181. The standing regression stands
+  at its standing figures at the base
+  build, the head build's half standing
+  charged to the completion at UH-185:
+  the pairing re-verified at this hand
+  (verify_pairing29.py: the oracle copy
+  at 22 blobs against tree ffa48f27 and
+  base-tree at 109 blobs against the
+  live main tree 45172047, 0 mismatches
+  each, PAIRING OK on the first pass),
+  and the split whole at the base build
+  on the gated base build's own bytes
+  (the base gate of UH-182, its binary
+  byte-identical to Round 28's gated
+  builds), every unit succeeding on its
+  first try (logs/exits-split29.txt,
+  2,243 bytes): battery10 ALL PASS (235
+  rules, 24 tapes, 5,276 events, 42,941
+  observations, document 8,181,065
+  bytes); battery11 at 17 PASS with
+  X989, X990, and W2 failing in their
+  standing forms, its trailer SOME
+  FAILED standing as the unit's expected
+  line; batteries 12 to 19 each at
+  FAILURES: 0; battery20 at 16 of 16
+  with YX (18 landed documents
+  compared); battery21 at 31 of 31 with
+  YX; battery22 ext at 33 of 33 with WX;
+  battery23 ext at 43 of 43 with AX;
+  battery24 ext at 77 of 77 with CX;
+  battery25 ext at 28 of 28 with FX;
+  battery26 ext at 32 of 32 with GX;
+  battery27 ext at 29 of 29 with HX;
+  battery28 ext at 26 of 26 with JX;
+  battery29 at 34 of 34 with LX in its
+  extended form (UH-183); battery30 at
+  16 of 16 with NX (UH-184); battery23
+  in its Round 22 form at FAILURES: 30;
+  the oracle's own suite at 28 passed
+  (hand run, pytest with the user
+  site-packages directory on PYTHONPATH;
+  logs/oracle-suite.log, 99 bytes). The
+  launch divergence carried BY NAME to
+  UH-139 stands measured at the base
+  build and unrepaired, never claimed
+  repaired: battery23 in its Round 22
+  form at FAILURES: 30; the differential
+  (logs/differential-base.log, 8,740
+  bytes) at 15 cases, 134 steps, and 18
+  failures confined to its help and
+  parse errors section, DIFF_EXIT 1, its
+  body byte-identical to Round 28's
+  banked differential past the header
+  hash lines, its harness unmodified at
+  sha256 110042d6 before and after; and
+  battery11's W2 in its standing form.
+  The Quickstart captures
+  (run_quickstart29.sh) stand at 1,687
+  bytes at the base tree, byte-identical
+  to Round 28's banked capture. One
+  lane-side composition fact stands
+  stated in the open: Round 28's head
+  runner as copied to this round carried
+  its battery29-head unit running
+  battery28.py, the unit's name standing
+  over the wrong battery's invocation,
+  and its trailer at SPLIT25-HEAD DONE,
+  two rounds stale; this round's head
+  runner (run_batteries29_head.sh)
+  carries battery28-head,
+  battery29-head, and battery30-head
+  units running their own batteries
+  under the SPLIT29-HEAD DONE trailer,
+  and the head split's account stands in
+  the completion at UH-185.
+
+- UH-182. This item's account stands
+  scoped to exactly the banks it names.
+  The gate stands in its fallback form
+  on this round's banked refusal: one
+  start probe of the unheard-build
+  codespace
+  (unheard-build-gpwpqq576j7fwwg4)
+  stands refused at 2026-12-20T20:59:13Z
+  with HTTP 402, the account billing
+  disallowance (cs_probe29.log, 286
+  bytes, its instant banked at
+  cs_probe29_instant.txt, 21 bytes), and
+  the gates run as the local build-slot
+  fallback in the standing form, the
+  gate scripts' flock lines verified by
+  hold test at this lane's hand before
+  the first run (flock_hold_test29.log,
+  256 bytes: PASS 1, a second attempt in
+  the corrected descriptor form
+  (descriptor 200 opened on
+  ~/workspace/retro-line/build-slot.lock,
+  flock -x 200) refused while the base
+  gate wrapper's single acquisition
+  stood held; PASS 2, a fresh attempt in
+  the same form acquiring after release,
+  that attempt having waited behind
+  another lane's hold on the shared
+  slot, this wrapper's own hold standing
+  released before it). The base gate ran
+  under that single acquisition
+  (gate_base_run29.sh, its run banked at
+  logs/gate_base_run29.log, 21 bytes;
+  gate-base29-local.log, 5,170 bytes)
+  from 2026-12-20T21:10:49Z to
+  21:13:26Z, the slot acquired at once:
+  cargo test 45 passed, 0 failed (4
+  unit, 0 binary unit, 7 ergonomics, 2
+  mcp, 26 scoring, 5 shapes, 1 doc),
+  TEST_EXIT 0, CLIPPY_EXIT 0, FMT_EXIT
+  0, the gated base binary standing at
+  1,986,912 bytes with sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
+  byte-identical to Round 28's gated
+  builds at both rounds' gates and to
+  the copy this round's probes and
+  regression drove before the gate
+  confirmed it. The head gate's account
+  stands charged to this item's
+  amendment at the completion; if the
+  codespace probe ever clears, the gates
+  rerun there under the rotation rule
+  and this item states the runs whole.
+
+- UH-183. The Round 28 red team's twenty
+  attack shapes on the mcp server
+  surface stand celled in the standing
+  surface: battery29 stands extended
+  from its standing fourteen cells to
+  thirty-four (gen_ext29.py; the
+  standing form preserved at
+  battery29_standing_form.py in
+  uh29-scratch), cells L15 to L34
+  celling M1 to M20 in the red team's
+  own order, contracted on this round's
+  probe (probe29b.py, logs/probe29b.log;
+  banks under mcpforms29b/) standing
+  byte-identical to the red team's banks
+  under uh28-reviews/rt/mcpforms29_rt/
+  at both arms before the splice, every
+  cell contracted on no changed entries
+  on either arm, the oracle's refusal of
+  the subcommand pinned in its own form
+  at every cell. The red team's bank
+  rt_attack29_out.txt stands carried by
+  name, its twenty shapes' figures
+  standing as the probe reproduced them:
+  L15 (M1) a batch array standing as one
+  line answered with the invalid-request
+  error (-32600, request must be a JSON
+  object, null id, 94 bytes); L16 (M2) a
+  request carrying no method (-32600,
+  missing string method, its id
+  standing, 83 bytes); L17 (M3) a ping
+  carrying no id standing as a
+  notification, answered with silence;
+  L18 (M4) a string id echoed in ping's
+  empty result (41 bytes); L19 (M5) an
+  explicit null id (-32600, invalid
+  request id, the id standing null, 83
+  bytes), its message distinct from
+  L15's form; L20 (M6) two initialize
+  requests in one session, each answered
+  in its own negotiated form (328
+  bytes); L21 (M7) validate_tape with
+  the tape carried inline as an object,
+  valid true with the digest, byte-equal
+  to L8's answer (325 bytes); L22 (M8)
+  inspect_rules with the rules carried
+  inline as Markdown, byte-equal to L6's
+  answer (2,421 bytes); L23 (M9)
+  score_rules with empty arguments, the
+  tool-level error answer, byte-equal to
+  L10's (132 bytes); L24 (M10)
+  tools/call carrying no params (-32602,
+  missing tool name, 79 bytes); L25
+  (M11) tools/list with no handshake
+  answered whole (2,346 bytes); L26
+  (M12) the same ping standing twice in
+  one session, answered twice in the
+  same form (74 bytes); L27 (M13) a
+  ping, an empty line, and a ping, two
+  answers standing for three lines with
+  the empty line drawing silence (74
+  bytes); L28 (M14) a ping line padded
+  with spaces standing read as the ping,
+  byte-equal to L4's answer (37 bytes);
+  L29 (M15) initialize with empty params
+  negotiating the default form,
+  byte-equal to L2's answer (164 bytes);
+  L30 (M16) initialize with no params,
+  byte-equal to L29's and L2's (164
+  bytes); L31 (M17) an unknown
+  notification answered with silence;
+  L32 (M18) list_shapes with a bogus
+  argument standing answered whole,
+  byte-equal to L5's answer (2,989
+  bytes); L33 (M19) a bare scalar line
+  answered with L15's invalid-request
+  form, byte-equal to it (94 bytes); L34
+  (M20) a CRLF-terminated ping,
+  byte-equal to L4's answer (37 bytes).
+  The L11 boundary class stands
+  discharged by celling, the charged
+  form this round chose: battery29's L11
+  sentence stands scoped to the
+  non-empty malformed line in the
+  battery's own text, and the empty line
+  stands celled at L27, the split stated
+  in battery29's docstring and here,
+  every boundary class the surface's
+  sentences state standing celled at its
+  boundary (the malformed-line class
+  split at L11 and L27; the id classes
+  at L17 (absent), L19 (null), L18
+  (string), and the numeric ids
+  throughout; the batch and scalar line
+  classes at L15 and L33; the params
+  classes at L24, L29, and L30; the
+  line-ending classes at L28's padding
+  and L34's CRLF). LX extends to the
+  extension's own equalities, checked
+  against the pinned constants
+  themselves (L26's bytes standing as
+  L4's answer twice over; L27's first
+  answer byte-equal to L4's with its
+  answer count at two for three input
+  lines; L20's first answer byte-equal
+  to L1's; and the byte-equalities the
+  cells above state). The extension
+  pre-checks clean whole at the base
+  build (FAILURES: 0) and runs gated at
+  the base build in the split (UH-181);
+  its head run stands charged to the
+  completion. The probe's own first form
+  stands stated in the open: its request
+  ids and its oracle environment
+  diverged from rt_attack29.py's
+  constructions on four shapes and the
+  oracle arm before the replication
+  stood exact, the divergence standing
+  in the probe's construction and not in
+  the surface, the corrected probe
+  standing as the banked form.
+
+- UH-184. A surface Rounds 1 to 28 did
+  not measure stands measured: the mcp
+  subcommand's own argument surface, the
+  argv the port's argument parser hands
+  unheard mcp before the server starts.
+  The freshness census stands verified
+  against the CONTRACT's standing items
+  at this hand: UH-140 added the
+  subcommand with its parser spec
+  standing in the shipped source
+  (src/cli.rs: the mcp spec carries no
+  positionals and the help option alone)
+  and its help text in src/helptext.rs,
+  its evidence standing in the crate's
+  own test suite and in no battery;
+  UH-136's argument surface (battery23)
+  pins the top-level usage and help
+  lines naming mcp among the five
+  subcommands, name carriage only, and
+  never invokes the subcommand with an
+  argument of its own; UH-144's scoping
+  holds the additive launch surfaces
+  outside the twin form; UH-172 cells
+  the mcp-config subcommand's argument
+  surface and UH-177 extends it
+  (battery28), each for that subcommand;
+  battery26 cells the inspect
+  subcommand's argument forms and
+  battery27 the completions
+  subcommand's; UH-178 (battery29)
+  invokes mcp bare at every cell and
+  cells what the server answers on
+  stdin, never handing the subcommand an
+  argument; and no standing item hands
+  mcp an argument or cells what it
+  renders or refuses on one. The family
+  stands proposed in progress.md before
+  any probe of the surface ran, its cell
+  enumeration written from the
+  instrument's own cell table at
+  drafting time and settled on the
+  exploratory probe's evidence
+  (probe30.py, logs/probe30.log; the
+  arms' bytes banked under mcpargs30/).
+  The oracle carries no mcp subcommand
+  (its subcommands are score alone) and
+  refuses the invocation whole at its
+  argument parser before any argument of
+  the subcommand's is read, so the
+  family stands in battery28's form: the
+  port's behaviour pinned byte for byte,
+  the oracle's refusal of the subcommand
+  pinned in its own form (exit 2, empty
+  stdout, its invalid-choice line naming
+  'mcp' at 110 bytes), the two compared
+  cell by cell. The surface lands no
+  file: every cell runs in battery20's
+  synthetic fixture directory with a
+  ping transcript on stdin (a refusing
+  or rendering parser never reads it;
+  the one accepting form answers it) and
+  contracts on no changed entries on
+  either arm. battery30 stands at
+  sixteen cells and a cross-check: N1
+  the long help flag rendering the mcp
+  help text whole on stdout at exit 0
+  (the usage line, the server
+  description line, and the options
+  block, 156 bytes); N2 the short help
+  flag rendering the same text; N3 an
+  extra positional refused at exit 2 in
+  the top-level unrecognized-arguments
+  form, the top-level usage line
+  standing at its head and the argument
+  named (118 bytes); N4 the long version
+  flag inside the subcommand refused in
+  the same form (122 bytes); N5 the
+  short version flag refused in the same
+  form (115 bytes); N6 an unknown long
+  flag refused in the same form (120
+  bytes); N7 an unknown short flag
+  refused in the same form (115 bytes);
+  N8 the separator alone standing
+  accepted, the server answering the
+  ping in battery29's L4 form (37
+  bytes); N9 a positional after the
+  separator refused in N3's form,
+  byte-equal to it; N10 the help flag
+  before an extra positional rendering
+  the help text, the help firing first;
+  N11 the help flag after an extra
+  positional rendering the same text;
+  N12 the long help flag with a glued
+  value refused at exit 2 in the
+  ignored-explicit-argument form under
+  the mcp usage line (94 bytes); N13 the
+  short help flag with a glued value
+  refused in the same form, byte-equal
+  to N12's refusal; N14 the abbreviated
+  long help spelling standing accepted,
+  rendering the help text (battery26's
+  G17 standing as the family's precedent
+  for an accepted abbreviation at
+  another subcommand, this cell standing
+  as mcp's own); N15 the empty-string
+  argument refused in the
+  unrecognized-arguments form, its name
+  standing empty (113 bytes); N16 the
+  subcommand's own name standing as its
+  positional refused in the same form
+  (116 bytes). NX holds N1, N2, N10,
+  N11, and N14 byte-equal; N9's refusal
+  byte-equal to N3's; N13's byte-equal
+  to N12's; N8's answer byte-equal to
+  battery29's L4 answer; and every
+  refusal standing at exit 2 with empty
+  stdout. The battery pre-checks clean
+  whole at the base build (FAILURES: 0)
+  and runs gated at the base build in
+  the split (UH-181); its head run
+  stands charged to the completion.
