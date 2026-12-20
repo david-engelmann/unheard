@@ -8983,3 +8983,808 @@ in the round dossier.
   comment standing charged to this
   lane's gate after the final head's
   polls.
+
+## Round 28. The PR 56 read-back in the remedy's form, the standing regression, the gate, the celled mcp-config boundaries, the mcp server surface, the closure
+
+- UH-174. Round 28 opens with the
+  read-back of PR 56 (refine/uh-round27,
+  four commits on main 3dfc6131: slice
+  1e96d5b4 at tree dbc3b9b4 carrying
+  UH-168 to UH-172, closure 5df2a417 at
+  tree 8025c464 carrying UH-173 in
+  closure form, amendment 7eba670c at
+  tree 7594fe5d carrying the UH-171
+  correction, completion 071cefec at
+  tree 5a85f0b0 carrying UH-173 in full
+  form with UH-170 amended and UH-171
+  and UH-172 restated), read back whole
+  at this round's first hand through the
+  API (fetch_readback28.py), the banks
+  standing in the lane's scratch
+  (uh28-scratch: pr56.json,
+  prbody28_readback.txt, squash56.json,
+  pr56_commits.json, pr56_comments.json,
+  pr56_reviews.json,
+  pr56_reviewcomments.json,
+  pr56_checkruns_finalhead.json,
+  pr56_checkruns_squash.json, the
+  recursive tree reads
+  tree28_base_06549212.json,
+  tree28_slice_dbc3b9b4.json,
+  tree28_closure_8025c464.json,
+  tree28_amendment_7594fe5d.json, and
+  tree28_completion_5a85f0b0.json, and
+  every censused comment's text banked
+  whole under per-form readback
+  filenames), every figure below
+  verified at this hand against the
+  API's own answers. PR 56 stands
+  closed, merged 2026-12-20T05:51:03Z as
+  squash 1274179f, single parent
+  3dfc6131, its tree 5a85f0b0 identical
+  to the completion's tree; its body
+  stands at 36,249 chars, standing as
+  the lane's final body (26,457 chars,
+  banked at
+  uh27-scratch/body27_final.md) plus the
+  owner's completion record appended,
+  the two verified byte-equal at this
+  hand with the record taken from the
+  owner's own text
+  (uh28-owner/record27.txt) under the
+  substitutions the owner's closeout and
+  repair applied (TREEFULL2 read as the
+  full tree, MERGESHA read as 1274179f),
+  and one bare TREEFULL token standing
+  in the record's completion-tree slot
+  as the owner posted it, the tree
+  itself standing verified at 5a85f0b0
+  by this read-back's own reads. Four
+  issue comments stand: the Trunk note
+  (7880492889, created
+  2026-12-20T04:30:03Z) at its 227-char
+  merged form, updated
+  2026-12-20T05:51:04Z, banked at the
+  Round 27 lane's post-landing hands
+  (uh27-scratch,
+  comment27_landed4_7880492889.md and
+  comment27_landed5_7880492889.md) and
+  at its red team's hand
+  (uh27-reviews/rt,
+  rt_pr56_issue_comments.json), and
+  byte-equal at this hand to the last of
+  those banks; the CodeRabbit shell
+  (7880493990) at 11,727 chars in its
+  landed form (updated
+  2026-12-20T05:35:40Z, under Run ID
+  02b22e56-9ef3-4dd4-8cce-32ae77ab59a4,
+  Merge Risk Minimal); the merge comment
+  (7881330806, 12 chars, the bare /trunk
+  merge, posted 2026-12-20T05:41:17Z);
+  and the owner's landing comment
+  (7890832711, 2,703 chars, created
+  2026-12-20T17:03:11Z and updated
+  17:04:52Z), byte-equal to the owner's
+  comment27.txt under the same
+  substitutions. One review stands
+  (6428345042, COMMENTED, 4,848 chars,
+  at the closure commit 5df2a417) with
+  one review comment (4991381625, 1,941
+  chars at its addressed form, carrying
+  the addressed form of the round's one
+  Minor finding), each byte-equal to its
+  landed bank at this hand. The hosted
+  runs stand accounted: the check-run
+  census at the final head stands at
+  twenty-one runs at this read-back, all
+  completed success, the twenty-first
+  named Trunk Merge Queue (main) and
+  standing as the queue's own run; the
+  census at the squash stands at
+  thirteen runs, all completed success;
+  and Round 27's five post-landing polls
+  stand discharged in the lane's account
+  (the note at 403 chars before the
+  merge comment, at 137 chars in its
+  queued form at the first two landed
+  polls, at 206 in its in-progress form
+  at the third, and at 227 in its merged
+  form at the fourth and fifth; the
+  shell standing at 11,727; the body
+  standing at 26,457). The gate stands
+  resolved in one line: the codespace
+  probe refused at HTTP 402 on the
+  billing disallowance and both gates
+  ran green whole by the local
+  build-slot fallback, the two gated
+  binaries byte-identical
+  (cs_probe27.log;
+  flock_hold_test27.log;
+  logs/gate-base27-local.log;
+  logs/gate-head27-local.log). The three
+  verdicts stand: spec APPROVE WITHHELD
+  with one Major and one Minor;
+  standards APPROVE WITHHELD with one
+  Minor; red team APPROVE WITHHELD with
+  one Minor. Three statements owed from
+  Round 27 stand discharged here, each
+  in one line. The amendment and
+  completion commits each carry
+  mode-only entries on install.sh,
+  packaging/homebrew/render-formula.sh,
+  and scripts/media/render_assets.py
+  (100755 to 100644 at the amendment,
+  restored at the completion, blobs
+  identical throughout, verified at this
+  hand by the recursive tree reads
+  banked above) against the shipped
+  claim of CONTRACT.md alone at each
+  commit, the excursion standing in no
+  shipped text. The completion push's
+  first attempt stood refused at a
+  transient 401 on a blob upload and its
+  re-run landed the completion whole,
+  that event standing in the body and in
+  the gate report but in no clause of
+  UH-173. The differential run's tool
+  call timed out at the dispatch level
+  after its log had fully landed at
+  8,740 bytes, that event standing in
+  the gate report's Negatives alone, in
+  no clause of UH-173 and nowhere in the
+  body.
+
+- UH-175. The standing regression stands
+  re-run whole at the base build (main
+  1274179f's tree extracted blob by blob
+  with every git id verified,
+  extract28.out; the pairing re-verified
+  at this hand, pairing28.log: the
+  driven oracle copy standing at its own
+  commit 03658d9's tree ffa48f27, 22
+  blobs against the API's tree read with
+  0 mismatches, and the extracted base
+  tree at 109 blobs against the live
+  main tree 5a85f0b0 with 0 mismatches,
+  PAIRING OK on the first pass). The
+  base split stands whole
+  (logs/exits-split28.txt, 2,242 bytes,
+  every unit SUCCESS; launched
+  2026-12-20T17:36:05Z, SPLIT28 DONE
+  17:45:46Z): battery10 ALL PASS (235
+  rules, 24 tapes, 5,276 events, 42,941
+  observations, the document at
+  8,181,065 bytes); battery11 standing
+  at 17 PASS with X989, X990, and W2
+  failing in their standing forms, the
+  unit on its first try; battery21 on
+  two tries (its first try failed with
+  FAILURES: 5, the one failing label
+  read at this hand from that try's log
+  before the runner's standing overwrite
+  was Z14-mixed2-40-splices, and its
+  second try passed whole) and every
+  other unit on its first try; batteries
+  12 to 19 each standing at FAILURES: 0;
+  battery20 passing 16 of 16 with YX (18
+  landed documents compared); battery21
+  passing 31 of 31 with YX; battery22
+  ext passing 33 of 33 with WX;
+  battery23 ext passing 43 of 43 with
+  AX; battery24 ext passing 77 of 77
+  with CX; battery25 ext passing 28 of
+  28 with FX; battery26 ext passing 32
+  of 32 with GX; battery27 ext passing
+  29 of 29 with HX; battery28 ext
+  passing 26 of 26 with JX (the
+  extension celled at UH-177); battery29
+  passing 14 of 14 with LX (the fresh
+  surface celled at UH-178); and
+  battery23 in its Round 22 form
+  standing at FAILURES: 30. The oracle's
+  own suite stands run by hand outside
+  the split runner on Rounds 19 and 20's
+  pattern and passed 28 tests at the
+  first try (logs/oracle-suite.log). The
+  base differential stands run on the
+  gated base build
+  (logs/differential-base.log, 8,740
+  bytes): 15 cases, 134 steps, 18
+  failures confined to the help and
+  parse errors section, DIFF_EXIT 1, the
+  harness standing at sha256 110042d6
+  before the run and after it
+  (logs/harness-hash28-before.txt,
+  logs/harness-hash28-after.txt),
+  unmodified, and its body
+  byte-identical to Round 27's banked
+  base differential past the header hash
+  lines. The base Quickstart capture
+  stands at 1,687 bytes
+  (qs-cell/capture.txt, QS_EXIT 0),
+  byte-identical to Round 27's banked
+  capture by direct cmp at this hand.
+  The head half stands complete: the
+  head split stands whole
+  (run_batteries28_head.sh;
+  logs/exits-split28-head.txt, 2,257
+  bytes, every unit SUCCESS on its first
+  try, the runner's trailer standing at
+  SPLIT25-HEAD DONE in its copied
+  script's stale string, a bank-text
+  artifact standing as text only):
+  battery10-head ALL PASS;
+  battery11-head at 17 PASS with W2,
+  X989, and X990 failing in their
+  standing forms; batteries 12 to 19
+  each at FAILURES: 0; battery20-head
+  passing 16 of 16 with YX;
+  battery21-head passing 31 of 31 with
+  YX; battery22-head ext passing 33 of
+  33 with WX; battery23-head ext passing
+  43 of 43 with AX; battery24-head ext
+  passing 77 of 77 with CX;
+  battery25-head ext passing 28 of 28
+  with FX; battery26-head ext passing 32
+  of 32 with GX; battery27-head ext
+  passing 29 of 29 with HX;
+  battery28-head ext passing 26 of 26
+  with JX; battery23 in its Round 22
+  form at FAILURES: 30; and
+  battery29-head passing 14 of 14 with
+  LX, run by hand outside the head
+  runner (logs/battery29-head.log)
+  because the head runner as adapted to
+  this round carried no battery29 unit,
+  its insertion standing missed against
+  the head runner's own unit order, the
+  omission standing as this lane's
+  composition fault and its cure
+  standing as the hand run at the same
+  figures on the gated head build. The
+  head differential stands at 15 cases,
+  134 steps, 18 failures confined to the
+  help and parse errors section,
+  DIFF_EXIT 1
+  (logs/differential-head.log, 8,740
+  bytes), the harness at sha256 110042d6
+  before and after, unmodified, and its
+  body byte-identical to the base
+  differential's past the header hash
+  lines. The Quickstart captures at the
+  two trees stand at 1,687 bytes each
+  (logs/quickstart28.out, QS_EXIT 0 and
+  QS_HEAD_EXIT 0), the base capture
+  byte-identical to Round 27's banked
+  capture and the head capture
+  byte-identical to the base, both
+  comparisons standing in the runner's
+  own rewritten snippet with its path
+  variables defined in its own text. The
+  launch divergence stands carried BY
+  NAME to UH-139, measured at both
+  builds and unrepaired: battery23 in
+  its Round 22 form standing at
+  FAILURES: 30 at each build, the
+  differential's 18 failures confined to
+  the help and parse errors section at
+  each build, and battery11's W2 failing
+  in its standing form at each build
+  (help on stdout at exit 0 where the
+  twin form contracts the refusal).
+
+- UH-176. The gate stands resolved in
+  Round 21's fallback form. The
+  codespace probe stands banked: one
+  start attempt of
+  unheard-build-gpwpqq576j7fwwg4 at
+  2026-12-20T17:31:24Z
+  (cs_probe28_instant.txt) refused at
+  exit 1 with HTTP 402, the account
+  billing disallowance standing in its
+  banked words (cs_probe28.log, 286
+  bytes), the same refusal as Rounds 21
+  to 27; no second attempt stands made.
+  Both gates therefore run by the local
+  build-slot fallback. The gate scripts'
+  flock lines stand verified at this
+  lane's hand before the first run
+  inside gate_base_run28.sh's single
+  acquisition (the corrected descriptor
+  form, descriptor 200 opened on the
+  lock file and flock -x 200, against
+  Round 23's defective-line fault
+  standing as the named case): hold test
+  pass 1 (a second attempt in the same
+  form with -n stands refused while the
+  wrapper holds the slot) and hold test
+  pass 2 (a fresh attempt in the same
+  form acquires once the hold stands
+  released), both banked at
+  flock_hold_test28.log (256 bytes), the
+  single acquisition spending one slot
+  wait on the test and the gate
+  together. The base gate stands green
+  whole (logs/gate-base28-local.log,
+  5,170 bytes: launched
+  2026-12-20T17:31:35Z under the
+  wrapper, the slot acquired at once
+  with no queue standing, gate start
+  17:31:35Z, gate end 17:32:51Z; cargo
+  test 45 passed and 0 failed in the
+  standing split of 4 unit, 7
+  ergonomics, 2 mcp, 26 scoring, 5
+  shapes, and 1 doc; TEST_EXIT 0,
+  CLIPPY_EXIT 0, FMT_EXIT 0; the binary
+  at 1,986,912 bytes, sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5),
+  standing byte-identical to the copied
+  Round 27 gated build the regression's
+  base half started on (the two rounds'
+  base trees differing in CONTRACT.md
+  alone, so the build inputs stand
+  identical, and this gate's run
+  confirms the bytes rather than
+  assuming them), and standing as the
+  build the base differential, the base
+  Quickstart capture, and the base
+  split's gated units ran on. The head
+  gate stands green whole
+  (logs/gate-head28-local.log, 5,170
+  bytes: launched by head_chain28.sh at
+  2026-12-20T18:02:22Z,
+  gate_head_local28.sh standalone under
+  its own flock lines in the same
+  corrected descriptor form, gate start
+  18:02:22Z, gate end 18:02:57Z; cargo
+  test 45 passed and 0 failed in the
+  standing split of 4 unit, 7
+  ergonomics, 2 mcp, 26 scoring, 5
+  shapes, and 1 doc; TEST_EXIT 0,
+  CLIPPY_EXIT 0, FMT_EXIT 0; the binary
+  at 1,986,912 bytes, sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5),
+  standing byte-identical to the base
+  gate's binary and to the copied gated
+  build, and standing as the build the
+  head split, the head differential, and
+  the head Quickstart capture ran on.
+  Both gates therefore stand run green
+  whole by the local fallback, and the
+  codespace route stands unused on the
+  banked refusal.
+
+- UH-177. The Round 27 red team's
+  sixteen agreeing shapes
+  (rt_attack28_out.txt, carried by name;
+  the attack banked at
+  uh27-reviews/rt/rt_attack28.py, its
+  banks under
+  uh27-reviews/rt/mcconfigforms28_rt/)
+  stand celled in battery28's standing
+  surface. The attack drove battery28's
+  J1 to J10 shapes' neighbourhood on
+  battery20's machinery against Round
+  27's base binary and the oracle and
+  found sixteen further shapes agreeing
+  on both arms with no file landed, none
+  celled in battery28 as it stood. The
+  shapes stand measured fresh at this
+  round (probe28b.py, probe28b.out; the
+  arms' bytes banked under
+  mcconfigforms28b/): every shape at the
+  attack's own figures, and all 64 bank
+  files byte-identical to the red team's
+  own banks at this hand. battery28
+  stands extended in its own letter by
+  generator and splice (gen_ext28.py,
+  splice28.py; the generator verifying
+  each new pin's size, each contracted
+  equality against the battery's
+  standing constants, and the oracle's
+  refusal at every shape before
+  writing): J11 cells K1 (the prefix
+  spelling claude refused at exit 2 in
+  the invalid-choice form, its own
+  stderr bytes at 174); J12 cells K2 (an
+  extra positional after codex refused
+  at the top level, its stderr
+  byte-equal to J6's); J13 cells K3 (an
+  extra positional after cursor refused
+  the same way, byte-equal to J6's); J14
+  cells K4 (the long help flag before
+  the client rendering J7's help text);
+  J15 cells K5 (the long help flag after
+  the client rendering J7's help text);
+  J16 cells K6 (the short help flag
+  rendering J7's help text); J17 cells
+  K7 (the long version flag inside the
+  subcommand refused in J5's
+  required-arguments form); J18 cells K8
+  (the short version flag refused the
+  same way); J19 cells K9 (the separator
+  alone refused in J5's form); J20 cells
+  K10 (the empty client spelling refused
+  in the invalid-choice form, its own
+  stderr bytes at 168); J21 cells K11
+  (the title-case spelling Claude-Code
+  refused in the invalid-choice form,
+  its own bytes at 179); J22 cells K12
+  (the trailing-space spelling refused
+  in the invalid-choice form, its own
+  bytes at 180); J23 cells K13 (a bogus
+  client after the separator refused,
+  its stderr byte-equal to J4's); J24
+  cells K14 (the help word after the
+  separator standing as a client
+  spelling and refused in the
+  invalid-choice form, its own bytes at
+  174); J25 cells K15 (a trailing
+  separator after codex accepted, its
+  snippet byte-equal to J2's); J26 cells
+  K16 (an unknown long flag refused in
+  J5's required-arguments form). JX
+  extends to the new cells'
+  recorded-stdout equalities (J14, J15,
+  and J16 to J7; J25 to J2); the refusal
+  cells pin their stderr bytes whole, so
+  their equalities to J4's, J5's, and
+  J6's bytes stand enforced by the pins
+  themselves. The oracle refuses the
+  subcommand whole at 117 bytes at every
+  attack probe, so every new cell
+  carries that same oracle arm. The
+  extended battery pre-checks clean
+  whole at the base build (FAILURES: 0;
+  battery28_ext_precheck.out) and its
+  standing subset J1 to J10 pre-checks
+  clean on its own
+  (battery28_subset_precheck.out), and
+  the extended battery stands run gated
+  at both builds in the split (UH-175),
+  at 26 of 26 with JX at each. Every
+  boundary class battery28's surface
+  sentences state stands celled at its
+  boundary by the extension: the
+  spelling classes (the exact spellings
+  at J1 to J3 and J8, the prefix at J11,
+  the title case at J21, the trailing
+  space at J22, the empty spelling at
+  J20), the separator classes (J9, J19,
+  J23, J24, J25), the help classes (J7,
+  J14, J15, J16), the flag classes
+  inside the subcommand (J17, J18, J26),
+  and the extra-positional class (J6,
+  J12, J13).
+
+- UH-178. A surface Rounds 1 to 27 did
+  not measure stands measured: the
+  port's mcp subcommand, unheard mcp,
+  UH-140's zero-dependency stdio
+  JSON-RPC 2.0 Model Context Protocol
+  server, exposing four strictly
+  read-only tools (inspect_rules,
+  score_rules, validate_tape,
+  list_shapes). The freshness census
+  stands verified against the CONTRACT's
+  standing items at this hand: UH-140
+  added the server and its four tools,
+  its evidence standing in the crate's
+  own test suite (tests/test_mcp.rs, the
+  gate's 2 mcp tests) and in no battery;
+  UH-136's argument surface (battery23)
+  pins the top-level usage and help
+  lines naming mcp among the five
+  subcommands, name carriage only, and
+  never invokes the subcommand; UH-144's
+  scoping holds the additive launch
+  surfaces outside the twin form; UH-172
+  cells mcp-config, the server's
+  configuration companion, not the
+  server; batteries 10 to 25 drive the
+  score subcommand, battery26 the
+  inspect subcommand, battery27 the
+  completions subcommand, and battery28
+  the mcp-config subcommand; and no
+  standing item invokes mcp or cells
+  what the server answers or refuses.
+  The family stands proposed in
+  progress.md before any probe of the
+  surface ran, its cell enumeration
+  settled from the shipped source
+  (src/mcp.rs) and the crate's own tests
+  read at this hand; the settled
+  enumeration stands at fourteen cells
+  against the draft's twelve in
+  progress.md, the draft's cells
+  renumbered and three cells added on
+  the source's own evidence (the
+  unsupported-version negotiation at L2,
+  the wrong-version refusal at L13, and
+  the empty session at L14) before any
+  probe ran, and one drafting correction
+  stands on a check at this hand (the
+  draft's cross-check named the server
+  version 0.2.0 from UH-139's text; the
+  shipped Cargo.toml stands at 0.2.1,
+  verified against the base binary's own
+  version line, and the proposal stands
+  corrected in place). The oracle
+  carries no mcp subcommand (its
+  subcommands are score alone), so the
+  family stands in battery28's form: the
+  port's behaviour pinned byte for byte,
+  the oracle's refusal of the subcommand
+  pinned in its own form (exit 2, its
+  invalid-choice line naming 'mcp' at
+  110 bytes), the two compared cell by
+  cell. The surface is driven by lines
+  on stdin and answers on stdout, one
+  JSON object per line, and lands no
+  file: every cell runs in battery20's
+  synthetic fixture directory and
+  contracts on no changed entries on
+  either arm. The family stands
+  contracted on the exploratory probe's
+  evidence (probe29.py, probe29.out; the
+  arms' bytes banked under mcpforms29/):
+  every session at exit 0 with empty
+  stderr on the port arm, the oracle
+  refusing at (2, 0, 110) at every
+  session. battery29 stands at fourteen
+  cells and a cross-check: L1 the
+  initialize handshake requesting the
+  supported non-default protocol version
+  2025-06-18, the negotiated version
+  echoed with the tools capability and
+  the server info naming unheard at
+  version 0.2.1 (164 bytes); L2
+  initialize requesting an unsupported
+  protocol version, the default
+  2025-11-25 negotiated in the same form
+  (164 bytes); L3 initialize at the
+  default version, the initialized
+  notification answered with silence,
+  and tools/list, two answer lines for
+  three input lines, the four tools with
+  their titles, descriptions, input
+  schemas, and annotations (2,510
+  bytes); L4 ping with no handshake, the
+  empty result (37 bytes); L5 tools/call
+  list_shapes, the six shapes with their
+  patterns and examples and the
+  unmeasured policy line (2,989 bytes);
+  L6 tools/call inspect_rules by
+  rules_path naming the fixture cell's
+  rules.md, the inspect document for the
+  fixture rules (2,421 bytes); L7
+  tools/call score_rules by rules_path
+  and tapes_dir naming the fixture
+  cell's own paths, the observations
+  document for the fixture cell (2,685
+  bytes); L8 tools/call validate_tape by
+  tape_path naming the fixture tape,
+  valid true with the tape's canonical
+  digest (325 bytes); L9 tools/call with
+  an unknown tool name, the protocol
+  error answer (-32602, unknown tool) in
+  its own form (86 bytes); L10
+  tools/call inspect_rules with empty
+  arguments, the tool-level error answer
+  (a result carrying isError true and
+  the provide-either text), distinct in
+  form from the protocol error at L9
+  (132 bytes); L11 a malformed line, not
+  JSON, the parse error answer (-32700,
+  invalid JSON, null id) (77 bytes); L12
+  an unknown method, the
+  method-not-found answer (-32601) (92
+  bytes); L13 a request naming jsonrpc
+  1.0, the invalid-request answer
+  (-32600, jsonrpc must be '2.0') (83
+  bytes); L14 EOF with no input at all,
+  no output, exit 0. LX holds L3's tools
+  named exactly as UH-140 states them,
+  in the source's order, each carrying
+  readOnlyHint true and openWorldHint
+  false; L1's negotiated version
+  standing at 2025-06-18 against L2's
+  default 2025-11-25, the two answers
+  differing at the version alone; L1's
+  serverInfo naming unheard at version
+  0.2.1; every answer line at every cell
+  parsing as one JSON object carrying
+  jsonrpc 2.0; L5's shapes counting six;
+  L7's document carrying
+  observations_version 1.0 and L6's
+  inspect_version 1.0, the two CLI
+  surfaces' own version lines; L6's and
+  L7's structured documents standing
+  equal to the documents the inspect and
+  score CLI surfaces emit for the same
+  fixture cell, recomputed inside the
+  check; L8's digest standing equal to
+  the digest L7's document cites for the
+  same tape; and L9's error standing at
+  code -32602 against L10's result
+  carrying isError true, the protocol
+  and tool error forms distinct. The
+  battery pre-checks clean whole at the
+  base build (FAILURES: 0;
+  battery29_precheck.out) and stands run
+  gated at both builds (UH-175), at 14
+  of 14 with LX at each, its head run
+  standing banked by hand
+  (logs/battery29-head.log) as UH-175
+  states.
+
+- UH-179. Round 28 closes at 28 of 100
+  on the chain of three commits (the
+  slice
+  753086522c285cfc5bcfb9b39f63da57c8ce4c0b
+  at tree
+  b217ed012a2521b68a8d6bc455fac1f771564a9b,
+  the closure
+  a36dfb70c8957ffd32349b59b2314b094f7995c5
+  at tree
+  0bf254b5c1e9f93ae19c8d3c40a1885cf23dfc3d,
+  and this completion), each commit
+  CONTRACT.md alone in content and in
+  mode on main
+  1274179f3c65e489f8d0872f04b8b5475763e432,
+  every pushed tree asserted identical
+  to its staging by recursive tree reads
+  with modes, the pull request standing
+  as PR 58. This item's step 0 account
+  stands scoped to the closure head; the
+  final head's account stands in the
+  body's UH-179 bullet and in the gate
+  report, and the post-landing hands
+  stand charged to Round 29's read-back.
+  Step 0 at the closure head (a36dfb70)
+  stood polled three times, every form
+  banked whole at every poll under
+  per-poll filenames and every census
+  banked under its census28 name: the
+  Trunk note (7891735854) at 403 chars
+  at every poll; the CodeRabbit shell
+  (7891737985) at 5,584 chars still
+  rendering at the first poll and
+  settled at 9,369 chars at the second
+  and third polls (updated
+  2026-12-20T18:05:52Z), its Merge Risk
+  standing Low and its autopilot
+  standing at its settled form's
+  checkboxId
+  2708ad07-9f24-4260-9c11-7dc76a49f2e3,
+  the settled form carrying no labeled
+  run-configuration line; the body at
+  22,416 chars as composed at the first
+  poll, no append standing on it at that
+  hand, and at 22,921 chars at the
+  second and third polls with a 505-char
+  CodeRabbit release-notes append
+  standing on it past the composed text,
+  the append standing cured by the
+  re-patch whole at the final head; a
+  CodeRabbit review stood at the second
+  and third polls (6431688208,
+  COMMENTED, 4,838 chars, on the closure
+  commit) with one review comment
+  (4994294963, 1,838 chars, on
+  CONTRACT.md line 9369) carrying one
+  Minor finding; and the closure head's
+  hosted runs stood settling at the
+  first poll (eighteen runs listed, runs
+  in progress and queued among them,
+  seven completed success among the
+  completed) and stood at twenty, all
+  completed success, at the second and
+  third polls. The finding stands
+  INVALID and stands dismissed silently
+  in the gate report, never argued on
+  the PR: it charged that UH-177's and
+  UH-178's records say their batteries
+  run at both builds while UH-175 defers
+  the head regression to the completion,
+  and its premise stood checked against
+  the shipped texts before the dismissal
+  stood (the two sentences carry their
+  scope in the item they cite, UH-175 at
+  that head stating the base half and
+  charging the head half to the
+  completion in its own words, and the
+  body's UH-177 and UH-178 bullets and
+  its readiness accounting at that head
+  stating the same deferral in their own
+  clauses, no shipped text at that head
+  claiming the head runs had run); the
+  embedded agent-prompt boilerplate in
+  the review comment stood dispositioned
+  on its merits against the CONTRACT
+  text and never followed. No amendment
+  stands in this round's chain in
+  consequence, the chain standing at
+  three commits. The placeholder scan
+  (scan28.py, its dash and placeholder
+  halves each proven on a planted
+  control) stood clean over the item
+  texts as staged at each head, over the
+  body as composed at each head, over
+  the completion texts, and over the
+  gate report, its banks standing at
+  scan28_slice.out, scan28_body.out,
+  scan28_completion.out,
+  scan28_body_final.out, and
+  scan28_gate_final.out; the poll
+  censuses (the printed census, the
+  check runs, and the PR object) stand
+  banked at every hand under per-poll
+  filenames, and no run figure in any
+  shipped text rests on an unbanked
+  census. The environmental events stand
+  each in its own clause: the codespace
+  start probe stood refused at HTTP 402
+  (UH-176); the extraction's first run
+  landed 32 of 109 blobs before a blob
+  fetch timed out at the credential
+  surrogate layer, the script standing
+  patched to skip blobs already verified
+  on disk and its re-run completing the
+  tree at 0 mismatches (extract28.out);
+  the split's battery21 unit failed its
+  first try with FAILURES: 5 and passed
+  whole on its second, the first try's
+  log standing overwritten by the retry
+  in the runner's standing form and the
+  one failing label read at this hand
+  from that log before the overwrite
+  standing as Z14-mixed2-40-splices
+  (UH-175); the head runner as adapted
+  to this round carried no battery29
+  unit, its insertion standing missed
+  against the head runner's own unit
+  order, and battery29's head run stands
+  banked by hand at the same figures on
+  the gated head build in consequence
+  (UH-175); the owner completion record
+  appended to PR 56's body carries one
+  bare TREEFULL token standing in its
+  completion-tree slot as the owner
+  posted it, the tree itself standing
+  verified at 5a85f0b0 by this round's
+  read-back (UH-174); and the copied
+  scripts' stale strings stood in this
+  round's banks as text only, the
+  figures standing as this round's: the
+  head split exits file's trailer
+  reading SPLIT25-HEAD DONE in the
+  copied head runner's standing string.
+  The head half of the regression stands
+  complete as UH-175 states (the head
+  split mirroring the base split at
+  every family, battery29-head at 14 of
+  14 with LX by its hand run, the head
+  differential at the base figures with
+  its body byte-identical to the base
+  differential's past the header hash
+  lines, and the Quickstart captures at
+  the two trees at 1,687 bytes each, the
+  base byte-identical to Round 27's
+  banked capture and the head
+  byte-identical to the base). The
+  negatives stand in full: the codespace
+  route stood refused and both gates ran
+  by the local fallback; the launch
+  divergence stood measured and
+  unrepaired, carried by name to UH-139;
+  no README change rides this round,
+  item 3 standing PASSING in its settled
+  form and carried not repaired, and
+  UH-54 standing settled by UH-138 and
+  carried by name; and the merge act
+  stands the queue's and the owner's,
+  not this lane's, one /trunk merge
+  comment standing charged to this
+  lane's gate after the final head's
+  polls.
