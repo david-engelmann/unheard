@@ -7979,12 +7979,11 @@ in the round dossier.
   billing disallowance standing since
   2026-12-01, its log (cs_probe26.log)
   standing at 286 bytes; the codespace
-  gates never ran, and both gates stand
-  charged to the local build-slot
-  fallback in the standing form. The
-  gate scripts' flock lines stood
-  verified correct at this lane's hand
-  before the first run
+  gates never ran, and both gates ran by
+  the local build-slot fallback in the
+  standing form. The gate scripts' flock
+  lines stood verified correct at this
+  lane's hand before the first run
   (gate_base_local26.sh's guard at lines
   13 to 15 and gate_head_local26.sh's at
   lines 12 to 14 carrying the corrected
@@ -7995,22 +7994,64 @@ in the round dossier.
   cargo bin directory), the hold test
   standing in the base gate run's own
   wrapper (gate_base_run26.sh) in its
-  single-acquisition form, its two
-  passes banked at flock_hold_test26.log
-  as the run proceeds. The base gate run
-  launched at 2026-12-20T00:38:28Z
-  stands queued for the build slot
-  behind the fleet's gates at this
-  item's drafting, the slot's standing
-  holder a test run of another lane
-  standing at eleven seconds of
-  processor time across its first
-  sixty-six minutes, measured at this
-  lane's hand (slot_holder26.txt); the
-  gates' accounts stand charged to this
-  item's completion form. The banks
-  stand at cs_probe26.log (286 bytes)
-  and cs_probe26_instant.txt (21 bytes).
+  single-acquisition form. The base gate
+  run launched at 2026-12-20T00:38:28Z
+  stood queued for the build slot behind
+  the fleet's gates for fifty-five
+  minutes, the slot's standing holder a
+  test run of another lane standing at
+  eleven seconds of processor time
+  across its first sixty-six minutes,
+  measured at this lane's hand and
+  banked at slot_holder26.txt, and this
+  lane kept the run queued in its place
+  rather than bypass the slot, staging
+  the slice on this item's charged
+  completion form while the run queued;
+  the wrapper acquired the slot at
+  2026-12-20T01:33:40Z, the hold test's
+  first pass standing (a second attempt
+  at the lock refused while the wrapper
+  held it), and the base gate ran on the
+  base-tree under the held slot from
+  2026-12-20T01:33:40Z to
+  2026-12-20T01:36:55Z, green whole,
+  cargo test 45 passed and 0 failed in
+  the standing split (4 unit, 7
+  ergonomics, 2 mcp, 26 scoring, 5
+  shapes, and 1 doc test), the test,
+  clippy, and fmt exits each 0, its
+  binary 1,986,912 bytes at sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
+  byte-identical to the copied Round 25
+  gated build the regression's base half
+  stands on, this gate standing as that
+  evidence's confirmation; the hold
+  test's second pass (an attempt
+  acquiring the lock after the wrapper
+  released it) stood in the same run,
+  the two passes banked at
+  flock_hold_test26.log (256 bytes). The
+  head gate ran standalone under
+  gate_head_local26.sh's own flock lines
+  as the head chain's first step
+  (head_chain26.sh, launched
+  2026-12-20T01:47:41Z), queued for the
+  build slot in its turn, and ran on the
+  closure tree from 2026-12-20T02:00:38Z
+  to 2026-12-20T02:02:11Z, green whole,
+  cargo test 45 passed and 0 failed in
+  the standing split, the test, clippy,
+  and fmt exits each 0, its binary
+  1,986,912 bytes at the same sha256,
+  byte-identical to the base build's.
+  The banks stand at cs_probe26.log (286
+  bytes), cs_probe26_instant.txt (21
+  bytes), flock_hold_test26.log (256
+  bytes), logs/gate-base26-local.log
+  (4,958 bytes), and
+  logs/gate-head26-local.log (4,958
+  bytes).
 
 - UH-165. The Round 25 red team's twenty
   uncelled shapes (its bank
@@ -8048,8 +8089,10 @@ in the round dossier.
   the extension ran at the pre-check on
   the base build's bytes
   (logs/battery26-extended-precheck.log
-  at 313 bytes) and whole in the base
-  split (logs/battery26.log at 313
+  at 313 bytes), whole in the base split
+  (logs/battery26.log at 313 bytes), and
+  gated at the head build
+  (logs/battery26-head.log at 313
   bytes), the extended battery26
   standing at 32 of 32 with GX and
   FAILURES: 0 at each; its standing
@@ -8100,23 +8143,144 @@ in the round dossier.
   equalities, and it ran at the
   pre-check on the base build
   (logs/battery27-precheck.log at 128
-  bytes) and whole in the base split
-  (logs/battery27.log at 128 bytes),
-  standing at 11 of 11 with HX and
-  FAILURES: 0 at each.
+  bytes), whole in the base split
+  (logs/battery27.log at 128 bytes), and
+  gated at the head build
+  (logs/battery27-head.log at 128
+  bytes), standing at 11 of 11 with HX
+  and FAILURES: 0 at each.
 
-- UH-167. Round 26 closes at 26 of 100:
-  the read-back of PR 52 in the remedy's
-  form (UH-162), the standing regression
-  run whole at the base build with the
-  pairing re-verified and the launch
-  divergence carried by name (UH-163),
-  the gate under this round's stated
-  posture (UH-164), the Round 25 red
-  team's twenty shapes celled in
-  battery26 (UH-165), and the
-  completions surface measured fresh
-  (UH-166) stand in this round's items;
-  the chain, the step 0 account, and the
-  closure stand charged to the
-  completion.
+- UH-167. Round 26 closes at 26 of 100
+  on the chain of three commits (the
+  slice
+  56f1a6fa43166897bf35c8e7203cf6e23c9c2507
+  at tree
+  d7037041d207ec6afbbc9a31cc4c24e556479e4a,
+  the closure
+  ee87cc8dc643e2d89ea2a5a5f8c0553f0f120f68
+  at tree
+  a1fe141fb1e71e1c984ed3d479f5a521b86d1258,
+  and this completion), each commit
+  CONTRACT.md alone on main
+  cf2d338d1ace600c95b0b03c53e965f5eb314b40,
+  the pull request standing as PR 54.
+  This item's step 0 account is scoped
+  to the closure head; the final head's
+  step 0 account stands in the body's
+  UH-167 bullet and in the gate report,
+  and the post-landing hands stand
+  charged to the owner's read-back in
+  Round 27. Step 0 at the closure head
+  (ee87cc8d) stood polled three times,
+  every form banked whole at every poll
+  under per-poll filenames and every
+  census banked under its census26 name:
+  the Trunk note (7878398581) at 403
+  chars at every poll; the CodeRabbit
+  shell (7878399942) at 5,584 chars
+  still rendering at the first and
+  second polls and settled at 13,710
+  chars at the third poll (updated
+  2026-12-20T01:42:59Z) under Run ID
+  4696082c-3fdd-4642-8339-afd263c10c54
+  on its labeled run-configuration line,
+  its recent-review status recording no
+  actionable comments generated and its
+  Merge Risk standing Minimal; the body
+  at 18,060 chars as composed at the
+  first poll, no append standing on it
+  at that hand, and at 18,422 chars at
+  the second and third polls with a
+  362-char CodeRabbit release-notes
+  append standing on it past the
+  composed text, the append standing
+  charged to the re-patch whole at the
+  final head; no review and no review
+  comment stood at any poll; and the
+  closure head's hosted runs stood
+  settling at the first poll (eighteen
+  runs listed, CodeRabbit, the Analyze
+  (actions) run, and one macos-latest
+  run in progress, eight runs queued,
+  and seven runs completed success, the
+  gate run among them) and stood at
+  twenty, all completed success, at the
+  second and third polls, CodeQL among
+  them. No CodeRabbit finding stood at
+  the closure head, so no repair and no
+  dismissal stands owed for that head.
+  The placeholder scan (scan26.py, its
+  dash and placeholder halves each
+  proven on a planted control) stood
+  clean over the item texts as staged at
+  each head, over the body as composed,
+  and over the gate report, its banks
+  standing at scan26_slice.out,
+  scan26_body.out,
+  scan26_completion.out, and
+  scan26_gate_final.out; the poll
+  censuses (the printed census, the
+  check runs, and the PR object) stand
+  banked at every hand under per-poll
+  filenames, and no run figure in any
+  shipped text rests on an unbanked
+  census. The environmental events stand
+  each in its own clause: the codespace
+  start probe stood refused at HTTP 402
+  (UH-164); the base gate run stood
+  queued for the build slot behind the
+  fleet's gates from its launch at
+  2026-12-20T00:38:28Z to its
+  acquisition at 2026-12-20T01:33:40Z,
+  the slot's standing holder a test run
+  of another lane standing at eleven
+  seconds of processor time across its
+  first sixty-six minutes, and this lane
+  kept the run queued in its place
+  rather than bypass the slot, staging
+  the slice on UH-164's charged
+  completion form while the run queued,
+  the gate landing before the closure
+  head's polls completed (UH-164); the
+  regression's base half ran on the
+  copied Round 25 gated build's bytes,
+  verified byte-identical at this lane's
+  hand, and this round's base gate later
+  built the identical bytes, standing as
+  the confirmation (UH-163, UH-164); and
+  a service restart interrupted this
+  lane's monitoring call in the minutes
+  after the head chain's completion at
+  2026-12-20T02:24:20Z, no run of this
+  round standing in flight at it and
+  every bank standing verified on disk
+  after it. The head half of the
+  regression stands complete: the head
+  split mirrored the base split
+  (battery26 in its extended form at 32
+  of 32 with GX, battery27 at 11 of 11
+  with HX, battery25 in its extended
+  form at 28 of 28 with FX, battery23 as
+  copied at FAILURES: 30, battery11-head
+  at 17 PASS with W2, X989, and X990
+  failing, battery10-head at ALL PASS,
+  batteries 12 to 24 at FAILURES: 0),
+  the head differential stood at 15
+  cases, 134 steps, and 18 failures
+  confined to its help and parse errors
+  section with DIFF_EXIT 1 and the
+  harness at its standing hash before
+  and after, and the Quickstart captures
+  at the two trees stood at 1,687 bytes
+  each, byte-identical to each other and
+  to Round 25's banked capture. The
+  negatives stand in full: the codespace
+  route stood refused and both gates ran
+  by the local fallback; the launch
+  divergence stood measured and
+  unrepaired, carried by name to UH-139;
+  and the merge act stands the queue's
+  and the owner's, not this lane's, one
+  /trunk merge comment standing charged
+  to this lane's gate after the final
+  head's polls.
