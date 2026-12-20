@@ -10297,3 +10297,38 @@ in the round dossier.
   and runs gated at the base build in
   the split (UH-181); its head run
   stands charged to the completion.
+
+- UH-185. Round 29 closes at 29 of 100:
+  the read-back of PR 58 in the remedy's
+  form with the three statements owed
+  from Round 28 discharged in it
+  (UH-180), the standing regression run
+  whole at the base build with the
+  pairing re-verified and the launch
+  divergence carried by name (UH-181),
+  the gate under this round's stated
+  posture (UH-182), the Round 28 red
+  team's twenty shapes celled in
+  battery29 with the L11 boundary split
+  discharged by celling (UH-183), and
+  the mcp argument surface measured
+  fresh (UH-184) stand in this round's
+  items; the chain, the step 0 account,
+  and the closure stand charged to the
+  completion. This item's account stands
+  scoped to what stands in it: the
+  round's count, its items' carriage,
+  and the charges to the completion; it
+  states no figure of the closure head's
+  step 0, of the regression's head half,
+  or of the gates' head half, each
+  standing charged to the completion in
+  its own clause. Item 3 of the
+  storefront census stands PASSING in
+  its settled form (the 180-char
+  sentence byte-identical in the
+  repository description, the Cargo.toml
+  description field, and README line 9),
+  verified at this lane's hand and
+  carried, not repaired; UH-54 stands
+  SETTLED by UH-138, carried by name.
