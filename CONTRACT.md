@@ -12656,18 +12656,18 @@ in the round dossier.
   its log banked at 286 bytes and its
   instant banked at 21 bytes, both
   launches standing disclosed in this
-  item, in UH-203 (the closure item
-  standing charged as the chain's second
-  commit), in the body, and in the gate
-  report, and no third launch standing;
-  the hosted gate never ran, and both
-  gates run as the local build-slot
-  fallback in the VL-119 form. The base
-  gate stands run whole and green: its
-  wrapper's first launch, started
-  2026-12-26T17:01:56Z, acquired the
-  build slot at 17:29:06Z after a wait
-  of about twenty-seven minutes and
+  item, in UH-203 (the round's closure
+  item, standing charged to a later
+  commit of this chain), in the body,
+  and in the gate report, and no third
+  launch standing; the hosted gate never
+  ran, and both gates run as the local
+  build-slot fallback in the VL-119
+  form. The base gate stands run whole
+  and green: its wrapper's first launch,
+  started 2026-12-26T17:01:56Z, acquired
+  the build slot at 17:29:06Z after a
+  wait of about twenty-seven minutes and
   banked hold test PASS 1, then invoked
   the stale-named Round 31 gate script
   gate_base_local31.sh, the adaptation's
