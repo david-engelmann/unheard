@@ -11912,3 +11912,40 @@ in the round dossier.
   the base build, logs/battery32.log;
   battery32-head at FAILURES: 0 at the
   head build, logs/battery32-head.log).
+
+- UH-197. Round 31 closes at 31 of 100:
+  the read-back of PR 63 in the remedy's
+  form with the three one-line
+  statements owed from Round 30
+  discharged in it (UH-192), the
+  standing regression run whole at the
+  base build with the pairing
+  re-verified and the launch divergence
+  carried by name (UH-193), the gate
+  under the local build-slot fallback on
+  the banked billing refusal (UH-194),
+  the Round 30 red team's twenty-three
+  shapes celled in battery31 extended
+  (UH-195), and the write-time
+  output-failure surface measured fresh
+  in battery32 (UH-196) stand in this
+  round's items; the chain, the step 0
+  account, and the closure stand charged
+  to the completion. This item's account
+  stands scoped to what stands in it:
+  the round's count, its items'
+  carriage, and the charges to the
+  completion; it states no figure of the
+  closure head's step 0, of the
+  regression's head half, or of the
+  gates' head half, each standing
+  charged to the completion in its own
+  clause. Item 3 of the storefront
+  census stands PASSING in its settled
+  form (the 180-char sentence
+  byte-identical in the repository
+  description, the Cargo.toml
+  description field, and README line 9),
+  verified at this lane's hand and
+  carried, not repaired; UH-54 stands
+  SETTLED by UH-138, carried by name.
