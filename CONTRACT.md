@@ -12694,28 +12694,30 @@ in the round dossier.
   286 bytes and its instant banked at 21
   bytes, both launches standing
   disclosed in this item, in UH-203 (the
-  round's closure item, standing charged
-  to a later commit of this chain), in
-  the body, and in the gate report, and
-  no third launch standing; the hosted
-  gate never ran, and both gates run as
-  the local build-slot fallback in the
-  VL-119 form. The base gate stands run
-  whole and green: its wrapper's first
-  launch, started 2026-12-26T17:01:56Z,
-  acquired the build slot at 17:29:06Z
-  after a wait of about twenty-seven
-  minutes and banked hold test PASS 1,
-  then invoked the stale-named Round 31
-  gate script gate_base_local31.sh, the
-  adaptation's token list having missed
-  the wrapper's internal call, and no
-  gate ran under that launch, no gate
-  log standing in either scratch from it
-  and no tree file changing in its
-  window, its hold test bank standing at
-  PASS 1 alone with no PASS 2 banked,
-  that launch's bank preserved at
+  round's closure item, standing added
+  by the closure commit of this chain
+  and restated in full at the
+  completion), in the body, and in the
+  gate report, and no third launch
+  standing; the hosted gate never ran,
+  and both gates run as the local
+  build-slot fallback in the VL-119
+  form. The base gate stands run whole
+  and green: its wrapper's first launch,
+  started 2026-12-26T17:01:56Z, acquired
+  the build slot at 17:29:06Z after a
+  wait of about twenty-seven minutes and
+  banked hold test PASS 1, then invoked
+  the stale-named Round 31 gate script
+  gate_base_local31.sh, the adaptation's
+  token list having missed the wrapper's
+  internal call, and no gate ran under
+  that launch, no gate log standing in
+  either scratch from it and no tree
+  file changing in its window, its hold
+  test bank standing at PASS 1 alone
+  with no PASS 2 banked, that launch's
+  bank preserved at
   flock_hold_test32_attempt1.log; the
   wrapper stands corrected, its call and
   its trailer naming the 32 forms, and
@@ -13025,7 +13027,7 @@ in the round dossier.
   slice, amendment, and closure heads,
   the round's environmental events each
   in its own clause, and the negatives
-  in full. The chain stands at five
+  in full. The chain stands at six
   commits at this head, each CONTRACT.md
   alone in content and in mode, verified
   by recursive tree reads with modes at
@@ -13045,7 +13047,11 @@ in the round dossier.
   c44136c339ecffef67e1fdd662a0192e7d8b40c3
   at tree
   0d78a2430ec3a252161a68c5cbaad2a75fac3a3c,
-  and this completion, its tree standing
+  the completion
+  321a665276807937d01f8f7905c8e02497ad39de
+  at tree
+  0f66b6dbdee22d28f453b024d85857182852bd98,
+  and this amendment, its tree standing
   named in full in the body's Verified
   and in the gate report. Step 0 at the
   slice head: PR 67 stands opened at the
@@ -13164,12 +13170,20 @@ in the round dossier.
   boilerplate dispositioned on its
   merits against the CONTRACT text and
   never followed, and no finding argued
-  on the PR: one review stands in the
-  round (6516511920 at the slice head,
+  on the PR: two reviews stand in the
+  round: the slice head's (6516511920,
   COMMENTED, 7,532 chars, no separate
   review comments) carrying two
   findings, both verified valid at this
   hand against the shipped slice texts;
+  and the completion head's (6516881003,
+  COMMENTED, 5,872 chars, its Run ID
+  232cc6af-3943-4676-941d-156e59639ea3
+  standing on its labeled
+  run-configuration line, no separate
+  review comments) carrying one Minor
+  finding, verified valid at this hand
+  against the shipped completion texts;
   its second finding, that each of
   UH-198 to UH-202 stands headed by a
   doubled item identifier in the slice
@@ -13186,7 +13200,19 @@ in the round dossier.
   later commit's item, stands repaired
   in the same amendment, UH-200's
   sentence naming UH-203 with the
-  closure item's standing; and no
+  closure item's standing; the
+  completion head review's finding, that
+  UH-200's disclosure sentence names
+  UH-203 as standing charged to a later
+  commit of this chain in the
+  completion's landed texts, where
+  UH-203 stands added by the closure
+  commit of this chain and restated in
+  full at the completion, stands
+  repaired in this amendment, confined
+  to CONTRACT.md alone in content and in
+  mode, UH-200's parenthetical standing
+  in its landed form since; and no
   dismissal stands in this round. The
   round's environmental events stand
   each in its own clause: the round's
@@ -13344,7 +13370,9 @@ in the round dossier.
   CONTRACT texts at every head, the
   bodies at every head, this
   completion's draft, this completion's
-  staged CONTRACT, and the gate report,
+  staged CONTRACT, this amendment's
+  draft, this amendment's staged
+  CONTRACT, and the gate report,
   standing SCAN CLEAN at every run, and
   no placeholder or unsubstituted token
   stands in any text this round ships.
@@ -13372,6 +13400,7 @@ in the round dossier.
   carried by name; and this item's
   account stands scoped to what stands
   in it, the completion head's step 0
+  account, this amendment head's step 0
   account, the merge comment, and the
   post-landing hand standing outside it,
   each named here by name, their
