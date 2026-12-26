@@ -14025,54 +14025,59 @@ in the round dossier.
   failforms34_probe/): each arm creates
   its named output at a requested mode
   of 0600 with the standing creation
-  mask applied over it, so the created
-  file stands at 0600 under every mask
-  that does not clear the owner's read
-  and write bits and at 000 under mask
-  777, the document byte-whole at the
-  unchanged exit in every construction;
-  a pre-existing output file stands
-  replaced wholesale at the creation
-  form whatever its standing mode; and
-  stdout delivery and the help and
-  version forms create no file under
-  mask 077, their bytes whole; and
-  battery34 cells the settled law: Z1
-  the baseline, umask 022, the score
-  document written to a named output
-  file on both arms at exit 0 with the
-  document whole and the created file at
-  0600; Z2 umask 077, the created file
-  at 0600; Z3 umask 002, at 0600; Z4
-  umask 027, at 0600; Z5 umask 000, at
-  0600; Z6 umask 777, the created file
-  at 000 with the document whole at exit
-  0; Z7 pre-existing output files
-  written over, one standing at 644
-  under umask 077 and one standing at
-  444 under umask 022, each replaced at
-  0600 with the document whole on both
-  arms; Z8 a pre-existing output file
-  standing at 600 under umask 022,
-  replaced at 0600 with the document
-  whole; Z9 stdout delivery under umask
-  077, no file created, the fixture's
-  entries unchanged, the document whole
-  on stdout; Z10 the help and version
-  forms under umask 077, no file
-  created, each form standing at its
-  arm's baseline whole (the port's
-  version line whole; the oracle's
-  version standing at its standing
-  refusal form); and ZX the cross-check,
-  every cell's document standing
-  byte-identical to the arm's baseline
-  whole, every exit unchanged, the
-  created files' bits standing as each
-  cell states them, and no temp entries
-  standing in any fixture directory
-  after any run. battery34 stands run at
-  its pre-check at FAILURES: 0
+  mask applied over it, the fixtures
+  standing in plain directories carrying
+  no inherited default access control
+  list, the surface standing unmeasured
+  under a directory carrying one, so the
+  created file stands at 0600 under
+  every mask that does not clear the
+  owner's read and write bits and at 000
+  under mask 777, the document
+  byte-whole at the unchanged exit in
+  every construction; a pre-existing
+  output file stands replaced wholesale
+  at the creation form whatever its
+  standing mode; and stdout delivery and
+  the help and version forms create no
+  file under mask 077, their bytes
+  whole; and battery34 cells the settled
+  law: Z1 the baseline, umask 022, the
+  score document written to a named
+  output file on both arms at exit 0
+  with the document whole and the
+  created file at 0600; Z2 umask 077,
+  the created file at 0600; Z3 umask
+  002, at 0600; Z4 umask 027, at 0600;
+  Z5 umask 000, at 0600; Z6 umask 777,
+  the created file at 000 with the
+  document whole at exit 0; Z7
+  pre-existing output files written
+  over, one standing at 644 under umask
+  077 and one standing at 444 under
+  umask 022, each replaced at 0600 with
+  the document whole on both arms; Z8 a
+  pre-existing output file standing at
+  600 under umask 022, replaced at 0600
+  with the document whole; Z9 stdout
+  delivery under umask 077, no file
+  created, the fixture's entries
+  unchanged, the document whole on
+  stdout; Z10 the help and version forms
+  under umask 077, no file created, each
+  form standing at its arm's baseline
+  whole (the port's version line whole;
+  the oracle's version standing at its
+  standing refusal form); and ZX the
+  cross-check, every cell's document
+  standing byte-identical to the arm's
+  baseline whole, every exit unchanged,
+  the created files' bits standing as
+  each cell states them, and no temp
+  entries standing in any fixture
+  directory after any run. battery34
+  stands run at its pre-check at
+  FAILURES: 0
   (logs/battery34-precheck.log) and
   gated at the base build in the
   standing split at FAILURES: 0
