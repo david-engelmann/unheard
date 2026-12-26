@@ -24,6 +24,7 @@ pub(crate) const DEPTH_LIMIT: usize = 9994;
 pub(crate) const INT_DIGIT_LIMIT: usize = 4300;
 
 #[derive(Debug, PartialEq)]
+/// A refusal from the JSON reader, split the way the tape loader names it.
 pub enum JsonError {
     /// Any refusal the tape loader names only as
     /// not valid JSON: a syntax error, a string

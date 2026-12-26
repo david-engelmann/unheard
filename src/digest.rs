@@ -53,6 +53,8 @@ use crate::value::{Text, Value};
 const PEAK_LIMIT: usize = 993;
 
 #[derive(Debug)]
+/// The refusal `digest_of` and `canonical_bytes` return when a value
+/// cannot be rendered. The module doc lists the four causes.
 pub struct DigestError;
 
 fn render_number(value: f64) -> String {

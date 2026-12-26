@@ -45,7 +45,9 @@ const EVENT_KINDS: [&str; 8] = [
 /// when the file parsed but is not a valid tape.
 #[cfg(not(target_arch = "wasm32"))]
 pub enum TapeLoad {
+    /// The file parsed and is a valid tape.
     Loaded(Value),
+    /// The file was refused, with the reason and any format defects found.
     Failed(&'static str, Vec<Text>),
 }
 
