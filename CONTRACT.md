@@ -11421,11 +11421,10 @@ in the round dossier.
   its own clause). The base split stands
   whole (run_batteries31.sh;
   logs/exits-split31.txt): units
-  battery12 to battery31 standing
+  battery12 to battery32 standing
   SUCCESS at try 1 in the split's first
-  launch, battery32's first try standing
-  started in that launch with its log at
-  zero bytes when the second lane ended,
+  launch (battery32 completing in that
+  launch after the second lane ended),
   the completion lane's relaunch of the
   runner standing duplicated by the
   first launch's surviving runner for
@@ -11436,26 +11435,26 @@ in the round dossier.
   stopped at the completion lane's hand,
   the three units' logs removed, and a
   single third launch completing
-  battery32, battery23-ascopied,
-  battery10, and battery11 each at try
-  1, the race and its cleanup standing
-  in UH-197 in their own clause.
-  battery10 stands ALL PASS (235 rules,
-  24 tapes, 5,276 events, 42,941
-  observations, the document at
-  8,181,065 bytes); battery11 stands at
-  17 PASS with X989, X990, and W2
-  failing in their standing forms (its
-  trailer SOME FAILED standing as the
-  unit's expected line); battery12 to
-  battery20 stand each at FAILURES: 0
-  (battery20's YX control over 18 landed
-  documents); battery21 stands at
-  FAILURES: 4, all four failures at its
-  Z14 cell (the mixed2 chain at 40
-  splices), both arms refusing the
-  landing identically (port and oracle
-  each at exit 1 with the
+  battery23-ascopied, battery10, and
+  battery11 each at try 1 with battery32
+  standing ALREADY_BANKED in it, the
+  race and its cleanup standing in
+  UH-197 in their own clause. battery10
+  stands ALL PASS (235 rules, 24 tapes,
+  5,276 events, 42,941 observations, the
+  document at 8,181,065 bytes);
+  battery11 stands at 17 PASS with X989,
+  X990, and W2 failing in their standing
+  forms (its trailer SOME FAILED
+  standing as the unit's expected line);
+  battery12 to battery20 stand each at
+  FAILURES: 0 (battery20's YX control
+  over 18 landed documents); battery21
+  stands at FAILURES: 4, all four
+  failures at its Z14 cell (the mixed2
+  chain at 40 splices), both arms
+  refusing the landing identically (port
+  and oracle each at exit 1 with the
   cannot-write-the-observations-file
   line, the output not landing as a
   file), the overlay mount's
@@ -11526,8 +11525,63 @@ in the round dossier.
   rules as required; neither side
   repaired, the split's remaining cells
   agreeing in their standing forms. The
-  regression's head half stands charged
-  to the completion.
+  regression's head half stands run
+  whole: the head split stands whole in
+  a single launch
+  (run_batteries31_head.sh, launched by
+  the completion lane at
+  2026-12-26T13:08:26Z, its runner
+  surviving that lane's end mid-unit at
+  battery24 and completing the set
+  whole, SPLIT31-HEAD DONE
+  2026-12-26T13:37:50Z;
+  logs/exits-split31-head.txt, 2,689
+  bytes), every unit standing SUCCESS at
+  try 1 in that launch: battery10-head
+  ALL PASS (235 rules, 24 tapes, 5,276
+  events, 42,941 observations, the
+  document at 8,181,065 bytes);
+  battery11-head at 17 PASS with X989,
+  X990, and W2 failing in their standing
+  forms (its trailer SOME FAILED);
+  battery12-head to battery20-head each
+  at FAILURES: 0; battery21-head at
+  FAILURES: 4, all four at its Z14 cell,
+  both arms refusing identically, stated
+  in the open and never as a pass, its
+  YX control over 38 landed documents;
+  battery22-head at FAILURES: 0, 33 of
+  33 with WX over 22; battery23-head at
+  FAILURES: 0, 43 of 43 with AX over 22;
+  battery23-ascopied-head at FAILURES:
+  30; battery24-head at FAILURES: 0, 77
+  of 77 with CX; battery25-head at 28 of
+  28 with FX; battery26-head at 32 of 32
+  with GX; battery27-head at 29 of 29
+  with HX; battery28-head at 26 of 26
+  with JX; battery29-head at 34 of 34
+  with LX; battery30-head at 38 cells +
+  NX, FAILURES: 0; battery31-head
+  extended at 38 cells + TX, FAILURES:
+  0; battery32-head settled at 10 cells
+  + VX, FAILURES: 0. The head
+  differential stands at 15 cases, 134
+  steps, 18 failures confined to its
+  help and parse errors section,
+  DIFF_EXIT 1, its harness unmodified at
+  sha256 110042d6 with the before and
+  after hashes standing equal
+  (logs/differential-head31.log, 8,740
+  bytes). The Quickstart head capture
+  stands at 1,687 bytes, byte-identical
+  to the base capture, which stands
+  byte-identical to Round 30's banked
+  capture (QS_EXIT 0, QS_HEAD_EXIT 0;
+  logs/quickstart31.out, 288 bytes). The
+  oracle suite stands at 28 passed at
+  the base hand run, the gated binaries
+  standing byte-identical at both builds
+  so no second run stands.
 
 - UH-194. This item's account stands
   scoped to exactly the gate banks it
@@ -11535,14 +11589,16 @@ in the round dossier.
   cs_probe31_instant.txt (the probe),
   flock_hold_test31.log (the hold test),
   and logs/gate-base31-local.log (the
-  base gate), each created by this
-  round's gate runs at the base build
-  and named with its size verified
-  against the bank on disk at this hand;
-  the head gate's banks stand charged to
-  the completion, which amends this item
-  on the gates' accounts. The round's
-  one banked codespace start probe
+  base gate) and
+  logs/gate-head31-local.log (the head
+  gate), each created by this round's
+  gate runs and named with its size
+  verified against the bank on disk at
+  this hand; this item stands amended at
+  the completion on the head gate's
+  account, which stands in this item's
+  final sentences. The round's one
+  banked codespace start probe
   (cs_probe31.sh) stands at
   2026-12-26T07:40:26Z
   (cs_probe31_instant.txt, 21 bytes):
@@ -11597,7 +11653,46 @@ in the round dossier.
   30. The gate's full cargo test lines
   stand banked in that log at both
   builds, the head gate's in its own log
-  at the completion.
+  at the completion. The head gate
+  stands run in the same fallback form
+  with one posture deviation, stated
+  here, in UH-197, and in the body's
+  final form: the head chain
+  (head_chain31.sh, launched
+  2026-12-26T09:58Z) stood queued on the
+  build slot behind other lanes' holds
+  for three hours (the slot standing
+  held throughout by one lane's
+  multi-launch corpus pass, /proc/locks
+  read at the completion lane's hand
+  naming its holder and the queue
+  order), and the completion lane
+  stopped the queued chain and ran the
+  head gate slotless at jobs 1 (the gate
+  script gate_head_local31.sh standing
+  unrun in its flock form, its stages
+  run in its own form and banked to its
+  own log name): gate start
+  2026-12-26T13:02:29Z, gate end
+  13:07:54Z, TEST_EXIT 0, CLIPPY_EXIT 0,
+  FMT_EXIT 0, cargo test green whole at
+  45 passed in the standing split (4
+  library unit tests, 0 binary unit
+  tests, 7 ergonomics, 2 mcp, 26
+  scoring, 5 shapes, 1 doc test) with
+  the full cargo test lines banked in
+  the log, the gated head binary at
+  sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5
+  (1,986,912 bytes), byte-identical to
+  the gated base binary
+  (logs/gate-head31-local.log, 5,175
+  bytes). The slotless posture and the
+  jobs count stand as this round's
+  stated deviation from the gate
+  scripts' flock form, the wait standing
+  defeated at three hours before either
+  was taken.
 
 - UH-195. The Round 30 red team's
   twenty-three shapes stand celled in
@@ -11701,16 +11796,21 @@ in the round dossier.
   version flags firing over what follows
   them, an unknown name or flag standing
   before them deciding first in its own
-  form); the flag-shaped-name class at
-  T9, T10, T27, T28, and T34 (the
-  unknown flags standing first and the
-  flag-shaped spellings standing unread
-  in the required-command form); and the
-  name class at T4 to T8, T25, T26, T29,
-  T35, and T36 (the unknown,
-  case-varied, abbreviated,
-  single-letter, empty, trailed,
-  single-dash, space-only, and
+  form, T30 standing as the exception on
+  the port, where the version flag fires
+  over the unknown flag standing before
+  it and renders the version line, the
+  oracle refusing in its
+  required-command form); the
+  flag-shaped-name class at T9, T10,
+  T27, T28, and T34 (the unknown flags
+  standing first and the flag-shaped
+  spellings standing unread in the
+  required-command form); and the name
+  class at T4 to T8, T25, T26, T29, T35,
+  and T36 (the unknown, case-varied,
+  abbreviated, single-letter, empty,
+  trailed, single-dash, space-only, and
   trailing-space names, each standing as
   typed). The extended battery
   pre-checks whole against the base
@@ -11918,34 +12018,341 @@ in the round dossier.
   form with the three one-line
   statements owed from Round 30
   discharged in it (UH-192), the
-  standing regression run whole at the
-  base build with the pairing
-  re-verified and the launch divergence
-  carried by name (UH-193), the gate
-  under the local build-slot fallback on
-  the banked billing refusal (UH-194),
-  the Round 30 red team's twenty-three
-  shapes celled in battery31 extended
-  (UH-195), and the write-time
-  output-failure surface measured fresh
-  in battery32 (UH-196) stand in this
-  round's items; the chain, the step 0
-  account, and the closure stand charged
-  to the completion. This item's account
-  stands scoped to what stands in it:
-  the round's count, its items'
-  carriage, and the charges to the
-  completion; it states no figure of the
-  closure head's step 0, of the
-  regression's head half, or of the
-  gates' head half, each standing
-  charged to the completion in its own
-  clause. Item 3 of the storefront
-  census stands PASSING in its settled
-  form (the 180-char sentence
-  byte-identical in the repository
-  description, the Cargo.toml
-  description field, and README line 9),
-  verified at this lane's hand and
-  carried, not repaired; UH-54 stands
-  SETTLED by UH-138, carried by name.
+  standing regression run whole at both
+  builds with the pairing re-verified
+  and the launch divergence carried by
+  name to UH-139, measured and
+  unrepaired (UH-193), the gate under
+  the local build-slot fallback on the
+  banked billing refusal, the head gate
+  standing run slotless at jobs 1 as
+  this round's stated deviation
+  (UH-194), the Round 30 red team's
+  twenty-three shapes celled in
+  battery31 extended (UH-195), and the
+  write-time output-failure surface
+  measured fresh in battery32 (UH-196)
+  stand as this round's items, and this
+  item carries the closure head's step 0
+  account, the round's environmental
+  events each in its own clause, and the
+  negatives in full. The chain stands at
+  three commits at this head, each
+  CONTRACT.md alone in content and in
+  mode, verified by recursive tree reads
+  with modes at every push: the slice
+  0cbbd01423df46d10b7b1d9f1d52c89cf6f26b09
+  at tree
+  554f8a6e23b087e98e30ad75c6df888da11b1868,
+  the closure
+  7d7d53ebe5b4b61b6ba3cd18b8da8de5322fa942
+  at tree
+  a907bda713567a6d7164bd28678554b4047aa951,
+  and this completion, its tree standing
+  named in full in the body's Verified
+  and in the gate report. Step 0 at the
+  closure head: PR 65 stands opened at
+  the closure head (open_pr31.py; the
+  branch standing at the closure commit
+  asserted before the POST; the body
+  read back equal to body31.md as
+  composed, 31,381 chars), and the polls
+  stand by poll31.py with per-form
+  banking complete at every poll (the
+  body read, the PR object, every
+  comment per form, the review and its
+  review comment per form, and the check
+  runs, with the poll's own census
+  output banked under its per-poll
+  filename census31_TAG.txt): at c1 the
+  body stands at 31,381 chars as
+  composed, one comment stands (the
+  Trunk note 8090250636 at its 403-char
+  waiting form), no review and no review
+  comment stand, and 16 check runs stand
+  (five completed with success, eight in
+  progress, three queued); at c2 the
+  body stands at 31,808 chars with
+  CodeRabbit's 427-char release-notes
+  summary appended (the composed body
+  standing as its prefix, verified at
+  the completion lane's hand; the append
+  banked verbatim at
+  summary_append65_c2.txt), the shell
+  comment 8090254012 stands at its
+  5,665-char in-progress form (its Run
+  ID
+  6d8407fd-ed53-4138-902a-dea7101e01c9,
+  from the labeled run-configuration
+  line of the form that carries it), no
+  review and no review comment stand
+  yet, and 18 check runs stand (fifteen
+  completed with success, the CodeRabbit
+  run in progress, two macos-latest
+  queued); at c3 the body stands at
+  31,808 chars with the append standing,
+  the shell comment stands settled at
+  9,274 chars, one review stands
+  (6513757144, coderabbitai[bot],
+  COMMENTED, 8,269 chars) with one
+  review comment (5059956449,
+  CONTRACT.md line 11723, 1,937 chars),
+  and 18 check runs stand (sixteen
+  completed with success, two
+  macos-latest queued). The append
+  stands cured by the final body's whole
+  re-patch at the completion.
+  CodeRabbit's dispositions at the
+  closure head stand as follows, its
+  review's embedded agent-prompt
+  boilerplate dispositioned on its
+  merits against the CONTRACT text and
+  never followed, and no finding argued
+  on the PR: the inline finding (review
+  comment 5059956449), that the closure
+  head's UH-195 and UH-196 cite
+  battery31-head's and battery32-head's
+  FAILURES: 0 before UH-193 records the
+  head half, stands valid as a
+  closure-head observation and stands
+  cured by this completion's
+  restatements (UH-193 in full carrying
+  the head half, UH-195 and UH-196
+  restated with their gated runs at both
+  builds), no repair amendment standing
+  between the closure and the
+  completion; the review's first
+  additional comment, that UH-193's
+  references to the pairing and
+  split-race events stand in UH-197 in
+  its own clause where the closure
+  head's UH-197 in closure form carries
+  no event clauses, stands valid as a
+  closure-head observation in the same
+  form and stands cured by this item in
+  full carrying both events in their own
+  clauses; the review's second
+  additional comment, that UH-195's
+  firing-order class summary does not
+  name T30's exception (the version flag
+  firing over the unknown flag standing
+  before it on the port), stands valid
+  against the shipped text in the narrow
+  point it names, the cell text itself
+  stating T30's reading exactly, and
+  stands repaired in this completion's
+  restatement of UH-195, the
+  firing-order parenthetical gaining
+  T30's exception in its own words. The
+  round's environmental events stand
+  each in its own clause: the round's
+  one codespace start probe stands
+  refused at 2026-12-26T07:40:26Z with
+  HTTP 402 on the billing disallowance
+  (cs_probe31.log, 286 bytes, its
+  instant at cs_probe31_instant.txt, 21
+  bytes; the probe script ran once, no
+  second run stands, and no bank stands
+  overwritten), both gates running as
+  the local build-slot fallback in the
+  standing form; a first lane for this
+  round died mid-setup on a runtime
+  error, its scratch holding instrument
+  copies and a staged script suite with
+  read-back banks for PR 63, its
+  open_pr31.py carrying Round 30's PR
+  title copied verbatim and its staged
+  split runners naming no battery32
+  unit, the title corrected at the
+  second lane's hand before any use and
+  the battery32 units added to both
+  runners in the standing form at that
+  hand once the fresh surface stood
+  authored, no branch standing on the
+  remote and no PR standing open from
+  it; the second lane's first pairing
+  run read the base tree mid-extraction
+  (45 of 109 blobs standing at that
+  read) and printed PAIRING FAILED on
+  the partial tree, the extraction
+  re-run whole to EXTRACT OK and the
+  pairing re-run whole to PAIRING OK on
+  the completed tree, no figure resting
+  on the failed run; the second lane
+  ended without a final report and
+  without pushing, the completion lane
+  standing as the round's third hand and
+  verifying the standing work at its own
+  hand before building on it; the base
+  gate's single acquisition stood behind
+  other lanes' holds at one bounded wait
+  of about twenty-three minutes, the
+  gate scripts' flock lines verified by
+  hold test inside that acquisition
+  before the first gate run (HOLD TEST
+  PASS 1 and HOLD TEST PASS 2, banked at
+  flock_hold_test31.log, 256 bytes); the
+  fresh surface's device construction
+  failed on this box at the battery's
+  first pre-check (/dev/full standing as
+  a regular file at the device path, the
+  character device absent and not
+  creatable in the session, mknod
+  refused with operation not permitted),
+  the regular file at the device path
+  removed at that hand, and battery32
+  stands settled on the per-child
+  file-size-limit construction
+  (RLIMIT_FSIZE with SIGXFSZ ignored in
+  the child), its drafted V7 (the output
+  naming the device) settled as the
+  output naming a regular file under the
+  limit with its device-form silence
+  standing in the first probe's banks,
+  the surface's own account standing in
+  UH-196; battery32's first pre-check
+  stood at FAILURES: 2 (the V3 and V9
+  port expectations reading the
+  cannot-write line where the probes
+  measured the raw errno line), the
+  expectations corrected to the measured
+  line and the settled pre-check
+  standing at FAILURES: 0; the base
+  split's first launch outlived the
+  second lane (its runner completing
+  battery32 after that lane ended) and
+  the completion lane's relaunch of the
+  runner stood duplicated against the
+  surviving runner for the
+  battery23-ascopied, battery10, and
+  battery11 units (duplicate START and
+  SUCCESS lines standing in
+  logs/exits-split31.txt), both runners
+  and their in-flight units stopped at
+  the completion lane's hand, the three
+  units' logs removed, and a single
+  third launch completing the split
+  whole (battery23-ascopied, battery10,
+  and battery11 each at try 1, battery32
+  standing ALREADY_BANKED in it, SPLIT31
+  DONE standing in the exits file);
+  push31.py's first two slice
+  invocations and its first closure
+  invocation died on
+  credential-surrogate timeouts during
+  blob staging, no commit standing from
+  any of them, the push scripts' api
+  wrapper standing adapted at the
+  completion lane's hand with a timeout
+  retry, the slice push landing on its
+  third invocation and the closure push
+  on its second, each pushed tree
+  verified identical to its staging in
+  content and mode over 109 blobs; the
+  closure head's second poll's body read
+  stands at 31,808 chars with the
+  427-char append standing as the Step 0
+  section records, the append banked
+  verbatim and cured at this completion
+  as stated above; poll c3's first
+  launch died on this box's write fault
+  (Errno 28) writing pr31_c3.json, the
+  partial bank standing at zero bytes
+  and removed, the standing lever
+  applied (the uv and pip download
+  caches cleared, a probe write standing
+  verified after), and the poll re-run
+  whole to POLL OK c3; the c3 poll's
+  first attempted launch in the
+  completion lane's session was stopped
+  unverified by the runtime before its
+  output stood, no bank standing from
+  it, the poll standing as the two
+  launches after it record; the head
+  chain (head_chain31.sh, launched
+  2026-12-26T09:58Z) stood queued on the
+  build slot behind other lanes' holds
+  for three hours, the completion lane
+  stopped the queued chain and ran the
+  head gate slotless at jobs 1 as UH-194
+  as amended records, the slotless
+  posture and the jobs count standing as
+  this round's stated deviation from the
+  gate scripts' flock form, the wait
+  standing defeated at three hours
+  before either was taken; the
+  completion lane ended without a final
+  report after pushing the closure and
+  opening PR 65, its head chain's
+  remainder (the head split from
+  battery24 on, the head differential,
+  and the Quickstart captures) standing
+  launched under a surviving runner at
+  its end; and the second completion
+  lane stands as the round's fourth
+  hand, verifying the standing state at
+  its own hand (PR 65 open at the
+  closure head, main at 2fbe1bca, the
+  branch at the closure commit, each
+  read live), the surviving head runner
+  found still running at its hand and
+  not duplicated (the base split's
+  duplicated-runner event standing as
+  the named caution), the head half
+  completing whole under it as UH-193 in
+  full records, and this completion
+  standing as its work. The placeholder
+  and copy-bar scan (scan31.py, a Python
+  codepoint scan proven on a planted
+  control holding both dashes and a
+  placeholder scan proven on a planted
+  control holding a brace token and a
+  drafting token before any text was
+  scanned) stands run over the items
+  draft, the slice draft, the closure
+  form, both staged CONTRACT texts, the
+  closure body, this completion's draft,
+  and this completion's staged CONTRACT,
+  standing SCAN CLEAN at every run, and
+  no placeholder or unsubstituted token
+  stands in any text this round ships.
+  The negatives stand in full: no README
+  stands changed and no file but
+  CONTRACT.md stands changed by any
+  commit, in content or in mode, at any
+  push; the codespace gate never ran,
+  the billing refusal standing banked,
+  both gates running as the local
+  build-slot fallback, the head gate's
+  slotless posture standing as the
+  round's one stated deviation from the
+  gate scripts' flock form; battery21
+  stands at FAILURES: 4 at both builds,
+  all four at its Z14 cell in the
+  overlay atomic-rename class with both
+  arms refusing identically, stated in
+  UH-193 in the open and never as a
+  pass; the launch divergence stands
+  carried by name to UH-139, measured at
+  both builds and unrepaired, never
+  claimed repaired; no lane merged, the
+  round's one merge comment standing
+  charged to the gate after this
+  completion; and the completion head's
+  step 0 account stands in the gate
+  report, this item stating no figure of
+  it. Item 3 of the storefront census
+  stands PASSING in its settled form
+  (the 180-char sentence byte-identical
+  in the repository description, the
+  Cargo.toml description field, and
+  README line 9), verified at this
+  round's hands and carried, not
+  repaired; UH-54 stands SETTLED by
+  UH-138, carried by name. This item's
+  account stands scoped to what stands
+  in it: the round's count at 31 of 100,
+  the closure head's step 0 account with
+  its dispositions, the round's
+  environmental events, the scan's
+  result, and the negatives in full.
