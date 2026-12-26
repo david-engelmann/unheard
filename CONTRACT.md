@@ -12359,11 +12359,11 @@ in the round dossier.
 
 ## Round 32. The PR 65 read-back in the remedy's form with the one-line statement owed from Round 31 discharged in it; the standing regression with the pairing re-verified; the gate under the local build-slot fallback on the banked billing refusal; the Round 31 red team's thirteen shapes celled in battery32 extended; the process-environment surface measured fresh in battery33.
 
-- UH-198. - UH-198. Round 32 opens with
-  the read-back of PR 65, Round 31's
-  pull request, in the remedy's form: PR
-  65 stands closed and merged, its head
-  the completion commit 9f0c36a1, its
+- UH-198. Round 32 opens with the
+  read-back of PR 65, Round 31's pull
+  request, in the remedy's form: PR 65
+  stands closed and merged, its head the
+  completion commit 9f0c36a1, its
   landing the squash commit 34eb7d6a
   standing on main at the tree
   5524ec8098ecb06bd98c20848da372479d180457,
@@ -12543,22 +12543,21 @@ in the round dossier.
   stands SETTLED by UH-138, carried by
   name.
 
-- UH-199. - UH-199. The standing
-  regression, run whole at both builds.
-  The pairing stands re-verified at this
-  hand: the lane's oracle copy stands
-  against the GitHub API tree of the
-  Python final commit 03658d9 at 22
-  blobs with no mismatches, and the base
-  tree stands extracted fresh from the
-  live main tree 5524ec80 at 109 blobs
-  with no mismatches, the pairing
-  standing OK in its bank
-  (logs/pairing32.log). At the base
-  build the split stands whole, every
-  unit succeeding on its first try with
-  no FAILED line standing in its exits
-  bank (logs/exits-split32.txt):
+- UH-199. The standing regression, run
+  whole at both builds. The pairing
+  stands re-verified at this hand: the
+  lane's oracle copy stands against the
+  GitHub API tree of the Python final
+  commit 03658d9 at 22 blobs with no
+  mismatches, and the base tree stands
+  extracted fresh from the live main
+  tree 5524ec80 at 109 blobs with no
+  mismatches, the pairing standing OK in
+  its bank (logs/pairing32.log). At the
+  base build the split stands whole,
+  every unit succeeding on its first try
+  with no FAILED line standing in its
+  exits bank (logs/exits-split32.txt):
   battery10 at ALL PASS, its realistic
   cell at 235 rules, 24 tapes, 5,276
   events, 42,941 observations, and the
@@ -12622,13 +12621,13 @@ in the round dossier.
   round's base build exactly as at Round
   31's.
 
-- UH-200. - UH-200. The gate. This
-  item's account scopes to exactly the
-  banks it names: the probe script
-  cs_probe32.sh at 514 bytes, its log
-  cs_probe32.log at 286 bytes and its
-  instant cs_probe32_instant.txt at 21
-  bytes; the base gate wrapper
+- UH-200. The gate. This item's account
+  scopes to exactly the banks it names:
+  the probe script cs_probe32.sh at 514
+  bytes, its log cs_probe32.log at 286
+  bytes and its instant
+  cs_probe32_instant.txt at 21 bytes;
+  the base gate wrapper
   gate_base_run32.sh at 1,684 bytes, the
   base gate script gate_base_local32.sh
   at 1,009 bytes, and the head gate
@@ -12657,16 +12656,18 @@ in the round dossier.
   its log banked at 286 bytes and its
   instant banked at 21 bytes, both
   launches standing disclosed in this
-  item, in UH-203, in the body, and in
-  the gate report, and no third launch
-  standing; the hosted gate never ran,
-  and both gates run as the local
-  build-slot fallback in the VL-119
-  form. The base gate stands run whole
-  and green: its wrapper's first launch,
-  started 2026-12-26T17:01:56Z, acquired
-  the build slot at 17:29:06Z after a
-  wait of about twenty-seven minutes and
+  item, in UH-203 (the closure item
+  standing charged as the chain's second
+  commit), in the body, and in the gate
+  report, and no third launch standing;
+  the hosted gate never ran, and both
+  gates run as the local build-slot
+  fallback in the VL-119 form. The base
+  gate stands run whole and green: its
+  wrapper's first launch, started
+  2026-12-26T17:01:56Z, acquired the
+  build slot at 17:29:06Z after a wait
+  of about twenty-seven minutes and
   banked hold test PASS 1, then invoked
   the stale-named Round 31 gate script
   gate_base_local31.sh, the adaptation's
@@ -12702,14 +12703,14 @@ in the round dossier.
   standing in this item as amended
   there.
 
-- UH-201. - UH-201. The celling of the
-  Round 31 red team's thirteen battery32
-  shapes. The shapes stand in the red
-  team's attack (rt_attack32.py, in the
-  Round 31 reviews, rt/, built on
-  battery32's own machinery, its
-  constructions standing in its text)
-  and in its measured readings
+- UH-201. The celling of the Round 31
+  red team's thirteen battery32 shapes.
+  The shapes stand in the red team's
+  attack (rt_attack32.py, in the Round
+  31 reviews, rt/, built on battery32's
+  own machinery, its constructions
+  standing in its text) and in its
+  measured readings
   (rt_attack32_out.txt, the arms' bytes
   standing under failforms32_rt/ at 54
   banks), and they stand celled in
@@ -12827,22 +12828,22 @@ in the round dossier.
   completion, this item standing
   restated there with both builds' runs.
 
-- UH-202. - UH-202. The fresh surface:
-  battery33, the process-environment
-  surface, measured fresh this round at
-  ten cells plus its cross-check XX. The
-  surface stands proposed in this
-  round's progress.md before any probe
-  of the surface ran, with its cell
-  enumeration drafted from the surface's
-  own table, and its freshness stands
-  verified against the CONTRACT's
-  standing items by mechanical scan at
-  this hand: the strings locale, LC_ALL,
-  LANG, TZ, timezone, environment
-  variable, SIGPIPE, broken pipe, BOM,
-  umask, and creation mask each stand at
-  zero occurrences in the base CONTRACT;
+- UH-202. The fresh surface: battery33,
+  the process-environment surface,
+  measured fresh this round at ten cells
+  plus its cross-check XX. The surface
+  stands proposed in this round's
+  progress.md before any probe of the
+  surface ran, with its cell enumeration
+  drafted from the surface's own table,
+  and its freshness stands verified
+  against the CONTRACT's standing items
+  by mechanical scan at this hand: the
+  strings locale, LC_ALL, LANG, TZ,
+  timezone, environment variable,
+  SIGPIPE, broken pipe, BOM, umask, and
+  creation mask each stand at zero
+  occurrences in the base CONTRACT;
   environ stands at 21 occurrences,
   every one environmental-events prose
   or the gate environment's own prose;
