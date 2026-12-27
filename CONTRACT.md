@@ -15457,9 +15457,10 @@ in the round dossier.
   runs standing, the CodeQL check
   completed neutral, the CodeRabbit
   check completed with success, one
-  macos-latest run standing queued, the
-  Analyze (rust) check standing in
-  progress, and the rest completed with
+  macos-latest run standing queued, two
+  runs standing in progress (the Analyze
+  (rust) check and a second macos-latest
+  run), and the rest completed with
   success), the amendment 2 head's
   account (at g1 the shell re-rendered
   at 11,827 chars, the review comment
