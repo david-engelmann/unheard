@@ -16837,10 +16837,11 @@ in the round dossier.
   base build
   (logs/battery36-precheck.log,
   FAILURES: 0), and its runs at both
-  builds stand in UH-223. This item
-  covers the extension's authoring and
-  the celling in full; no reading stands
-  carried by name out of this item.
+  builds stand in UH-223's completion
+  restatement. This item covers the
+  extension's authoring and the celling
+  in full; no reading stands carried by
+  name out of this item.
 
 - UH-226. A surface Rounds 1 to 35 did
   not measure stands measured fresh:
@@ -16909,12 +16910,12 @@ in the round dossier.
   before any probe of it ran, its
   drafted cell enumeration settled on
   the probe's evidence into the
-  battery's ten cells. The exploratory
-  probe (probe37.py) stands at three
-  launches: its first died on a drafting
-  fault in its whole-path section (the
-  chain lengths computed against the
-  wrong fixture's path;
+  battery's eleven cells. The
+  exploratory probe (probe37.py) stands
+  at three launches: its first died on a
+  drafting fault in its whole-path
+  section (the chain lengths computed
+  against the wrong fixture's path;
   logs/probe37.log, 1,321 bytes), its
   second on the chain's construction
   crossing the limit itself (an absolute
@@ -16972,14 +16973,18 @@ in the round dossier.
   form; M5 the spelled absolutized path
   at 4,031 landing whole at 0600; M6 at
   4,086 landing whole, the largest
-  landing; M7 at 4,091 refusing with the
-  spelled path itself under the limit;
-  M8 at 4,112 refusing; M9 the rules
-  input at the boundary in its two limbs
-  (the 255-byte component read whole;
-  the 256-byte spelling in the split
-  form, the port's line and the oracle's
-  crash); M10 the tape at 255 read
+  landing; M7 at 4,087 refusing, the
+  first refusing length, the spelled
+  path itself under the limit and its
+  temp crossing at 4,090; M8 at 4,091
+  refusing in the same form, its temp
+  crossing at 4,100; M9 at 4,112
+  refusing; M10 the rules input at the
+  boundary in its two limbs (the
+  255-byte component read whole; the
+  256-byte spelling in the split form,
+  the port's line and the oracle's
+  crash); M11 the tape at 255 read
   whole; and MX the cross-check. Every
   boundary class this item's sentences
   state stands celled at its boundary in
@@ -16987,23 +16992,31 @@ in the round dossier.
   boundary at M2 and M3 (246 landing,
   247 refusing) and the whole-path
   boundary at M6 and M7 (4,086 landing,
-  4,091 refusing with the spelled path
-  under the limit), no class stated at a
-  boundary its cells do not cell. The
-  battery computes its spelled lengths
-  from each fixture's own absolutized
-  path at run time and builds,
-  snapshots, reads, and removes its deep
-  fixtures by relative descent, a
-  construction its first pre-check
-  launch proved necessary
+  4,087 refusing, the first refusing
+  length celled at the boundary itself),
+  no class stated at a boundary its
+  cells do not cell. The battery
+  computes its spelled lengths from each
+  fixture's own absolutized path at run
+  time and builds, snapshots, reads, and
+  removes its deep fixtures by relative
+  descent, a construction its first
+  pre-check launch proved necessary
   (logs/battery37-precheck.log: the
   launch died at M8 where the standing
   snapshot helper opened files through
   absolute paths over the limit); its
-  second pre-check launch stands green
-  whole
-  (logs/battery37-precheck_launch2.log,
-  FAILURES: 0, 23 readings passing, MX
-  over 18 recorded cells), and its runs
-  at both builds stand in UH-223.
+  pre-check stands green whole at the
+  base build at its third launch
+  (logs/battery37-precheck_launch3.log,
+  FAILURES: 0, 25 readings passing, MX
+  over 20 recorded cells), the battery
+  standing amended at the slice head's
+  review with a cell added at the first
+  refusing length (4,087 bytes) and its
+  earlier cells renumbered on it, its
+  first two pre-check launches standing
+  as the slice form's account in the
+  gate report, and its runs at both
+  builds stand in UH-223's completion
+  restatement.
