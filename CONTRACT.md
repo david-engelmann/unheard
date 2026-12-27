@@ -16616,8 +16616,9 @@ in the round dossier.
   stands in UH-227.
 
 - UH-223. The standing battery suite
-  stands run whole at the base build in
-  the standing form (run_batteries36.sh;
+  stands run whole at both builds in the
+  standing form. At the base build
+  (run_batteries36.sh;
   logs/exits-split36.txt, 2,929 bytes:
   twenty-nine units, every unit
   first-try SUCCESS, no FAILED line
@@ -16639,12 +16640,13 @@ in the round dossier.
   tree against the live main tree
   5147800a at 109 blobs with no
   mismatches, PAIRING OK. The standing
-  failures stand in the open, none
-  stated as a pass: battery21 stands at
-  FAILURES: 4 (logs/battery21.log), all
-  four the Z14 cell's sub-readings at
-  the 40-splice landing posture with
-  both arms refusing identically in the
+  failures stand in the open at the base
+  build, none stated as a pass:
+  battery21 stands at FAILURES: 4
+  (logs/battery21.log), all four the Z14
+  cell's sub-readings at the 40-splice
+  landing posture with both arms
+  refusing identically in the
   cannot-write line; battery11 stands at
   SOME FAILED (logs/battery11.log: X989
   and X990, the nested-splice write
@@ -16667,28 +16669,77 @@ in the round dossier.
   by hand with the user site-packages
   directory named on PYTHONPATH, the
   suite testing the oracle rather than
-  the port. The Quickstart's base half
-  stands run (run_quickstart36.sh;
+  the port, and stands run at the base
+  build alone, the gated binaries at the
+  two builds standing byte-identical.
+  The Quickstart's base half stands run
+  (run_quickstart36.sh;
   logs/quickstart36.log, 559 bytes):
   QS_EXIT=0, its capture at 1,687 bytes
   byte-identical to Round 35's banked
   capture; its head half stands failed
-  for want of the head tree at this
-  stage (QS_HEAD_EXIT 127), charged to
-  the completion. The battery36 extended
-  and battery37 pre-checks stand green
-  at the base build in their own items
-  (UH-225, UH-226). The launch
-  divergence (the port's subcommands
-  standing beyond the oracle's score
-  alone, with the version and help forms
-  standing as the differential's banked
-  failures record them) stands carried
-  by name to UH-139, measured and
-  unrepaired. This item covers the base
-  build in full; the head build's whole
-  account stands charged to this item's
-  completion restatement.
+  for want of the head tree at the base
+  stage (QS_HEAD_EXIT 127) and stands
+  run whole at the head stage below. At
+  the head build
+  (run_batteries36_head.sh;
+  logs/exits-split36-head.txt, 5,372
+  bytes: twenty-nine units, every unit
+  standing SUCCESS, battery29-head
+  standing with one FAILED try at its
+  first launch under the box's write
+  fault and SUCCESS at the completion
+  relaunch, its failed try's log
+  preserved at
+  logs/battery29-head_try1_failed.log,
+  and battery28-head standing with two
+  START and two SUCCESS lines from two
+  runners' overlap, its log standing
+  coherent at the base log's own size):
+  battery21-head stands at FAILURES: 4
+  (logs/battery21-head.log, 1,751
+  bytes), battery11-head at SOME FAILED,
+  battery23-ascopied-head at FAILURES:
+  30, battery10-head at ALL PASS, and
+  every other unit at FAILURES: 0, the
+  standing failures standing in the open
+  at the head build as at the base, none
+  stated as a pass. The differential
+  stands at DIFF_EXIT 1 at the head
+  build (15 cases, 134 steps, 18
+  failures;
+  logs/differential-head36.log, 8,786
+  bytes), the harness standing
+  unmodified at sha256 110042d6 before
+  the run and after it, and a restore
+  run stands banked
+  (logs/differential-restore36.log,
+  8,753 bytes, DIFF_EXIT 1) with the
+  base build standing restored at the
+  harness's path, its log's first line
+  carrying a sha256sum error for a stale
+  target path the script was handed, the
+  harness running against the restored
+  base binary. The Quickstart's head
+  half stands run whole
+  (logs/quickstart-head36.log, 288
+  bytes): QS_HEAD_EXIT=0, its capture at
+  1,687 bytes byte-identical to the base
+  capture and to Round 35's banked
+  capture. The battery36 extended and
+  battery37 pre-checks stand green at
+  the base build in their own items
+  (UH-225, UH-226), and battery36
+  extended and battery37 stand run in
+  the splits at both builds above. The
+  launch divergence (the port's
+  subcommands standing beyond the
+  oracle's score alone, with the version
+  and help forms standing as the
+  differential's banked failures record
+  them) stands carried by name to
+  UH-139, measured and unrepaired. This
+  item covers both builds in full.
 
 - UH-224. The gate stands resolved in
   the standing form. One probe of the
@@ -16744,20 +16795,33 @@ in the round dossier.
   0, FMT_EXIT 0, the gated base binary
   standing at sha256 23d668da,
   byte-identical to Round 35's gated
-  binaries. The gate banks this item
+  binaries. The head gate
+  (gate_head_local36.sh at 914 bytes)
+  stands run on the closure tree staged
+  at the head-tree path under its own
+  acquisition of the slot in the same
+  descriptor form, the lane's own
+  CARGO_TARGET_DIR at target-head, jobs
+  2: gate start 2026-12-27T17:18:56Z,
+  gate end 2026-12-27T17:25:42Z, green
+  whole (logs/gate-head36-local.log at
+  5,170 bytes) at 45 passed in the
+  standing split, TEST_EXIT 0,
+  CLIPPY_EXIT 0, FMT_EXIT 0, the gated
+  head binary standing at sha256
+  23d668da, byte-identical to the gated
+  base binary. The gate banks this item
   names stand complete as named:
   cs_probe36.sh, cs_probe36_instant.txt,
   cs_probe36.log, gate_base_run36.sh,
   gate_base_local36.sh,
-  flock_hold_test36.log, and
-  logs/gate-base36-local.log at the
+  gate_head_local36.sh,
+  flock_hold_test36.log,
+  logs/gate-base36-local.log, and
+  logs/gate-head36-local.log at the
   sizes stated, each verified on disk at
-  this hand. The head gate
-  (gate_head_local36.sh at 914 bytes, on
-  the closure tree, its full test lines
-  banked at logs/gate-head36-local.log)
-  stands charged to this item's
-  completion restatement.
+  this hand. This item covers both gates
+  in full.
 
 - UH-225. The Round 35 red team's
   sixteen fresh battery36 attack
@@ -17029,72 +17093,299 @@ in the round dossier.
   UH-221 discharged in it and the two
   one-line statements owed from Round 35
   discharged in it (UH-222), the
-  standing regression run whole at the
-  base build with the pairing
-  re-verified and the launch divergence
-  carried by name (UH-223), the gate
-  under the local build-slot fallback on
-  the banked billing refusal (UH-224),
-  the Round 35 red team's sixteen
-  battery36 attack readings celled in
-  battery36 extended (UH-225), and the
-  path-length surface measured fresh in
-  battery37 (UH-226) stand in this
-  round's items; the chain stands at
-  three commits at this head (the slice,
-  the amendment, and this closure), the
-  completion standing charged as the
-  fourth; the step 0 account, the
-  regression's and the gates' head
-  halves, the round's environmental
-  events each in its own clause (the
-  base gate wrapper's wait on the build
+  standing regression run whole at both
+  builds with the pairing re-verified
+  and the launch divergence carried by
+  name to UH-139, measured and
+  unrepaired (UH-223), the gate under
+  the local build-slot fallback on the
+  banked billing refusal (UH-224), the
+  Round 35 red team's sixteen battery36
+  attack readings celled in battery36
+  extended (UH-225), and the path-length
+  surface measured fresh in battery37
+  (UH-226) stand as this round's items,
+  and this item carries the step 0
+  accounts of the slice, amendment, and
+  closure heads, the round's
+  environmental events each in its own
+  clause, and the negatives in full. The
+  chain stands at four commits at this
+  head, each CONTRACT.md alone in
+  content and in mode, verified by
+  recursive tree reads with modes at
+  every push: the slice
+  b913d2ffc16178a681d3285bcd8ba2bd21dc85e3
+  at tree
+  cc20086fdd05ddb0c145c04b4379960daf843588,
+  the amendment
+  6001e9908702a930db9ce1765824d52d63507981
+  at tree
+  cfca1fc8fe292a0c36c9d18160ed763d90be1b5c,
+  the closure
+  58ec99620d1e5b9d1da992729eab92842c9747ee
+  at tree
+  bba0d444d5d232de6178bab162dd183b70da9e70,
+  and this completion, its tree standing
+  named in full in the body's Verified
+  and in the gate report. Step 0 at the
+  slice head: PR 75 stands opened at the
+  slice head (open_pr36.py; the branch
+  standing at the slice commit asserted
+  before the POST; the body read back
+  equal to body36_slice.md as composed,
+  27,309 chars), and the polls stand by
+  poll36.py with per-form banking
+  complete at every poll (the body read,
+  the PR object, every comment per form,
+  the review per form, the review
+  comments, and the check runs, with the
+  poll's own census output banked under
+  its per-poll filename
+  census36_TAG.txt): at s1 the body
+  stands at 27,309 chars as composed,
+  two comments stand (the Trunk note
+  8125090702 at its 403-char waiting
+  form and the shell 8125093553 at 5,665
+  chars in progress), no review and no
+  review comment stand, and 17 check
+  runs stand (five completed with
+  success, ten in progress, and two
+  macos-latest runs standing queued, as
+  the poll's bank holds them); at s2 the
+  body stands at 27,849 chars with
+  CodeRabbit's 540-char release-notes
+  summary appended (the composed body
+  standing as its prefix, verified at
+  this hand; the append banked verbatim
+  at summary_append75_s2.txt, 542
+  bytes), the shell stands at 5,665
+  chars, no review stands yet, two
+  review comments stand (5067326720 at
+  1,928 chars and 5067326724 at 1,918
+  chars), and 18 check runs stand
+  (thirteen completed with success, the
+  CodeQL check completed neutral, two in
+  progress, and two macos-latest runs
+  standing queued); at s3 the body
+  stands at 27,849 chars with the append
+  standing, the shell stands settled at
+  9,946 chars, one review stands
+  (6522466223, COMMENTED, 5,621 chars,
+  on the slice commit, its Run ID
+  cbd6fe68-1a06-4698-9145-0fe7731503f7
+  standing on its labeled
+  run-configuration line), the two
+  review comments stand, and 19 check
+  runs stand (18 completed with success
+  and one macos-latest run standing
+  queued). Step 0 at the amendment head:
+  the body stands patched to the
+  amendment body as composed (27,479
+  chars, read back equal, the slice
+  append standing cured by the patch),
+  and the polls stand: at a1 the note
+  stands at 403 chars, the shell stands
+  re-rendered at 9,525 chars, the slice
+  head's review stands alone, the two
+  review comments stand (5067326720 at
+  1,928 chars and 5067326724 at 1,949
+  chars with CodeRabbit's addressed
+  marker appended, the marker naming
+  commit 6001e99), and 17 check runs
+  stand (one completed with success, the
+  CodeRabbit check completed neutral,
+  two in progress, and thirteen standing
+  queued); at a2 the body stands at
+  27,479 chars, the shell stands settled
+  at 9,525 chars, and 18 check runs
+  stand (eight completed with success,
+  the CodeQL and CodeRabbit checks
+  completed neutral, and eight standing
+  queued). No CodeRabbit review stands
+  at the amendment head. Step 0 at the
+  closure head: the body stands patched
+  to the closure body as composed
+  (31,262 chars, read back equal), and
+  the polls stand: at c1 the note stands
+  at 403 chars, the shell stands at
+  9,529 chars, the slice head's review
+  stands alone, the two review comments
+  stand, and 18 check runs stand
+  (thirteen completed with success, the
+  CodeQL and CodeRabbit checks completed
+  neutral, one Analyze (rust) run in
+  progress, and two macos-latest runs
+  standing queued); at c2 the shell
+  stands at 9,529 chars and 18 check
+  runs stand (fifteen completed with
+  success, the CodeRabbit check
+  completed neutral, and two
+  macos-latest runs standing queued); at
+  c3 the body stands at 31,262 chars,
+  the shell stands settled at 9,529
+  chars, and 18 check runs stand
+  (fourteen completed with success, the
+  CodeQL and CodeRabbit checks completed
+  neutral, and two macos-latest runs
+  standing queued). No CodeRabbit review
+  stands at the closure head, the
+  CodeRabbit check standing completed
+  neutral at every closure poll. The
+  events stand each in its own clause:
+  the round's one codespace start probe
+  refused on the account billing
+  disallowance (HTTP 402) at its single
+  launch, no second launch standing, as
+  UH-224 states; the base gate wrapper
+  stood in its bounded wait on the build
   slot behind other lanes' work,
   launched at 2026-12-27T15:14:00Z and
-  acquiring at 2026-12-27T15:39:48Z, and
-  battery37's first pre-check launch
-  dying at its M8 cell on the standing
-  snapshot helper's absolute paths among
-  them), and the closure's full account
-  stand charged to the completion. This
-  item's account stands scoped to what
-  stands in it: the round's count at 36
-  of 100, its items' carriage, the
-  scan's result, and the charges to the
-  completion; it states no figure of the
-  slice head's, the amendment head's, or
-  this closure head's step 0, of the
-  regression's head half, or of the
-  gates' head half, and it does not
-  state the completion push, any
-  amendment push standing after this
-  head, the merge comment, or the
-  post-landing hand, each standing
-  charged to the completion in its own
-  clause, the post-landing hand named
-  here by name among them. The
-  placeholder and copy-bar scan
-  (scan36.py, a Python codepoint scan
-  proven on a planted control holding
-  both dashes and a placeholder scan
-  proven on a planted control holding a
-  brace token and a drafting token
-  before any text was scanned) stands
-  run over the items draft, the
-  amendment draft, the slice draft, this
-  closure form, the staged CONTRACT
-  texts at every head standing so far,
-  the bodies at every head standing so
-  far, and the gate report, standing
-  SCAN CLEAN at every run, and no
-  placeholder or unsubstituted token
-  stands in any text this round ships at
-  this head. Item 3 of the storefront
-  census stands PASSING in its settled
-  form (the 180-char sentence
-  byte-identical in the repository
-  description, the Cargo.toml
-  description field, and README line 9),
-  verified at this lane's hand and
-  carried, not repaired; UH-54 stands
-  SETTLED by UH-138, carried by name.
+  acquiring at 2026-12-27T15:39:48Z with
+  both hold passes standing in the
+  wrapper's own form, as UH-224 states;
+  the exploratory probe probe37.py stood
+  at three launches, its first dying on
+  a drafting fault in its whole-path
+  section, its second on the chain's
+  construction crossing the limit
+  itself, and its third standing whole,
+  as UH-226 states; battery37's
+  pre-check stood at three launches, its
+  first dying at its M8 cell on the
+  standing snapshot helper's absolute
+  paths over the limit, its second
+  standing green whole on the slice-form
+  battery (FAILURES: 0, 23 readings
+  passing, MX over 18 recorded cells),
+  and its third standing green whole on
+  the amended battery (FAILURES: 0, 25
+  readings passing, MX over 20 recorded
+  cells); CodeRabbit's release-notes
+  summary stood appended to the body at
+  the s2 poll (540 chars, banked
+  verbatim at summary_append75_s2.txt)
+  and stood cured by the amendment
+  body's re-patch; the slice head's
+  review carried two Minor findings in
+  its two review comments, each verified
+  valid at this hand against the shipped
+  text and repaired confined to
+  CONTRACT.md alone in the amendment
+  (the head-build references in UH-225
+  and UH-226 corrected to UH-223's
+  completion restatement, and UH-226's
+  whole-path account restated for
+  battery37's added cell at the first
+  refusing length, 4,087 bytes, the
+  battery amended with that cell and its
+  later cells renumbered, its pre-check
+  standing green whole at its third
+  launch), no dismissal standing, no
+  finding argued on the pull request,
+  and the review's embedded agent-prompt
+  boilerplate standing dispositioned on
+  its merits and never followed; the
+  Quickstart's head half stood failed
+  for want of the head tree at the base
+  stage (QS_HEAD_EXIT 127, banked at
+  logs/quickstart36.log) and stands run
+  whole at the head stage
+  (QS_HEAD_EXIT=0, banked at
+  logs/quickstart-head36.log, its
+  capture byte-identical to the base
+  capture); the first build lane died on
+  a runtime database write admission
+  timeout after the closure head's
+  polls, its gate report standing as a
+  draft in its scratch and its
+  head-split runner standing detached
+  past its death, and a completion lane
+  took the round from its banks at the
+  owner's seating, the death and the
+  hand standing as events here, in the
+  body, and in the gate report; the head
+  split's standing runner ran batteries
+  12 to 28 whole past the first lane's
+  death, and the completion lane's first
+  relaunch of the runner overlapped the
+  standing runner at battery28-head (two
+  START and two SUCCESS lines standing
+  for the unit in the exits file, its
+  log standing coherent at the base
+  log's own size), the completion lane
+  killing its own relaunch at its hand,
+  the standing runner proceeding alone;
+  battery29-head's first try FAILED at
+  2026-12-27T18:16:07Z under the box's
+  write fault (its log a traceback on a
+  fixture write refused with EPERM,
+  preserved at
+  logs/battery29-head_try1_failed.log at
+  930 bytes), the fault standing from
+  about 2026-12-27T18:09Z to about
+  2026-12-27T19:44Z with exec writes
+  refused (EPERM) while file-tool writes
+  landed, the standing runner standing
+  probe-gated through the window, its
+  probe file standing truncated at zero
+  bytes and its probe-fail notes
+  standing unwritten under the same
+  fault; the standing runner died in the
+  fault's clearing with no process
+  standing at the completion lane's
+  check, and the completion lane
+  relaunched the runner at
+  2026-12-27T19:52Z, the relaunch
+  skipping the banked units (33
+  ALREADY_BANKED lines standing in the
+  exits file across the two relaunches)
+  and completing the split whole
+  (SPLIT36-HEAD DONE at
+  2026-12-27T20:06:15Z); and the
+  differential's restore run stands
+  banked with its log's first line
+  carrying a sha256sum error for a stale
+  target path the script was handed, the
+  harness running against the restored
+  base binary at DIFF_EXIT 1, as UH-223
+  states. The placeholder and dash scan
+  (scan36.py, its planted controls
+  detecting both dashes and both token
+  classes before any text was scanned)
+  stands run over the items drafts at
+  every stage, the staged CONTRACT texts
+  at every head, the bodies at every
+  head (the slice body at 27,309 chars,
+  the amendment body at 27,479 chars,
+  the closure body at 31,262 chars, and
+  the final body), and the gate report
+  in its final form, standing SCAN CLEAN
+  at every run, its final run banked at
+  scan36_run_final.txt after the final
+  body and the gate report's final form
+  stand composed. The negatives stand in
+  full: the hosted gate never ran and no
+  codespace gate stands, both gates
+  standing as the local fallback alone;
+  battery21 stands at FAILURES: 4 at
+  both builds, battery11 at SOME FAILED
+  at both builds, battery23-ascopied at
+  FAILURES: 30 at both builds, and the
+  differential at DIFF_EXIT 1 at both
+  builds, none stated as a pass anywhere
+  in this round's texts; the launch
+  divergence stands carried by name to
+  UH-139 unrepaired; and no dismissal of
+  any review finding stands. This item
+  states the round as it stands at its
+  drafting; it does not state the
+  completion push beyond the chain
+  sentence above, the completion head's
+  own step 0 polls, any amendment push
+  standing after this head, the merge
+  comment's posting at this lane's gate,
+  or the post-landing hand, each
+  standing charged by name to Round 37's
+  read-back, and the CONTRACT records 36
+  of 100.
