@@ -13405,3 +13405,1031 @@ in the round dossier.
   post-landing hand standing outside it,
   each named here by name, their
   accounts standing in the gate report.
+
+## Round 33. The PR 67 read-back in the remedy's form with the three one-line statements owed from Round 32 discharged in it; the standing regression with the pairing re-verified; the gate under the local build-slot fallback on the banked billing refusal; the Round 32 red team's forty-four battery33 shapes celled in battery33 extended; the creation-mask surface measured fresh in battery34.
+
+- UH-204. Round 33 opens with the
+  read-back of PR 67, Round 32's pull
+  request, in the remedy's form: PR 67
+  stands closed and merged, its head the
+  amendment 3 commit
+  5ed660831fccb6d0ccb005b932a92f31629035d7,
+  its landing the squash commit
+  0233f135b2a24ace261f7dc2232bb26a4345873b
+  standing on main at the tree
+  2f1cfbd0be9093de0c51612be8a28ee85cd87a91,
+  the squash single-parent on 34eb7d6a
+  with its tree identical to the
+  amendment 3 head's tree; its chain
+  stands at six commits, the slice
+  499676b8c72efb8b9191be521a70ebdbcab89b3c
+  at tree
+  56be226847ecca6508c9e3a5de77c9802d47e533
+  carrying UH-198 to UH-202, the
+  amendment
+  73cb24ecdfa8ce2c855b1c405eb634e5f12f3827
+  at tree
+  d798d2a01522b5fea23e46733a06cac80717b5cd
+  repairing the slice head's two
+  CodeRabbit findings, the amendment 2
+  552d2924d0238bff6197b1edfa616678f4eb275c
+  at tree
+  968f6581fb6e98f2be7b49bbd0513b9ca11969be
+  correcting UH-200's ordinal, the
+  closure
+  c44136c339ecffef67e1fdd662a0192e7d8b40c3
+  at tree
+  0d78a2430ec3a252161a68c5cbaad2a75fac3a3c
+  carrying UH-203 in closure form, the
+  completion
+  321a665276807937d01f8f7905c8e02497ad39de
+  at tree
+  0f66b6dbdee22d28f453b024d85857182852bd98
+  carrying UH-203 in full with UH-199,
+  UH-201, and UH-202 restated and UH-200
+  amended, and the amendment 3
+  5ed660831fccb6d0ccb005b932a92f31629035d7
+  at tree
+  2f1cfbd0be9093de0c51612be8a28ee85cd87a91
+  repairing the completion head review's
+  finding, every commit CONTRACT.md
+  alone in content and in mode, verified
+  by recursive tree reads at the
+  reviews' hands; its final body stands
+  at 50,889 chars, read back equal at
+  the post-landing polls, and at 58,817
+  chars with the owner completion record
+  appended, the record's text standing
+  at 7,897 chars with its separator, the
+  owner's landing comment 8104618768
+  standing at 936 chars as substituted,
+  verified live at this hand; its
+  comments stand at four: the Trunk note
+  8100822647 standing at its 227-char
+  merged form at the landed11 to
+  landed13 hands, the shell 8100825085
+  standing at 8,835 chars in its
+  post-landing form, the merge comment
+  8102668749 standing at 12 chars, and
+  the owner's landing comment
+  8104618768; its step 0 account stands
+  complete at every poll of the round
+  (slice s1 to s3, amendment 2 a1 and
+  a2, closure c1 to c3, completion f1
+  and f2, amendment 3 a3 and a4,
+  post-landing landed1 to landed13), the
+  census output banked at every poll
+  under per-poll filenames in the lane's
+  scratch and every comment banked whole
+  under a per-form filename carrying its
+  poll tag at every hand, the slice
+  head's 478-char summary append
+  standing between s1 and s2, banked
+  verbatim at summary_append67_s2.txt,
+  the body standing at 26,123 chars at
+  s1 and at 26,601 chars at s2 and s3,
+  the append cured by the amendment's
+  re-patch, the body at 28,995 chars at
+  the amendment 2 head (the phantom body
+  at 28,307 chars standing between the
+  first patch and the re-patch at that
+  head, its event standing in the
+  round's texts), at 31,655 chars at the
+  closure head, at 47,781 chars at the
+  completion head, and at 50,889 chars
+  at the amendment 3 head and at every
+  post-landing poll, the shell standing
+  in progress at 5,665 chars at s1 and
+  s2, settled at 9,383 chars at s3 under
+  Run ID
+  6c6245ed-d28f-4f2f-a743-55e6d8c91ac7,
+  settled at 8,966 chars at the
+  amendment 2 head, at 11,668 chars at
+  c1 and re-rendered at 8,970 chars at
+  c2 and c3, the change standing between
+  those polls, re-rendered at 9,279
+  chars at the completion head, at
+  11,981 chars at a3 and re-rendered at
+  9,283 chars at a4, the change standing
+  between those polls, and standing at
+  9,283 chars at landed1 and at its
+  8,835-char post-landing form at
+  landed11 to landed13, the note
+  standing at its 403-char waiting form
+  at the heads, at its 238-char
+  submitted-to-merge form at landed1 to
+  landed6, at its 137-char
+  waiting-to-start-tests form at landed7
+  and landed8, at its 206-char
+  running-tests form at landed9 and
+  landed10, and at its 227-char merged
+  form at landed11 to landed13, its
+  check runs standing at 17 at s1, at 18
+  at s2 and s3 with the CodeQL check
+  standing completed neutral at s2 and
+  completed success at s3, at 18 at the
+  amendment 2, closure, completion, and
+  amendment 3 heads with their standings
+  stated as each poll's bank holds them
+  (the CodeQL check standing completed
+  neutral at c1 and completed success at
+  c2, the CodeRabbit check completed
+  neutral at the closure and amendment 3
+  heads and completed success at the
+  completion head, the two macos-latest
+  runs standing queued at the heads), at
+  18 at landed1 to landed6, and at 20 at
+  landed7 to landed13, the twentieth
+  standing as the gate run completed
+  skipped and the nineteenth the queue's
+  own Trunk Merge Queue (main) run,
+  standing queued at landed7, in
+  progress at landed9, and completed
+  success at landed11, one macos-latest
+  run standing completed cancelled in
+  the queue's window and one standing
+  queued; its two reviews stand as
+  review 6516511920, COMMENTED, at 7,532
+  chars on the slice head, and review
+  6516881003, COMMENTED, at 5,872 chars
+  on the completion head under Run ID
+  232cc6af-3943-4676-941d-156e59639ea3
+  standing on its labeled
+  run-configuration line, with no review
+  comments at any poll, the two reviews
+  carrying three findings in all, each
+  verified valid and repaired confined
+  to CONTRACT.md alone (the slice head's
+  two in the amendment, the completion
+  head's one Minor in the amendment 3),
+  no dismissal standing and no finding
+  argued on the pull request, the
+  reviews' embedded agent-prompt
+  boilerplate dispositioned on its
+  merits and never followed; two lanes
+  worked the round, the build lane dying
+  on a runtime database error late in
+  the round after its completion push's
+  ref refusal and the final texts'
+  drafting, and the completion lane
+  standing as the second hand, verifying
+  the standing state at its own hand and
+  finishing the round from it,
+  completing the completion push's
+  refused ref update by PATCH with no
+  files re-pushed; its poll-side events
+  stand as follows: the landed9 poll's
+  first launch died on a
+  credential-surrogate timeout with no
+  bank standing and the poll stands
+  re-run whole; the runtime's service
+  restart at about 2026-12-26T19:38Z
+  killed the head chain's first launch
+  about thirty seconds in and the c2
+  poll's first launch with no bank
+  standing, both standing re-run whole;
+  and the amendment 2 push's first
+  reported result named a commit and a
+  tree the remote does not hold, the
+  push standing executed once more with
+  its true result read back from the
+  remote and the body re-patched whole
+  with the true identifiers; the gate's
+  resolution stands in one line: the
+  codespace start probe refused at both
+  of its launches on the account billing
+  disallowance (HTTP 402), the first
+  launch's log bank zeroed by this box's
+  write fault and the probe re-run whole
+  once on the poll-re-run precedent, its
+  second launch refusing at exit 1 with
+  its log banked at 286 bytes and its
+  instant at 21 bytes, no third launch
+  standing, and both gates ran whole as
+  the local build-slot fallback in the
+  VL-119 form, green whole at 45 passed
+  in the standing split at both builds
+  with the full test lines banked, the
+  gated binaries byte-identical at
+  sha256 23d668da, the base gate under
+  its corrected wrapper after its first
+  launch's stale-name fault (its slot
+  wait of about twenty-seven minutes,
+  its hold test bank standing at PASS 1
+  alone, no gate running under that
+  launch), the corrected launch
+  acquiring the slot with no wait
+  standing and banking PASS 1 and PASS
+  2, the head gate run whole on the head
+  chain's re-run after the restart
+  killed its first launch, and neither
+  gate standing run slotless, its
+  charged banks standing verified on
+  disk at this hand (the probe log at
+  286 bytes, its instant bank at 21
+  bytes, the base gate log at 5,170
+  bytes, and the head gate log at 4,916
+  bytes, the hold test banks standing at
+  256 bytes for the corrected launch and
+  159 bytes for the first launch beside
+  them); its three reviews stand as
+  follows: the spec fidelity review
+  stands APPROVE WITHHELD with three
+  Minors; the standards review stands
+  APPROVE WITHHELD with two Minors; the
+  red team review stands APPROVE
+  WITHHELD with one Minor, its attack
+  standing clean; and the three one-line
+  statements owed from Round 32 stand
+  discharged here in the read-back's
+  form: the shell stood at its
+  8,835-char post-landing form already
+  at the landed11 poll, having changed
+  form between the landed10 and landed11
+  polls, not at landed12 as the Round 32
+  gate report's post-landing account
+  states; Round 32's completion push
+  events (push32_completion.py's ref
+  PATCH refused at 422 with its tree and
+  commit standing created,
+  verified32_final.txt's drafted claim
+  of the push at exit 0 standing
+  corrected in the final bodies'
+  Verified texts, and the completion
+  lane's verification of the orphaned
+  commit and its PATCH completing the
+  ref update with no files re-pushed)
+  and the round's two lanes' hands (the
+  build lane's death on the runtime
+  database error, the completion lane
+  standing as the second hand) stand in
+  the Round 32 gate report and in PR
+  67's Known deviations, each in its own
+  clause, but in no clause of UH-203,
+  whose opening claim carries the
+  round's environmental events each in
+  its own clause unscoped; and UH-203's
+  placeholder-scan claim stands wider
+  than its banks, the claim enumerating
+  the closure form, the completion's
+  draft and staged CONTRACT, the bodies
+  at every head, and the staged
+  CONTRACTs at every head where the six
+  banked runs cover only the slice items
+  draft, the slice body, the completion
+  body, the amendment 3 draft and staged
+  CONTRACT, the final body, and the gate
+  report, the spec axis's own
+  control-proven re-run over every
+  unbanked named text standing SCAN
+  CLEAN with no token standing anywhere.
+  Item 3 of the storefront census stands
+  PASSING in its settled form, the
+  180-char sentence standing
+  byte-identical in the repository
+  description, the Cargo.toml
+  description, and README line 9,
+  verified at this hand and carried, not
+  repaired, and UH-54 stands SETTLED by
+  UH-138, carried by name.
+
+- UH-205. The standing regression, run
+  whole at the base build (logs/ under
+  the split runner, run_batteries33.sh;
+  logs/exits-split33.txt), each unit's
+  exit banked under its own log, every
+  figure verified at this hand against
+  its log: the pairing stands
+  re-verified at this hand
+  (verify_pairing33.py;
+  logs/pairing33.log) with the lane's
+  oracle copy matching the GitHub API
+  tree of the Python final commit
+  03658d9 at 22 blobs with no mismatches
+  and the base tree matching the live
+  main tree 2f1cfbd0 at 109 blobs with
+  no mismatches, PAIRING OK; battery10
+  stands ALL PASS (logs/battery10.log),
+  its realistic cell at 235 rules, 24
+  tapes, 5,276 events, 42,941
+  observations, document 8,181,065
+  bytes; battery11 stands at 17 PASS
+  with X989, X990, and W2 failing in
+  their standing forms, its trailer SOME
+  FAILED (logs/battery11.log); batteries
+  12 to 20 stand at FAILURES: 0
+  (logs/battery12.log to
+  logs/battery20.log); battery21 stands
+  at FAILURES: 4 (logs/battery21.log),
+  all four at Z14, both arms refusing
+  identically, stated in the open and
+  never as a pass, its YX control
+  standing over 38 landed documents;
+  battery22 stands at 33 of 33 WX cells
+  (logs/battery22.log), battery23 at 43
+  of 43 AX cells (logs/battery23.log),
+  and battery23-ascopied at FAILURES: 30
+  (logs/battery23-ascopied.log);
+  batteries 24 to 29 stand at FAILURES:
+  0 (logs/battery24.log to
+  logs/battery29.log), battery24 at 77
+  of 77 CX cells, battery25 at 28 of 28
+  FX cells, battery26 at 32 of 32 GX
+  cells, battery27 at 29 of 29 HX cells,
+  and battery28 at 26 of 26 JX cells;
+  battery30 stands at 38 cells + NX,
+  FAILURES: 0 (logs/battery30.log);
+  battery31 extended stands at 38 cells
+  + TX, FAILURES: 0
+  (logs/battery31.log); battery32
+  extended stands at 23 cells + VX,
+  FAILURES: 0 (logs/battery32.log);
+  battery33 extended stands at 24 cells
+  + XX, FAILURES: 0
+  (logs/battery33.log), the extension
+  standing as UH-207 records; battery34
+  stands at 10 cells + ZX, FAILURES: 0
+  (logs/battery34.log), the fresh
+  surface standing as UH-208 records;
+  the differential against the base
+  binary (run_differential33.sh;
+  logs/differential-base33.log) stands
+  at 15 cases, 134 steps, 18 failures,
+  DIFF_EXIT 1, the harness standing
+  unmodified at sha256 110042d6, its
+  first launch dying at the tool layer's
+  timeout with its log standing partial
+  at 8,466 bytes
+  (logs/differential-base33_attempt1.log),
+  the run standing re-run whole detached
+  and completing at the figures stated;
+  the oracle suite stands at 28 passed
+  (logs/oracle-suite.log), run at this
+  hand with the user site-packages
+  directory named on PYTHONPATH,
+  standing as Rounds 19 and 20's pattern
+  records; and the Quickstart captures
+  stand at 1,687 bytes at both builds,
+  byte-identical to each other and to
+  Round 32's banked capture
+  (run_quickstart33.sh;
+  logs/quickstart33.log;
+  run_quickstart33_head.sh;
+  logs/quickstart33-head.log), the base
+  run's head half standing failed for
+  want of the head tree at that stage
+  (QS_HEAD_EXIT 127) and the head half
+  standing run whole at the completion.
+  The launch divergence stands carried
+  by name to UH-139 unrepaired
+  (battery23 in its Round 22 form
+  failing its fifteen text cells on the
+  launch argument texts alone,
+  battery11's W2 on the help bytes, the
+  differential's 18 failures in the help
+  and parse errors section), never
+  stated as resolved. The head build's
+  runs stand as follows, each figure
+  verified at this hand against its log
+  bank (logs/ under the head split
+  runner, run_batteries33_head.sh;
+  logs/exits-split33-head.txt,
+  SPLIT33-HEAD DONE, every unit
+  succeeding on its first try):
+  battery10-head stands ALL PASS;
+  battery11-head stands at 17 PASS with
+  X989, X990, and W2 failing in their
+  standing forms, its trailer SOME
+  FAILED; batteries 12-head to 20-head
+  stand at FAILURES: 0; battery21-head
+  stands at FAILURES: 4, all four at
+  Z14; battery22-head stands at 33 of 33
+  WX cells; battery23-head stands at 43
+  of 43 AX cells;
+  battery23-ascopied-head stands at
+  FAILURES: 30; batteries 24-head to
+  29-head stand at FAILURES: 0;
+  battery30-head stands at 38 cells +
+  NX, FAILURES: 0; battery31-head
+  extended stands at 38 cells + TX,
+  FAILURES: 0; battery32-head extended
+  stands at 23 cells + VX, FAILURES: 0;
+  battery33-head extended stands at 24
+  cells + XX, FAILURES: 0;
+  battery34-head stands at 10 cells +
+  ZX, FAILURES: 0; and the head
+  differential (run_differential33.sh;
+  logs/differential-head33.log) stands
+  at 15 cases, 134 steps, 18 failures,
+  DIFF_EXIT 1, the harness standing
+  unmodified at sha256 110042d6 before
+  and after.
+
+- UH-206. The gate. This item's account
+  scopes to exactly the banks it names:
+  the probe script cs_probe33.sh at 514
+  bytes, its log cs_probe33.log at 286
+  bytes and its instant
+  cs_probe33_instant.txt at 21 bytes;
+  the base gate wrapper
+  gate_base_run33.sh at 1,684 bytes, the
+  base gate script gate_base_local33.sh
+  at 1,009 bytes, and the head gate
+  script gate_head_local33.sh at 914
+  bytes; the base gate's hold test bank
+  flock_hold_test33.log at 256 bytes;
+  the base gate log
+  logs/gate-base33-local.log at 5,222
+  bytes, and the head gate log
+  logs/gate-head33-local.log at 5,170
+  bytes. The codespace start probe of
+  unheard-build stands refused on the
+  account billing disallowance (HTTP
+  402): its single launch, at
+  2026-12-26T22:25:32Z, refused at exit
+  1 with its log banked at 286 bytes and
+  its instant banked at 21 bytes, no
+  second launch standing, the refusal
+  standing disclosed in this item, in
+  UH-209 (the round's closure item,
+  standing charged to a later commit of
+  this chain), in the body, and in the
+  gate report. The hosted gate never
+  ran, and both gates run as the local
+  build-slot fallback in the VL-119
+  form. The base gate stands run whole
+  and green: its wrapper
+  (gate_base_run33.sh) takes the build
+  slot once in the gate scripts' own
+  form, its internal call standing
+  verified at this hand before the
+  launch (the wrapper naming
+  gate_base_local33.sh in its call and
+  the 33 forms in its hold bank; Round
+  32's stale-name fault standing as the
+  named caution, not repeated), its
+  single acquisition at
+  2026-12-26T22:26:29Z with no wait
+  standing, banked hold test PASS 1 and
+  PASS 2 in their standing forms, and
+  ran the base gate under its hold at
+  jobs 2, green whole at 45 passed in
+  the standing split (4 library unit, 0
+  binary unit, 7 ergonomics, 2 mcp, 26
+  scoring, 5 shapes, 1 doc test) with
+  TEST_EXIT 0, CLIPPY_EXIT 0, and
+  FMT_EXIT 0, the full test lines banked
+  in the base gate log, the gated base
+  binary standing at sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5
+  at 1,986,912 bytes, byte-identical to
+  the gated binary of every round since
+  Round 28. The head gate stands run
+  whole and green on the closure tree
+  under its own flock lines
+  (gate_head_local33.sh): 45 passed in
+  the standing split (4 library unit, 0
+  binary unit, 7 ergonomics, 2 mcp, 26
+  scoring, 5 shapes, 1 doc test) with
+  TEST_EXIT 0, CLIPPY_EXIT 0, and
+  FMT_EXIT 0, the full test lines banked
+  in the head gate log, the gated head
+  binary standing at sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
+  byte-identical to the gated base
+  binary; its first launch died on the
+  runtime's service restart with no log
+  standing and the gate stands re-run
+  whole, neither gate standing run
+  slotless in this round.
+
+- UH-207. The celling of the Round 32
+  red team's forty-four battery33
+  shapes. The shapes stand in the red
+  team's attack (rt_attack33.py, in the
+  Round 32 reviews, rt/, built on
+  battery33's own machinery, its
+  constructions standing in its text)
+  and in its measured readings
+  (rt_attack33_out.txt: 44 readings, 39
+  agreeing with UH-202's invariance law,
+  5 open probes matching the law's
+  nearest clause, and none differing;
+  the arms' bytes standing under
+  failforms33_rt/), and they stand
+  celled in battery33 extended, authored
+  by gen_ext33.py from
+  battery33_standing_form.py preserved
+  byte-identical first, the standing
+  cells X1 to X10 and the XX cross-check
+  standing byte-identical in the
+  extension, the extension's cells Y1 to
+  Y14 standing in the attack's own order
+  at the attack's measured readings: Y1
+  both arms, LC_CTYPE alone at C on the
+  score document and the help, each
+  byte-identical to baseline; Y2 both
+  arms, LC_ALL at POSIX on the score
+  document and the help, byte-identical
+  to baseline; Y3 both arms, LANG at C
+  with LC_ALL standing unset on the
+  score document, byte-identical to
+  baseline; Y4 both arms, TZ naming no
+  zone (Foo/Bar) on the score document,
+  byte-identical to baseline; Y5 both
+  arms, TZ at a forty-five-minute zone
+  (Asia/Kathmandu) on the score
+  document, byte-identical to baseline;
+  Y6 both arms, HOME naming a directory
+  that does not stand, on the score
+  document and on the port's mcp-config
+  render, byte-identical to baseline; Y7
+  HOME naming a regular file standing in
+  the fixture, on the score document on
+  both arms and on the port's mcp-config
+  render, byte-identical to baseline,
+  the render's reading standing as the
+  attack's open probe measured it,
+  matching the invariance law's nearest
+  clause; Y8 the emptied environment on
+  the parse error on both arms and on
+  the port's mcp-config and inspect
+  renders, byte-identical to baseline;
+  Y9 LC_ALL at C on the port's
+  mcp-config and inspect renders and on
+  the version line on both arms,
+  byte-identical to baseline; Y10 the
+  non-ASCII fixture under LC_ALL at
+  C.UTF-8 and under the emptied
+  environment, the score document on
+  both arms byte-identical to the arm's
+  non-ASCII baseline whole; Y11
+  environment values carrying non-UTF-8
+  bytes (an unrelated variable, and LANG
+  with LC_ALL unset) on the score
+  document on both arms, byte-identical
+  to baseline, the readings standing as
+  the attack's open probes measured
+  them, matching the invariance law's
+  nearest clause; Y12 PWD standing
+  dropped alone on the score document on
+  both arms, byte-identical to baseline;
+  Y13 TERM at dumb and at xterm-256color
+  on the help on both arms at both
+  settings, byte-identical to baseline;
+  and Y14 TMPDIR naming a directory that
+  does not stand on the score document
+  on both arms, byte-identical to
+  baseline. The environment surface's
+  boundary classes stand celled at their
+  boundaries in the extension's own
+  cells: the locale-category boundary in
+  Y1 and Y3 (one category varied alone,
+  and the fallback variable varied with
+  the master standing unset), the
+  locale-name boundary in Y2 and in the
+  standing X5 (names a locale answers to
+  and names none answers to), the
+  zone-name boundary in Y4 and Y5 (a
+  name no zone answers to, and a zone
+  off the whole hour), the HOME-standing
+  boundary in Y6 and Y7 (a directory
+  that does not stand, and a regular
+  file standing in its place), the
+  value-bytes boundary in Y11 (values no
+  encoding carries), the
+  plumbing-variable boundary in Y12 and
+  Y14 (the shell's own standing dropped,
+  and the temp directory named at a path
+  that does not stand), the terminal
+  boundary in Y13, the emptied boundary
+  on the renders and the error in Y8,
+  the render-coverage boundary in Y9,
+  and the fixture-bytes boundary under
+  further settings in Y10, no class
+  stated in this item standing uncelled
+  or carried as a split. The extension's
+  pre-check at the base build stands at
+  FAILURES: 0
+  (logs/battery33-precheck.log, its
+  trailer reading battery33: 24 cells +
+  XX), run against this round's gated
+  base binary at sha256 23d668da,
+  byte-identical to the gated binary of
+  every round since Round 28; and the
+  extension stands run gated at both
+  builds in the standing splits at
+  FAILURES: 0 (logs/battery33.log at the
+  base build and logs/battery33-head.log
+  at the head build).
+
+- UH-208. The fresh surface: battery34,
+  the creation-mask surface, measured
+  fresh this round at ten cells plus its
+  cross-check ZX. The surface stands
+  proposed in this round's progress.md
+  before any probe of the surface ran,
+  with its cell enumeration drafted from
+  the surface's own table, and its
+  freshness stands verified against the
+  CONTRACT's standing items by
+  mechanical scan at this hand
+  (census_fresh34.txt): the strings
+  umask and creation mask each stand at
+  exactly one occurrence in the base
+  CONTRACT, both in UH-202's own
+  freshness census sentence (which
+  verified them at zero in the Round 31
+  base); permission, chmod, 0666, 0777,
+  and mode bits each stand at zero
+  occurrences; and the census names
+  every standing item that measured any
+  limb of the surface's ground: UH-31
+  and UH-36, the write seam and the temp
+  placement law (the write's temp
+  created under the lexically
+  absolutized parent of the constructed
+  path); UH-83, the named-output
+  battery's N16 cell (file mode with an
+  output path outside the tapes
+  directory, agreeing byte for byte with
+  stdout mode: a delivery-mode reading,
+  not a permission-bits reading); and
+  UH-201, battery32, the write-time
+  output failures (the RLIMIT_FSIZE
+  refusal and the /dev/full
+  construction); no standing item varied
+  the creation mask before this round,
+  and no standing item read the
+  permission bits of a file either arm
+  created, every prior battery running
+  both arms under the harness's
+  inherited creation mask alone. The
+  surface stands settled on the
+  exploratory probe's evidence
+  (probe34.py and probe34_out.txt, the
+  arms' bytes standing under
+  failforms34_probe/): each arm creates
+  its named output at a requested mode
+  of 0600 with the standing creation
+  mask applied over it, the fixtures
+  standing in plain directories carrying
+  no inherited default access control
+  list, the surface standing unmeasured
+  under a directory carrying one, so the
+  created file stands at 0600 under
+  every mask that does not clear the
+  owner's read and write bits and at 000
+  under mask 777, the document
+  byte-whole at the unchanged exit in
+  every construction; a pre-existing
+  output file stands replaced wholesale
+  at the creation form whatever its
+  standing mode; and stdout delivery and
+  the help and version forms create no
+  file under mask 077, their bytes
+  whole; and battery34 cells the settled
+  law: Z1 the baseline, umask 022, the
+  score document written to a named
+  output file on both arms at exit 0
+  with the document whole and the
+  created file at 0600; Z2 umask 077,
+  the created file at 0600; Z3 umask
+  002, at 0600; Z4 umask 027, at 0600;
+  Z5 umask 000, at 0600; Z6 umask 777,
+  the created file at 000 with the
+  document whole at exit 0; Z7
+  pre-existing output files written
+  over, one standing at 644 under umask
+  077 and one standing at 444 under
+  umask 022, each replaced at 0600 with
+  the document whole on both arms; Z8 a
+  pre-existing output file standing at
+  600 under umask 022, replaced at 0600
+  with the document whole; Z9 stdout
+  delivery under umask 077, no file
+  created, the fixture's entries
+  unchanged, the document whole on
+  stdout; Z10 the help and version forms
+  under umask 077, no file created, each
+  form standing at its arm's baseline
+  whole (the port's version line whole;
+  the oracle's version standing at its
+  standing refusal form); and ZX the
+  cross-check, every cell's document
+  standing byte-identical to the arm's
+  baseline whole, every exit unchanged,
+  the created files' bits standing as
+  each cell states them, and no temp
+  entries standing in any fixture
+  directory after any run. battery34
+  stands run at its pre-check at
+  FAILURES: 0
+  (logs/battery34-precheck.log) and
+  gated at both builds in the standing
+  splits at FAILURES: 0
+  (logs/battery34.log at the base build
+  and logs/battery34-head.log at the
+  head build).
+
+- UH-209. Round 33 closes at 33 of 100:
+  the read-back of PR 67 in the remedy's
+  form with the three one-line
+  statements owed from Round 32
+  discharged in it (UH-204), the
+  standing regression run whole at both
+  builds with the pairing re-verified
+  and the launch divergence carried by
+  name to UH-139, measured and
+  unrepaired (UH-205), the gate under
+  the local build-slot fallback on the
+  banked billing refusal (UH-206), the
+  Round 32 red team's forty-four
+  battery33 shapes celled in battery33
+  extended (UH-207), and the
+  creation-mask surface measured fresh
+  in battery34 (UH-208) stand as this
+  round's items, and this item carries
+  the step 0 accounts of the slice,
+  amendment, and closure heads, the
+  round's environmental events each in
+  its own clause, and the negatives in
+  full. The chain stands at four commits
+  at this head, each CONTRACT.md alone
+  in content and in mode, verified by
+  recursive tree reads with modes at
+  every push: the slice
+  e132dff6ccd5450351c34558301d32fbaf2c2147
+  at tree
+  603cfe1abd50f13ac27d5d1fd6cd3b2f881aa3f0,
+  the amendment
+  2960f70e25c0a9a05f056a248e06108de4903695
+  at tree
+  4730cbc8eb995a742b80fb9ad552f41ed57058a9,
+  the closure
+  82545d484ad6c430328dfd5057a8b4d4d0f04477
+  at tree
+  dc6e84cb8db640851cd2d898cf53659ce92dd21e,
+  and this completion, its tree standing
+  named in full in the body's Verified
+  and in the gate report. Step 0 at the
+  slice head: PR 69 stands opened at the
+  slice head (open_pr33.py; the branch
+  standing at the slice commit asserted
+  before the POST; the body read back
+  equal to body33_slice.md as composed,
+  28,261 chars; the pull request's title
+  standing at Round 32's form at the
+  opening and corrected by PATCH before
+  the first poll, as the events below
+  record), and the polls stand by
+  poll33.py with per-form banking
+  complete at every poll (the body read,
+  the PR object, every comment per form,
+  the review per form, the review
+  comments, and the check runs, with the
+  poll's own census output banked under
+  its per-poll filename
+  census33_TAG.txt): at s1 the body
+  stands at 28,261 chars as composed,
+  two comments stand (the Trunk note
+  8106150158 at its 403-char waiting
+  form and the shell 8106153610 at its
+  5,665-char in-progress form), no
+  review and no review comment stand,
+  and 18 check runs stand (the CodeQL
+  and CodeRabbit checks and the four
+  Analyze checks standing in progress,
+  the two macos-latest runs standing
+  queued, and the rest completed with
+  success, as the poll's bank holds
+  them); at s2 the body stands at 28,713
+  chars with CodeRabbit's 452-char
+  release-notes summary appended (the
+  composed body standing as its prefix,
+  verified at this hand; the append
+  banked verbatim at
+  summary_append69_s2.txt), the shell
+  stands at 5,665 chars in progress, no
+  review stands yet, and 18 check runs
+  stand (the CodeQL check standing
+  completed success, the CodeRabbit
+  check standing in progress, and the
+  rest as the poll's bank holds them);
+  at s3 the body stands at 28,713 chars
+  with the append standing, the shell
+  stands settled at 9,186 chars, one
+  review stands (6517900260,
+  coderabbitai[bot], COMMENTED, 6,311
+  chars, its Run ID
+  b03f1318-d8b7-43eb-87bf-0a14a0f67101
+  standing on its labeled
+  run-configuration line) with no review
+  comments, and 18 check runs stand (the
+  CodeQL and CodeRabbit checks completed
+  with success, the two macos-latest
+  runs standing queued, and the rest
+  completed with success). The append
+  stands cured by the amendment head's
+  whole body re-patch. Step 0 at the
+  amendment head: the polls stand at a1
+  and a2 with per-form banking complete
+  at both; the body stands at 29,012
+  chars at both polls (the amendment
+  body, patched whole and read back
+  equal), no summary append standing at
+  this head (body reads banked at both
+  polls, equal); the note stands at its
+  403-char waiting form; the shell
+  stands re-rendered at 11,501 chars at
+  a1 and settled at 8,765 chars at a2;
+  no new review and no review comments
+  stand; and check runs stand at 18 at
+  a1 (the CodeQL check completed with
+  success, the CodeRabbit check
+  completed neutral, one macos-latest
+  run standing in progress and one
+  standing queued, and the rest
+  completed with success) and at 20 at
+  a2 (the CodeQL check completed with
+  success, the CodeRabbit check
+  completed neutral, both macos-latest
+  runs completed with success, and the
+  rest completed with success, as the
+  poll's bank holds them). Step 0 at the
+  closure head: the polls stand at c1,
+  c2, and c3 with per-form banking
+  complete at every poll: at c1 the body
+  stands at 30,925 chars as re-patched
+  (patch_body33.py, read back equal),
+  the note stands at 403 chars, the
+  shell stands at 8,769 chars, one
+  review stands (the slice head's), no
+  review comments stand, and 18 check
+  runs stand (the CodeQL check completed
+  with success, the CodeRabbit check
+  completed neutral, the two
+  macos-latest runs standing queued, and
+  the rest completed with success); the
+  c1 poll's first launch died on the
+  runtime's service restart after
+  banking a zero-byte PR object bank
+  (pr33_c1.json standing at zero bytes
+  at that hand, the body PATCH standing
+  applied at 30,925 chars read live),
+  the poll standing re-run whole, as the
+  events below record; at c2 the body
+  stands at 30,925 chars with no append
+  standing, the shell stands at 8,769
+  chars, and 19 check runs stand (the
+  CodeQL check completed with success,
+  the CodeRabbit check completed
+  neutral, one macos-latest run standing
+  queued, and the rest completed with
+  success); the c2 poll's first launch
+  died on a credential-surrogate error
+  at its initial rate read with no bank
+  standing and the poll stands re-run
+  whole, as the events below record; at
+  c3 the body stands at 30,925 chars,
+  the shell stands at 8,769 chars, and
+  19 check runs stand (eighteen
+  completed, seventeen with success and
+  the CodeRabbit check completed
+  neutral, and one macos-latest run
+  standing queued). No summary append
+  stands at the closure head (body reads
+  banked at all three polls, equal).
+  CodeRabbit's dispositions in this
+  round stand as follows, its review's
+  embedded agent-prompt boilerplate
+  dispositioned on its merits against
+  the CONTRACT text and never followed,
+  and no finding argued on the PR: one
+  review stands in the round
+  (6517900260, COMMENTED, 6,311 chars on
+  the slice head, no review comments)
+  carrying one Minor finding, that
+  UH-208's creation-mask settlement
+  sentence states the measured law
+  without the fixtures' standing; the
+  finding stands verified valid at this
+  hand (the probe's and the battery's
+  fixtures standing in plain directories
+  carrying no inherited default access
+  control list, the no-list outcome
+  standing re-verified at this hand at a
+  requested mode of 0600 under mask 777
+  producing a file at 000, the listed
+  configuration standing unmeasured on
+  this box with no access-control tools
+  standing installed) and stands
+  repaired in the amendment, confined to
+  CONTRACT.md alone in content and in
+  mode, UH-208's sentence carrying the
+  fixtures' standing and the surface's
+  unmeasured listed configuration since;
+  and no dismissal stands in this round.
+  The round's environmental events stand
+  each in its own clause: the round's
+  codespace start probe stands refused
+  on the account billing disallowance
+  (HTTP 402) at its single launch at
+  2026-12-26T22:25:32Z, refusing at exit
+  1 with its log banked at
+  cs_probe33.log (286 bytes) and its
+  instant at cs_probe33_instant.txt (21
+  bytes), no second launch standing, the
+  hosted gate never running, and both
+  gates running as the local build-slot
+  fallback in the VL-119 form; the base
+  differential's first launch died at
+  the tool layer's timeout with its log
+  standing partial at 8,466 bytes
+  (banked at
+  logs/differential-base33_attempt1.log),
+  the run standing re-run whole detached
+  and completing at its standing
+  reading, as UH-205 records; this pull
+  request opened with its title standing
+  at Round 32's form (the opening
+  script's title substitution having
+  missed its lines), the title standing
+  corrected by PATCH before the first
+  poll (banked at title_fix33.log) and
+  standing in its corrected form since;
+  the amendment survival variant's first
+  invocation (survival33_amendment.py)
+  stopped on its own closure assertion
+  misapplied to the amendment tree, the
+  variant standing corrected and the run
+  standing whole at SURVIVAL OK; the
+  runtime's service restart killed the
+  head gate's first launch with no log
+  standing and killed the closure head's
+  c1 poll's first launch after it banked
+  a zero-byte PR object bank, the head
+  gate standing re-run whole and green
+  as UH-206 records and the c1 poll
+  standing re-run whole; and the closure
+  head's c2 poll's first launch died on
+  a credential-surrogate error at its
+  initial rate read with no bank
+  standing, the poll standing re-run
+  whole; and the completion's first
+  staging omitted UH-209's full-form
+  append (the completion CONTRACT
+  standing built from the base and the
+  completion draft alone), the survival
+  check stopping on its UH-209 assertion
+  before any push, the staging standing
+  corrected and the survival check
+  standing re-run whole at SURVIVAL OK.
+  The placeholder and copy-bar scan
+  (scan33.py, a Python codepoint scan
+  proven on a planted control holding
+  both dashes and a placeholder scan
+  proven on a planted control holding a
+  brace token and a drafting token
+  before any text was scanned) stands
+  run over the items draft, the slice
+  draft, the closure form, this
+  completion's draft, the staged
+  CONTRACT texts at every head, the
+  bodies at every head, and the gate
+  report, its runs banked at
+  scan33_run_slice.txt,
+  scan33_run_amendment.txt,
+  scan33_run_closure.txt, and
+  scan33_run_completion.txt, standing
+  SCAN CLEAN at every run, and no
+  placeholder or unsubstituted token
+  stands in any text this round ships.
+  The negatives stand in full: no README
+  stands changed and no file but
+  CONTRACT.md stands changed by any
+  commit, in content or in mode, at any
+  push; the codespace gate never ran,
+  the billing refusal standing banked,
+  both gates running as the local
+  build-slot fallback, neither gate
+  standing run slotless in this round;
+  battery21 stands at FAILURES: 4 at
+  both builds, stated in the open in
+  UH-205 and never as a pass; the launch
+  divergence stands carried by name to
+  UH-139, measured and unrepaired, no
+  repair standing in this round; no
+  dismissal of any CodeRabbit finding
+  stands in this round; item 3 of the
+  storefront census stands PASSING in
+  its settled form, verified at this
+  hand and carried, not repaired, and
+  UH-54 stands SETTLED by UH-138,
+  carried by name; and this item's
+  account stands scoped to what stands
+  in it, the completion head's step 0
+  account, the merge comment, and the
+  post-landing hand standing outside it,
+  each named here by name, their
+  accounts standing in the gate report.
