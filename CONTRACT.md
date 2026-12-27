@@ -16134,3 +16134,73 @@ in the round dossier.
   gated run standing charged to the
   completion, this item standing
   restated there with both builds' runs.
+
+- UH-221. Round 35 closes at 35 of 100:
+  the read-back of PR 71 in the standing
+  form with the two one-line statements
+  owed from Round 34 discharged in it
+  and UH-215's own named deferral
+  discharged in its prescribed form
+  (UH-216), the standing regression run
+  whole at the base build with the
+  pairing re-verified and the launch
+  divergence carried by name (UH-217),
+  the gate under the local build-slot
+  fallback on the banked billing refusal
+  (UH-218), the Round 34 red team's
+  nineteen battery35 shapes celled in
+  battery35 extended (UH-219), and the
+  standing-kind surface measured fresh
+  in battery36 (UH-220) stand in this
+  round's items; the chain stands at two
+  commits at this head (the slice and
+  this closure), the completion standing
+  charged as the third; the step 0
+  account, the regression's and the
+  gates' head halves, the round's
+  environmental events each in its own
+  clause (the base gate wrapper's first
+  launch dying before its acquisition
+  and the wrapper's death in the runtime
+  restart of 2026-12-27T09:36Z among
+  them), and the closure's full account
+  stand charged to the completion. This
+  item's account stands scoped to what
+  stands in it: the round's count at 35
+  of 100, its items' carriage, the
+  scan's result, and the charges to the
+  completion; it states no figure of the
+  slice head's or this closure head's
+  step 0, of the regression's head half,
+  or of the gates' head half, and it
+  does not state the completion push,
+  any amendment push standing after this
+  head, the merge comment, or the
+  post-landing hand, each standing
+  charged to the completion in its own
+  clause, the post-landing hand named
+  here by name among them. The
+  placeholder and copy-bar scan
+  (scan35.py, a Python codepoint scan
+  proven on a planted control holding
+  both dashes and a placeholder scan
+  proven on a planted control holding a
+  brace token and a drafting token
+  before any text was scanned) stands
+  run over the items draft, the slice
+  draft, this closure form, the staged
+  CONTRACT texts at every head standing
+  so far, the bodies at every head
+  standing so far, and the gate report,
+  standing SCAN CLEAN at every run, and
+  no placeholder or unsubstituted token
+  stands in any text this round ships at
+  this head. Item 3 of the storefront
+  census stands PASSING in its settled
+  form (the 180-char sentence
+  byte-identical in the repository
+  description, the Cargo.toml
+  description field, and README line 9),
+  verified at this lane's hand and
+  carried, not repaired; UH-54 stands
+  SETTLED by UH-138, carried by name.
