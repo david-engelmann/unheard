@@ -14854,9 +14854,11 @@ in the round dossier.
   classes stand celled at their
   boundaries in the extension's own
   cells: the single-owner-bit mask
-  boundary in W2, W3, and W4 (each owner
-  bit cleared alone, and the two read
-  and write bits cleared together,
+  boundary in W2, W3, and W4 (the owner
+  read bit cleared alone, the owner
+  write bit cleared alone, and the two
+  cleared together, the owner execute
+  bit standing cleared alone in no cell,
   against the standing masks of Z1 to
   Z6), the standing-mode boundary in W1,
   W6, and W7 (a pre-existing file at 644
@@ -14952,23 +14954,30 @@ in the round dossier.
   the output standing byte-identical to
   the arm's document at the creation
   form, the last writer's whole document
-  landing at every instant the file
-  stands read; two runs from two
-  different rules files to one shared
-  output leave the output standing
-  byte-identical to one run's document
-  or the other's, never a splice of the
-  two (the probe's port pair landing on
-  the first rules file's document and
-  its oracle pair on the second's, the
-  winner standing as the race's own
-  reading, not a pinned form); and no
-  temp entries stand in any fixture
-  directory after any cell; and
-  battery35 cells the settled law: M1
-  the control, one run standing alone to
-  a named output on both arms at exit 0
-  with the document whole and the
+  standing at the final reading, the
+  write landing whole by its
+  temp-and-rename construction as the
+  shipped code stands (the temp
+  candidate opened at mode 0600 and
+  renamed onto the constructed path), no
+  reader standing sampled during the
+  race, so no instant-by-instant reader
+  property stands measured; two runs
+  from two different rules files to one
+  shared output leave the output
+  standing byte-identical to one run's
+  document or the other's, never a
+  splice of the two (the probe's port
+  pair landing on the first rules file's
+  document and its oracle pair on the
+  second's, the winner standing as the
+  race's own reading, not a pinned
+  form); and no temp entries stand in
+  any fixture directory after any cell;
+  and battery35 cells the settled law:
+  M1 the control, one run standing alone
+  to a named output on both arms at exit
+  0 with the document whole and the
   created file at 0600; M2 two runs of
   the same arm launched at the same time
   on the same fixture to the same named
