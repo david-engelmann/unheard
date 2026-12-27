@@ -14865,10 +14865,11 @@ in the round dossier.
   extension stands run gated at the base
   build in the standing split at
   FAILURES: 0 (logs/battery34.log), its
-  head build's gated run standing
-  charged to the completion, this item
-  standing restated there with both
-  builds' runs.
+  head build's gated run standing run
+  whole at FAILURES: 0
+  (logs/battery34-head.log), both
+  builds' runs standing stated in
+  UH-211.
 
 - UH-214. The fresh surface: battery35,
   the simultaneous-runs surface,
@@ -15027,9 +15028,10 @@ in the round dossier.
   MX) and gated at the base build in the
   standing split at FAILURES: 0
   (logs/battery35.log), its head build's
-  gated run standing charged to the
-  completion, this item standing
-  restated there with both builds' runs.
+  gated run standing run whole at
+  FAILURES: 0 (logs/battery35-head.log),
+  both builds' runs standing stated in
+  UH-211.
 
 - UH-215. Round 34 closes at 34 of 100:
   the read-back of PR 69 in the standing
