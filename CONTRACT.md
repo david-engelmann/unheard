@@ -18563,11 +18563,11 @@ in the round dossier.
   account billing disallowance standing
   since Round 32's probe), the probe's
   exit standing 1 and no second launch
-  made; the gates therefore ran whole as
-  the local build-slot fallback in its
-  standing form, the head gate standing
-  charged to this item's completion
-  restatement. The base gate
+  made; the base gate therefore ran
+  whole as the local build-slot fallback
+  in its standing form, the head gate
+  standing charged to this item's
+  completion restatement. The base gate
   (gate_base_run38.sh, 1,684 bytes,
   invoking gate_base_local38.sh, 1,009
   bytes) launched and acquired the build
@@ -18633,7 +18633,7 @@ in the round dossier.
   gated binary at sha256
   23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
   the gated base binary standing
-  byte-identical to it in UH-235's
+  byte-identical to it in UH-236's
   account, the head build's binary
   standing charged to UH-235's
   completion restatement. R1 (X1) cells
@@ -18743,7 +18743,7 @@ in the round dossier.
   sha256
   23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
   byte-identical to this round's gated
-  base binary in UH-235's account, the
+  base binary in UH-236's account, the
   head build's binary standing charged
   to UH-235's completion restatement:
   the invocation directory moves no
