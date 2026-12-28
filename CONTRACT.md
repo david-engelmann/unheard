@@ -17741,9 +17741,11 @@ in the round dossier.
   account billing disallowance standing
   since Round 32's probe), the probe's
   exit standing 1 and no second launch
-  made; both gates therefore ran whole
-  as the local build-slot fallback in
-  its standing form. The base gate
+  made; the base gate therefore ran
+  whole as the local build-slot fallback
+  in its standing form, the head gate
+  standing charged to this item's
+  completion restatement. The base gate
   (gate_base_run37.sh, 1,684 bytes,
   invoking gate_base_local37.sh, 1,009
   bytes) launched at
@@ -17810,33 +17812,36 @@ in the round dossier.
   recorded cells) against Round 36's
   gated binary at sha256
   23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
-  the gated binaries at this round's two
-  builds standing byte-identical to it
-  in UH-229's account. Q1 (T1) cells the
-  rules file reached through a 254-byte
-  component standing as a real file,
-  read whole. Q2 (T2) cells one tape
-  standing under a 254-byte component,
-  read and scored. Q3 (T3) cells the
-  rules file reached through a 255-byte
-  component standing as a symlink onto
-  the short-named real file, read whole.
-  Q4 (T4) cells the whole-path flip with
-  the output named at 100 bytes: the
-  spelled path at 4,086 bytes lands with
-  its temporary at 4,095, and the
-  spelled path at 4,087 refuses. Q5 (T5)
-  cells both boundaries at their edges
-  together: the component at 246 bytes
-  with the spelled path at 4,086 lands,
-  and with the spelled path at 4,087
-  refuses. Q6 (T6) cells the spelled
-  path at exactly 4,096 bytes with the
-  output named out.json, refusing. Q7
-  (T7) cells the symlinked parent in two
-  limbs: the short spelled path through
-  a link whose resolved temporary stands
-  at 4,108 lands whole, the lexical law
+  the gated base binary standing
+  byte-identical to it in UH-229's
+  account, the head build's binary
+  standing charged to UH-229's
+  completion restatement. Q1 (T1) cells
+  the rules file reached through a
+  254-byte component standing as a real
+  file, read whole. Q2 (T2) cells one
+  tape standing under a 254-byte
+  component, read and scored. Q3 (T3)
+  cells the rules file reached through a
+  255-byte component standing as a
+  symlink onto the short-named real
+  file, read whole. Q4 (T4) cells the
+  whole-path flip with the output named
+  at 100 bytes: the spelled path at
+  4,086 bytes lands with its temporary
+  at 4,095, and the spelled path at
+  4,087 refuses. Q5 (T5) cells both
+  boundaries at their edges together:
+  the component at 246 bytes with the
+  spelled path at 4,086 lands, and with
+  the spelled path at 4,087 refuses. Q6
+  (T6) cells the spelled path at exactly
+  4,096 bytes with the output named
+  out.json, refusing. Q7 (T7) cells the
+  symlinked parent in two limbs: the
+  short spelled path through a link
+  whose resolved temporary stands at
+  4,108 lands whole, the lexical law
   holding, and the spelled path at 4,091
   through a chain whose last component
   links onto the fixture root refuses
@@ -17857,9 +17862,11 @@ in the round dossier.
   Q7's first limb against its spelled
   class at 4,091 in its second, and the
   absolutized classes at 4,101 and 4,031
-  in Q8. The extension's own runs at
-  this round's two gated builds stand in
-  UH-229's account.
+  in Q8. The extension's own run at the
+  base build stands in UH-229's account,
+  and its run at the head build stands
+  charged to UH-229's completion
+  restatement.
 
 - UH-232. The input-spelling surface,
   battery38. Freshness: the surface is
@@ -17934,29 +17941,31 @@ in the round dossier.
   sha256
   23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
   byte-identical to this round's gated
-  binaries in UH-229's account: every
-  redundant-segment input spelling reads
-  exactly as the plain spelling on both
-  arms, the rules spelled ./rules.md,
-  sub/../rules.md, and .//rules.md each
-  exiting 0 with the document whole and
-  the output the fixture's only changed
-  entry, the rules spelled rules.md/
-  landing whole the same way, the
-  construction dropping the trailing
-  slash before the guard's is_file
-  check, and the tapes spelled tapes/,
-  ./tapes, sub/../tapes, and tapes/.
-  each exiting 0 with the document
-  whole; the guard-identity cell, the
-  output naming ./rules.md with the
-  rules spelled plainly, refuses at exit
-  1 in the never-writes line on both
-  arms with no entry changed and the
-  rules file's bytes untouched.
-  battery38 stands authored on
-  battery20's machinery at 8,829 bytes
-  (sha256
+  base binary in UH-229's account, the
+  head build's binary standing charged
+  to UH-229's completion restatement:
+  every redundant-segment input spelling
+  reads exactly as the plain spelling on
+  both arms, the rules spelled
+  ./rules.md, sub/../rules.md, and
+  .//rules.md each exiting 0 with the
+  document whole and the output the
+  fixture's only changed entry, the
+  rules spelled rules.md/ landing whole
+  the same way, the construction
+  dropping the trailing slash before the
+  guard's is_file check, and the tapes
+  spelled tapes/, ./tapes, sub/../tapes,
+  and tapes/. each exiting 0 with the
+  document whole; the guard-identity
+  cell, the output naming ./rules.md
+  with the rules spelled plainly,
+  refuses at exit 1 in the never-writes
+  line on both arms with no entry
+  changed and the rules file's bytes
+  untouched. battery38 stands authored
+  on battery20's machinery at 8,829
+  bytes (sha256
   cc65feb3cd611d9038188b80a7ba7bd66ad854ff3a9388abd92efb1baab7a801):
   N1 the control at the plain spellings;
   N2 to N5 the rules spellings, the dot
@@ -17986,5 +17995,7 @@ in the round dossier.
   with a directory's tail; no length
   class stands stated for this surface
   and none stands celled. The surface's
-  own runs at this round's two gated
-  builds stand in UH-229's account.
+  own run at the base build stands in
+  UH-229's account, and its run at the
+  head build stands charged to UH-229's
+  completion restatement.
