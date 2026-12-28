@@ -18489,70 +18489,76 @@ in the round dossier.
   copied whole from Round 37's scratch
   (copy_instruments38.py, 50 files, each
   hash-verified at the copy with no
-  failure standing) and run whole at the
-  base build under run_batteries38.sh in
-  the probe-gated retry-hold split form:
-  thirty-one units, batteries 12 to 39
-  with battery38 in its extended form
-  and battery39 authored this round,
-  battery23 as copied
-  (battery23_orig.py), battery10, and
-  battery11, every unit standing SUCCESS
-  at its first try in the exits file
-  (logs/exits-split38.txt, 3,125 bytes),
-  the head build's split standing
-  charged to this item's completion
-  restatement. The standing failures
-  stand in the open, unrepaired, at the
-  base build: battery21 closes FAILURES:
-  4, all four the Z14 cell's
-  sub-readings; battery11 closes SOME
-  FAILED, its failures the X989 and X990
-  nested-splice write refusals and the
-  W2 help form; battery23 as copied
-  closes FAILURES: 30; battery10 closes
-  ALL PASS; every other unit closes
-  FAILURES: 0, battery38 extended among
-  them with its NX cross-check over 44
-  recorded cells and battery39 with its
-  KX cross-check over 18 recorded cells.
-  The differential stands at DIFF_EXIT 1
-  at the base build
-  (logs/differential-base38.log, 8,740
-  bytes): 15 cases, 134 steps, 18
-  failures, the harness standing at
-  sha256
+  failure standing) and run whole at
+  both builds under run_batteries38.sh
+  and run_batteries38_head.sh in the
+  probe-gated retry-hold split form:
+  thirty-one units at each build,
+  batteries 12 to 39 with battery38 in
+  its extended form and battery39
+  authored this round, battery23 as
+  copied (battery23_orig.py), battery10,
+  and battery11, every unit standing
+  SUCCESS at its first try at both
+  builds in the exits files
+  (logs/exits-split38.txt, 3,125 bytes;
+  logs/exits-split38-head.txt, 3,445
+  bytes). The standing failures stand in
+  the open, unrepaired, at both builds:
+  battery21 closes FAILURES: 4, all four
+  the Z14 cell's sub-readings; battery11
+  closes SOME FAILED, its failures the
+  X989 and X990 nested-splice write
+  refusals and the W2 help form;
+  battery23 as copied closes FAILURES:
+  30; battery10 closes ALL PASS; every
+  other unit closes FAILURES: 0,
+  battery38 extended among them with its
+  NX cross-check over 44 recorded cells
+  and battery39 with its KX cross-check
+  over 18 recorded cells. The
+  differential stands at DIFF_EXIT 1 at
+  both builds
+  (logs/differential-base38.log and
+  logs/differential-head38.log, 8,740
+  bytes each): 15 cases, 134 steps, 18
+  failures at each, the harness standing
+  at sha256
   110042d6006336472236a7a55780e4996e1ce895e5e8b86186a8f4a168656f62
-  unmodified before and after the run
+  unmodified before and after every run
   (logs/harness-hash38-before.txt and
-  logs/harness-hash38-after.txt, 197
-  bytes each at this stage, one run line
-  standing in each), the head build's
-  differential and the restore run
-  standing charged to this item's
-  completion restatement. The launch
-  divergence, the port's subcommands
-  beyond the oracle's score alone, with
-  the version and help forms as the
-  differential's banked failures record
-  them, stands carried by name to
-  UH-139, measured and unrepaired. The
-  oracle suite stands at 28 passed
-  (logs/oracle-suite.log, 99 bytes), run
-  by hand with the user site-packages
-  directory named on PYTHONPATH, at the
-  base build alone, the head build's
-  binary standing charged to this item's
-  completion restatement. The README
-  Quickstart capture stands run at the
-  base tree (logs/quickstart38.log, 565
-  bytes, its base stage): the capture at
-  1,687 bytes, byte-identical to Round
-  37's banked capture, its head half
-  standing at QS_HEAD_EXIT 127 for want
-  of the closure tree, the whole run
-  standing charged to this item's
-  completion restatement.
+  logs/harness-hash38-after.txt, 591
+  bytes each, three run lines standing
+  in each), and a restore run stands
+  banked
+  (logs/differential-restore38.log,
+  8,740 bytes, DIFF_EXIT 1) with the
+  base build restored at the shared path
+  it reads. The launch divergence, the
+  port's subcommands beyond the oracle's
+  score alone, with the version and help
+  forms as the differential's banked
+  failures record them, stands carried
+  by name to UH-139, measured and
+  unrepaired. The oracle suite stands at
+  28 passed (logs/oracle-suite.log, 99
+  bytes), run by hand with the user
+  site-packages directory named on
+  PYTHONPATH, at the base build alone,
+  the gated binaries at the two builds
+  standing byte-identical. The README
+  Quickstart capture stands run whole at
+  both trees (logs/quickstart38.log, 565
+  bytes, its base stage;
+  logs/quickstart-head38.log, 288 bytes,
+  the whole run): the capture at 1,687
+  bytes at each tree, byte-identical
+  across both builds and to Round 37's
+  banked capture, the whole run standing
+  QS_EXIT 0 and QS_HEAD_EXIT 0 after the
+  base stage's head half stood at
+  QS_HEAD_EXIT 127 for want of the
+  closure tree.
 
 - UH-236. Gate. The codespace probe
   (cs_probe38.sh, 514 bytes) ran once
@@ -18563,11 +18569,9 @@ in the round dossier.
   account billing disallowance standing
   since Round 32's probe), the probe's
   exit standing 1 and no second launch
-  made; the base gate therefore ran
-  whole as the local build-slot fallback
-  in its standing form, the head gate
-  standing charged to this item's
-  completion restatement. The base gate
+  made; both gates therefore ran whole
+  as the local build-slot fallback in
+  its standing form. The base gate
   (gate_base_run38.sh, 1,684 bytes,
   invoking gate_base_local38.sh, 1,009
   bytes) launched and acquired the build
@@ -18589,8 +18593,28 @@ in the round dossier.
   binary since Round 28 as the tree's
   code stands unchanged. The head gate
   (gate_head_local38.sh, 908 bytes, on
-  the closure tree) stands charged to
-  this item's completion restatement.
+  the closure tree) ran whole in its
+  descriptor form: its first launch
+  stood interrupted by a service restart
+  before any gate process stood, its out
+  bank standing at 0 bytes
+  (gate_head_run38.out) with no gate log
+  standing from it; its second launch
+  stood wrapped in an outer flock at
+  this lane's hand and deadlocked
+  against the script's own descriptor
+  lock, killed at this hand with no gate
+  bank standing from it; the corrected
+  launch running the script bare, and
+  the gate stands green whole at 45
+  passed in the split 4/0/7/2/26/5/1
+  with TEST_EXIT 0, CLIPPY_EXIT 0, and
+  FMT_EXIT 0
+  (logs/gate-head38-local.log, 5,176
+  bytes, its full test lines standing
+  there), the gated head binary standing
+  byte-identical to the base at sha256
+  23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5.
   The gate banks this item names stand
   complete at the sizes stated:
   cs_probe38.sh at 514 bytes,
@@ -18600,10 +18624,9 @@ in the round dossier.
   gate_base_local38.sh at 1,009 bytes,
   gate_head_local38.sh at 908 bytes,
   flock_hold_test38.log at 256 bytes,
-  and logs/gate-base38-local.log at
-  5,170 bytes; the head gate's own banks
-  stand named with their sizes in this
-  item's completion restatement.
+  logs/gate-base38-local.log at 5,170
+  bytes, and logs/gate-head38-local.log
+  at 5,176 bytes.
 
 - UH-237. Celling, battery38 extended.
   The Round 37 red team's attack on
@@ -18632,15 +18655,13 @@ in the round dossier.
   recorded cells) against Round 37's
   gated binary at sha256
   23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
-  the gated base binary standing
-  byte-identical to it in UH-236's
-  account, the head build's binary
-  standing charged to UH-235's
-  completion restatement. R1 (X1) cells
-  the rules spelled rules.md/.: the
-  spelling landing whole with the
-  fixture's changed entries the output
-  alone. R2 (X2) cells the rules spelled
+  the gated binaries at the two builds
+  standing byte-identical in UH-235's
+  account. R1 (X1) cells the rules
+  spelled rules.md/.: the spelling
+  landing whole with the fixture's
+  changed entries the output alone. R2
+  (X2) cells the rules spelled
   rules.md//, landing whole. R3 (X3)
   cells the rules spelled
   tapes/../rules.md, landing whole. R4
@@ -18678,10 +18699,8 @@ in the round dossier.
   R5, R9, and R12, the doubled-slash
   classes at R2, R6, R7, and R11, and
   the parent-directory class at R8. The
-  extension's own run at the base build
-  stands in UH-235's account, and its
-  run at the head build stands charged
-  to UH-235's completion restatement.
+  extension's own runs at the two builds
+  stand in UH-235's account.
 
 - UH-238. The invocation-directory
   surface, battery39. Freshness: the
@@ -18742,33 +18761,32 @@ in the round dossier.
   against Round 37's gated binary at
   sha256
   23d668da6f1b8325d590ef87ba7d1a2049e0caf7080f0037eee96d8c618ec0e5,
-  byte-identical to this round's gated
-  base binary in UH-236's account, the
-  head build's binary standing charged
-  to UH-235's completion restatement:
-  the invocation directory moves no
-  reading; the control at the root
-  landing whole; the invocation standing
-  in a subdirectory with the output
-  spelled back to the root landing whole
-  with the document equal to the
-  control's; the output spelled to land
-  inside the subdirectory landing whole
-  there; the invocation standing inside
-  the tapes directory with the tapes
-  directory spelled as the working
-  directory itself landing whole; the
-  output landing inside the tapes
-  directory refusing at exit 1 in the
-  never-writes line on both arms with no
-  entry changed; the output spelled from
-  the subdirectory onto the rules input
-  refusing in the never-writes line with
-  the rules file untouched; and the
-  invocation standing at the work root
-  outside every fixture, two levels down
-  inside one, and in a subdirectory with
-  a dotdot-and-trailing-slash tapes
+  the gated binaries at the two builds
+  standing byte-identical in UH-235's
+  account: the invocation directory
+  moves no reading; the control at the
+  root landing whole; the invocation
+  standing in a subdirectory with the
+  output spelled back to the root
+  landing whole with the document equal
+  to the control's; the output spelled
+  to land inside the subdirectory
+  landing whole there; the invocation
+  standing inside the tapes directory
+  with the tapes directory spelled as
+  the working directory itself landing
+  whole; the output landing inside the
+  tapes directory refusing at exit 1 in
+  the never-writes line on both arms
+  with no entry changed; the output
+  spelled from the subdirectory onto the
+  rules input refusing in the
+  never-writes line with the rules file
+  untouched; and the invocation standing
+  at the work root outside every
+  fixture, two levels down inside one,
+  and in a subdirectory with a
+  dotdot-and-trailing-slash tapes
   spelling each landing whole. battery39
   stands authored on battery38's
   machinery at 11,892 bytes (sha256
@@ -18806,20 +18824,33 @@ in the round dossier.
   directory and refuses; no length class
   stands stated for this surface and
   none stands celled. The surface's own
-  run at the base build stands in
-  UH-235's account, and its run at the
-  head build stands charged to UH-235's
-  completion restatement.
+  runs at the two builds stand in
+  UH-235's account.
 
-- UH-239. Round 38 stands at 38 of 100.
-  Step 0 at the slice head stands in
-  three polls. At s1 (census38_s1.txt,
-  1,025 bytes): the body at 25,610
-  chars; the Trunk note (8147521639) at
-  403 chars in its queued form; the
-  CodeRabbit shell (8147527380) at 5,665
-  chars; no review and no review
-  comments standing; eighteen check runs
+- UH-239. This item states the events
+  that stand in it: step 0 at the slice,
+  amendment, and closure heads of this
+  round's pull request in full, the
+  placeholder scan's final account, the
+  lane-side composition faults, and the
+  negatives in full; the completion
+  head's own step 0 account, the
+  completion push itself, the merge
+  comment's posting, and the
+  post-landing hand itself stand charged
+  to Round 39's read-back by name in
+  this item's closing enumeration, and
+  nothing beyond the events named here
+  stands claimed by this item's opening.
+  Round 38 stands at 38 of 100. Step 0
+  at the slice head stands in three
+  polls. At s1 (census38_s1.txt, 1,025
+  bytes): the body at 25,610 chars; the
+  Trunk note (8147521639) at 403 chars
+  in its queued form; the CodeRabbit
+  shell (8147527380) at 5,665 chars; no
+  review and no review comments
+  standing; eighteen check runs
   standing, eight completed with
   success, CodeQL completed neutral,
   seven in progress, and two
@@ -18889,51 +18920,107 @@ in the round dossier.
   CodeQL completed at success, and two
   macos-latest runs queued; CodeRabbit
   stands rate-limited at this head and
+  no second review stands. Step 0 at the
+  closure head stands in three polls. At
+  c1 (census38_c1.txt, 1,189 bytes): the
+  body at 34,350 chars; the note at 403
+  chars; the shell re-rendered at 11,277
+  chars; the review comment at 1,883
+  chars; eighteen check runs standing,
+  thirteen completed with success,
+  CodeQL completed neutral, CodeRabbit
+  completed neutral, Analyze (rust) in
+  progress, and two macos-latest runs
+  queued. At c2 (census38_c2.txt, 1,194
+  bytes): the body at 34,350 chars; the
+  note at 403 chars; the shell
+  re-rendered at 8,579 chars; the review
+  comment at 1,883 chars; eighteen check
+  runs standing, fifteen completed with
+  success, CodeRabbit completed neutral,
+  CodeQL completed at success, and two
+  macos-latest runs queued. At c3
+  (census38_c3.txt, 1,194 bytes) the
+  forms stand as at c2; CodeRabbit
+  stands rate-limited at this head and
   no second review stands. The
   placeholder and dash scans stand clean
   over the items draft, the staged slice
   CONTRACT, the amendment items, the
-  staged amendment CONTRACT, and the
-  bodies at their heads, the staged
-  CONTRACT texts standing scanned at
-  every head standing (the scan banks at
+  staged amendment CONTRACT, the closure
+  items, the staged closure CONTRACT,
+  and the bodies at their heads (the
+  scan banks at
   logs/scan38-items-draft.log,
   logs/scan38-slice-contract.log,
   logs/scan38-amendment-items.log,
   logs/scan38-amendment-contract.log,
-  logs/scan38-body-slice.log, and
-  logs/scan38-body-amendment.log), the
-  final scan over the staged completion
-  CONTRACT, the final body, and the gate
-  report standing charged to this item's
-  full form. Two lane-side composition
-  faults stand in the open: the poll
-  script stood invoked twice at the
-  slice head's first poll, once with no
-  arguments and once with the owner
-  directory's path in the head
-  argument's place, both invocations
-  failing on their arguments before any
-  banking stood, no census bank standing
-  from either, the corrected
-  invocation's census standing at
-  census38_s1.txt; and the slice push
+  logs/scan38-closure-items.log,
+  logs/scan38-closure-contract.log,
+  logs/scan38-body-slice.log,
+  logs/scan38-body-amendment.log, and
+  logs/scan38-body-closure.log), the
+  staged CONTRACT texts standing scanned
+  at every head; and the final scan run
+  after both final forms stood composed
+  (logs/scan38-final.log) stands clean
+  over the staged completion CONTRACT,
+  this body as composed in
+  body38_completion.md, and the gate
+  report in gate_report38.md, the scan's
+  controls detecting both dashes and the
+  planted tokens in its planted control.
+  The lane-side composition faults stand
+  in the open: the poll script stood
+  invoked twice at the slice head's
+  first poll, once with no arguments and
+  once with the owner directory's path
+  in the head argument's place, both
+  invocations failing on their arguments
+  before any banking stood, no census
+  bank standing from either, the
+  corrected invocation's census standing
+  at census38_s1.txt; the slice push
   script stood invoked once with no
   argument, failing on its argument
   before any API call stood, no remote
   effect standing, the corrected
-  invocation pushing the slice whole.
-  The negatives standing at this head:
-  the codespace probe refused at HTTP
-  402 with no second launch; the
-  standing failures in the open in
-  UH-235; the head gate, the head
-  build's regression account, and the
-  Quickstart's head half standing
-  charged to UH-236's and UH-235's
-  completion restatements. The closure
-  head's own step 0 account, the
-  completion, the merge comment's
-  posting, and the post-landing hand
-  stand charged to this item's full form
-  at the completion.
+  invocation pushing the slice whole;
+  the head gate's first launch stood
+  interrupted by a service restart
+  before any gate process stood, its out
+  bank standing at 0 bytes
+  (gate_head_run38.out) with no gate log
+  standing from it; and the head gate's
+  second launch stood wrapped in an
+  outer flock at this lane's hand and
+  deadlocked against the script's own
+  descriptor lock, killed at this hand
+  with no gate bank standing from it,
+  the corrected launch running the
+  script bare in its descriptor form,
+  both gate events standing in UH-236 in
+  full. The negatives stand in full: the
+  codespace probe refused at HTTP 402
+  with no second launch and both gates
+  standing on the local build-slot
+  fallback; the standing failures in the
+  open in UH-235 (battery21 FAILURES: 4,
+  battery11 SOME FAILED, battery23 as
+  copied FAILURES: 30, the differential
+  at DIFF_EXIT 1 at both builds) and the
+  launch divergence carried by name to
+  UH-139, measured and unrepaired;
+  CodeRabbit rate-limited at the
+  amendment and closure heads with no
+  second review standing; the
+  macos-latest runs standing queued at
+  the closure head's polls as those
+  polls state them; and this lane not
+  merging. The completion head's own
+  step 0 account, the completion push
+  itself, the merge comment's posting by
+  merge_comment38.py, and the
+  post-landing hand itself stand charged
+  to Round 39's read-back, and this item
+  does not state them.
