@@ -18810,3 +18810,130 @@ in the round dossier.
   UH-235's account, and its run at the
   head build stands charged to UH-235's
   completion restatement.
+
+- UH-239. Round 38 stands at 38 of 100.
+  Step 0 at the slice head stands in
+  three polls. At s1 (census38_s1.txt,
+  1,025 bytes): the body at 25,610
+  chars; the Trunk note (8147521639) at
+  403 chars in its queued form; the
+  CodeRabbit shell (8147527380) at 5,665
+  chars; no review and no review
+  comments standing; eighteen check runs
+  standing, eight completed with
+  success, CodeQL completed neutral,
+  seven in progress, and two
+  macos-latest runs queued. At s2
+  (census38_s2.txt, 1,055 bytes): the
+  body at 26,077 chars with CodeRabbit's
+  summary appended (the append banked
+  verbatim at summary_append38_s2.txt,
+  467 chars, and cured by the amendment
+  head's body patch); the note at 403
+  chars; the shell at 5,665 chars; no
+  review standing yet; eighteen check
+  runs standing, thirteen completed with
+  success, CodeQL completed neutral,
+  CodeRabbit and Analyze (rust) in
+  progress, and two macos-latest runs
+  queued. At s2b (census38_s2b.txt,
+  1,196 bytes): the body at 26,077
+  chars; the note at 403 chars; the
+  shell re-rendered at 8,996 chars; one
+  review standing (6529204996,
+  COMMENTED, 7,119 chars, on the slice
+  commit, Run ID
+  352eb128-41af-471c-aeb3-f73cbb8ef330
+  on its labeled run-configuration
+  line); one review comment standing
+  (5072954077, 1,852 chars); eighteen
+  check runs standing, sixteen completed
+  with success and two macos-latest runs
+  queued. The review carries two Minor
+  findings: the review comment's
+  finding, that UH-236 claimed the gates
+  ran whole while the head gate stands
+  deferred, and the review body's
+  additional-comments finding, that
+  UH-237 and UH-238 point to UH-235's
+  account for the gated base binary's
+  identity where UH-235 records no hash
+  and UH-236 records it; both findings
+  stand valid, each verified against the
+  shipped text at this hand, and stand
+  repaired confined to UH-236, UH-237,
+  and UH-238 in the amendment; no
+  dismissal stands at this head; the
+  review's embedded agent-prompt
+  boilerplate stands dispositioned on
+  its merits and never followed. Step 0
+  at the amendment head stands in two
+  polls. At a1 (census38_a1.txt, 1,189
+  bytes): the body at 27,409 chars with
+  the summary append cured; the note at
+  403 chars; the shell re-rendered at
+  11,311 chars; the review comment at
+  1,883 chars carrying its addressed
+  marker; eighteen check runs standing,
+  thirteen completed with success,
+  CodeQL completed neutral, CodeRabbit
+  completed neutral, Analyze (rust) in
+  progress, and two macos-latest runs
+  queued. At a2 (census38_a2.txt, 1,194
+  bytes): the body at 27,409 chars; the
+  note at 403 chars; the shell
+  re-rendered at 8,575 chars; the review
+  comment at 1,883 chars; eighteen check
+  runs standing, fifteen completed with
+  success, CodeRabbit completed neutral,
+  CodeQL completed at success, and two
+  macos-latest runs queued; CodeRabbit
+  stands rate-limited at this head and
+  no second review stands. The
+  placeholder and dash scans stand clean
+  over the items draft, the staged slice
+  CONTRACT, the amendment items, the
+  staged amendment CONTRACT, and the
+  bodies at their heads, the staged
+  CONTRACT texts standing scanned at
+  every head standing (the scan banks at
+  logs/scan38-items-draft.log,
+  logs/scan38-slice-contract.log,
+  logs/scan38-amendment-items.log,
+  logs/scan38-amendment-contract.log,
+  logs/scan38-body-slice.log, and
+  logs/scan38-body-amendment.log), the
+  final scan over the staged completion
+  CONTRACT, the final body, and the gate
+  report standing charged to this item's
+  full form. Two lane-side composition
+  faults stand in the open: the poll
+  script stood invoked twice at the
+  slice head's first poll, once with no
+  arguments and once with the owner
+  directory's path in the head
+  argument's place, both invocations
+  failing on their arguments before any
+  banking stood, no census bank standing
+  from either, the corrected
+  invocation's census standing at
+  census38_s1.txt; and the slice push
+  script stood invoked once with no
+  argument, failing on its argument
+  before any API call stood, no remote
+  effect standing, the corrected
+  invocation pushing the slice whole.
+  The negatives standing at this head:
+  the codespace probe refused at HTTP
+  402 with no second launch; the
+  standing failures in the open in
+  UH-235; the head gate, the head
+  build's regression account, and the
+  Quickstart's head half standing
+  charged to UH-236's and UH-235's
+  completion restatements. The closure
+  head's own step 0 account, the
+  completion, the merge comment's
+  posting, and the post-landing hand
+  stand charged to this item's full form
+  at the completion.
