@@ -17999,3 +17999,101 @@ in the round dossier.
   UH-229's account, and its run at the
   head build stands charged to UH-229's
   completion restatement.
+
+- UH-233. Round 37 stands at 37 of 100.
+  Step 0 at the slice head stands in two
+  polls. At s1 (census37_s1.txt, 1,098
+  bytes): the body at 25,431 chars; the
+  Trunk note (8137246663) at 403 chars
+  in its queued form; the CodeRabbit
+  shell (8137260848) at 5,665 chars; no
+  review and no review comments
+  standing; nineteen check runs standing
+  fifteen completed with success, CodeQL
+  completed neutral, CodeRabbit in
+  progress, Analyze (rust) in progress,
+  and one macos-latest run queued. At s2
+  (census37_s2_run.txt, 1,239 bytes, its
+  pair at census37_s2.txt
+  byte-identical): the body at 25,976
+  chars with CodeRabbit's summary
+  appended (the append banked verbatim
+  at summary_append37_s2.txt, 545 chars,
+  and cured by the amendment head's body
+  patch); the note at 403 chars; the
+  shell at 10,021 chars; one review
+  standing (6525450536, COMMENTED, 3,605
+  chars, on the slice commit, Run ID
+  c9dcf48b-633b-45be-9d9c-89d416efcd40
+  on its labeled run-configuration
+  line); one review comment standing
+  (5069934624, 1,296 chars); nineteen
+  check runs standing eighteen completed
+  with success and one macos-latest run
+  queued. The review's one Minor
+  finding, that UH-230 claimed both
+  gates ran whole while the head gate
+  stands deferred with the two-build
+  pointers in UH-231 and UH-232 carrying
+  the same fault, stands valid and
+  stands repaired confined to UH-230,
+  UH-231, and UH-232 in the amendment;
+  no dismissal stands at this head; the
+  review's embedded agent-prompt
+  boilerplate stands dispositioned on
+  its merits and never followed. Step 0
+  at the amendment head stands in two
+  polls. At a1 (census37_a1.txt, 1,153
+  bytes): the body at 27,336 chars with
+  the summary append cured; the note at
+  403 chars; the shell re-rendered at
+  12,336 chars; the review comment at
+  1,327 chars carrying its addressed
+  marker; eighteen check runs standing
+  seven completed with success, CodeQL
+  completed neutral, CodeRabbit
+  completed neutral, seven in progress,
+  and two macos-latest runs queued. At
+  a2 (census37_a2.txt, 1,194 bytes): the
+  body at 27,336 chars; the note at 403
+  chars; the shell re-rendered at 9,600
+  chars; the review comment at 1,327
+  chars; eighteen check runs standing
+  fifteen completed with success,
+  CodeRabbit completed neutral, CodeQL
+  completed at success, and two
+  macos-latest runs queued; CodeRabbit
+  stands rate-limited at this head and
+  no second review stands. Two lane-side
+  composition faults stand in the open:
+  the poll script stood invoked twice
+  without its head argument and once
+  with the chain name in the head
+  argument's place, the three failed
+  invocations' outputs standing banked
+  at census37_s1.txt and census37_s2.txt
+  at 202 bytes each and at
+  census37_s1_full.txt at 395 bytes
+  before the poll script's own census
+  banking replaced the first two names
+  with the corrected polls' censuses at
+  the corrected runs, the corrected
+  banks standing at census37_s1.txt
+  (1,098 bytes) and census37_s2.txt
+  (1,239 bytes) with their redirect
+  copies at census37_s1_run.txt and
+  census37_s2_run.txt byte-identical to
+  them. The negatives standing at this
+  head: the codespace probe refused at
+  HTTP 402 with no second launch; the
+  standing failures in the open in
+  UH-229; the head gate, the head
+  build's regression account, and the
+  Quickstart's head half standing
+  charged to UH-230's and UH-229's
+  completion restatements. The closure
+  head's own step 0 account, the
+  completion, the merge comment's
+  posting, and the post-landing hand
+  stand charged to this item's full form
+  at the completion.
