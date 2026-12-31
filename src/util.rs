@@ -88,7 +88,9 @@ pub fn decode_pair(high: u16, low: u16) -> u32 {
 /// destination applies its own law to it (a raw byte,
 /// a replacement, an escape, a refusal).
 pub enum Step {
+    /// A Unicode scalar, from a BMP unit or a valid surrogate pair.
     Scalar(u32),
+    /// An unpaired surrogate unit.
     Lone(u16),
 }
 
@@ -192,20 +194,25 @@ pub struct Msg(pub Vec<u16>);
 
 #[allow(clippy::new_without_default)]
 impl Msg {
+    /// An empty message.
     pub fn new() -> Msg {
         Msg(Vec::new())
     }
 
+    /// A message holding `text`.
     pub fn str(text: &str) -> Msg {
         let mut msg = Msg::new();
         msg.push_str(text);
         msg
     }
 
+    /// Append `text` to the message.
     pub fn push_str(&mut self, text: &str) {
         self.0.extend(text.encode_utf16());
     }
 
+    /// The message as stderr shows it, with each lone surrogate written as
+    /// its `\uXXXX` escape.
     pub fn render_stderr(&self) -> String {
         stderr_render(&self.0)
     }

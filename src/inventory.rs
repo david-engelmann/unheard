@@ -14,13 +14,18 @@ use crate::util::{py_is_space, scalars_of, text_from_scalars};
 use crate::value::Text;
 
 /// One inventoried rule: its id by position, its
-/// section path, its exact text, and its line span
+/// section path, its normalized text, and its line span
 /// in 1-based line numbers.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Rule {
+    /// The rule's id, assigned by its position in the file.
     pub id: Text,
+    /// The headings the rule sits under, outermost first.
     pub section: Vec<Text>,
+    /// The rule's text without its list marker or continuation
+    /// indentation, trailing whitespace trimmed, and lines joined with `\n`.
     pub text: Text,
+    /// The first and last 1-based line numbers the rule occupies.
     pub line_span: [i64; 2],
 }
 

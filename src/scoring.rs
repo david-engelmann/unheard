@@ -47,8 +47,11 @@ fn collect_strings<'a>(value: &'a Value, out: &mut Vec<&'a Text>) {
 /// tool the event used.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Exercise {
+    /// The event's `seq`, as its integer digits.
     pub seq: String,
+    /// Whether the rule held at this event.
     pub held: bool,
+    /// The tool the event called.
     pub used: Text,
 }
 
